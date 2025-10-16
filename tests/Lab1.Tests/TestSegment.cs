@@ -12,11 +12,20 @@ public class TestSegment
     {
         var train = TestDataFactory.CreateStandardTrain();
         train.ApplyForce(new Force(1000));
-        var path = new RegularPath(new Distance(100));
         
+        // Сначала разгоним поезд на коротком расстоянии
+        var accelerationResult = train.CalculatePassageTime(new Distance(10));
+        Assert.True(accelerationResult is Result<Time>.Success);
+        
+        var path = new RegularPath(new Distance(100));
         var result = path.Pass(train);
         
-        Assert.IsType<Result<Time>.Success>(result);
+        if (result is Result<Time>.Failure failure)
+        {
+            Assert.Fail($"RegularPath_ResetAcceleration failed: {failure.Error}");
+        }
+        
+        Assert.True(result is Result<Time>.Success);
         Assert.Equal(Acceleration.Zero, train.CurrentAcceleration);
     }
     
@@ -28,7 +37,7 @@ public class TestSegment
         
         var result = path.Pass(train);
         
-        Assert.IsType<Result<Time>.Success>(result);
+        Assert.True(result is Result<Time>.Success);
         Assert.NotEqual(Acceleration.Zero, train.CurrentAcceleration);
     }
     
@@ -40,7 +49,7 @@ public class TestSegment
         
         var result = path.Pass(train);
         
-        Assert.IsType<Result<Time>.Failure>(result);
+        Assert.True(result is Result<Time>.Failure);
         var failure = (Result<Time>.Failure)result;
         Assert.Contains("Превышена максимальная допустимая сила", failure.Error);
     }
@@ -50,11 +59,15 @@ public class TestSegment
     {
         var train = TestDataFactory.CreateStandardTrain();
         train.ApplyForce(new Force(500));
-        var station = new Station(new Time(60), new Speed(20));
         
+        // Разгоним поезд до допустимой скорости
+        var accelerationResult = train.CalculatePassageTime(new Distance(50));
+        Assert.True(accelerationResult is Result<Time>.Success);
+        
+        var station = new Station(new Time(60), new Speed(20));
         var result = station.Pass(train);
         
-        Assert.IsType<Result<Time>.Success>(result);
+        Assert.True(result is Result<Time>.Success);
     }
     
     [Fact]
@@ -62,12 +75,12 @@ public class TestSegment
     {
         var train = TestDataFactory.CreateStandardTrain();
         train.ApplyForce(new Force(4000));
-        train.PassageTime(new Distance(200));
+        train.CalculatePassageTime(new Distance(200));
         var station = new Station(new Time(60), new Speed(5));
         
         var result = station.Pass(train);
         
-        Assert.IsType<Result<Time>.Failure>(result);
+        Assert.True(result is Result<Time>.Failure);
         var failure = (Result<Time>.Failure)result;
         Assert.Contains("Превышена скорость для станции", failure.Error);
     }
@@ -77,11 +90,15 @@ public class TestSegment
     {
         var train = TestDataFactory.CreateStandardTrain();
         train.ApplyForce(new Force(1000));
-        var station = new Station(new Time(60), new Speed(15));
         
+        // Разгоним поезд
+        var accelerationResult = train.CalculatePassageTime(new Distance(50));
+        Assert.True(accelerationResult is Result<Time>.Success);
+        
+        var station = new Station(new Time(60), new Speed(15));
         var result = station.Pass(train);
         
-        Assert.IsType<Result<Time>.Success>(result);
+        Assert.True(result is Result<Time>.Success);
         Assert.Equal(Acceleration.Zero, train.CurrentAcceleration);
     }
 }

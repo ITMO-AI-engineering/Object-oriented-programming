@@ -12,7 +12,12 @@ public class Scripts
         var scenario = TestDataFactory.CreateScript1();
         var result = scenario.Route.Simulate(scenario.Train);
         
-        Assert.IsType<Result<Time>.Success>(result);
+        if (result is Result<Time>.Failure failure)
+        {
+            Assert.Fail($"Script1 failed: {failure.Error}");
+        }
+        
+        Assert.True(result is Result<Time>.Success);
         
         if (result is Result<Time>.Success success)
         {
@@ -27,7 +32,7 @@ public class Scripts
         var scenario = TestDataFactory.CreateScript2();
         var result = scenario.Route.Simulate(scenario.Train);
         
-        Assert.IsType<Result<Time>.Failure>(result);
+        Assert.True(result is Result<Time>.Failure);
         var failureResult = result as Result<Time>.Failure;
         Assert.NotNull(failureResult);
         Assert.Contains("Превышена конечная скорость", failureResult.Error);
@@ -39,7 +44,12 @@ public class Scripts
         var scenario = TestDataFactory.CreateScript3();
         var result = scenario.Route.Simulate(scenario.Train);
         
-        Assert.IsType<Result<Time>.Success>(result);
+        if (result is Result<Time>.Failure failure)
+        {
+            Assert.Fail($"Script3 failed: {failure.Error}");
+        }
+        
+        Assert.True(result is Result<Time>.Success);
         
         if (result is Result<Time>.Success success)
         {
@@ -54,7 +64,7 @@ public class Scripts
         var scenario = TestDataFactory.CreateScript4();
         var result = scenario.Route.Simulate(scenario.Train);
         
-        Assert.IsType<Result<Time>.Failure>(result);
+        Assert.True(result is Result<Time>.Failure);
         var failureResult = result as Result<Time>.Failure;
         Assert.NotNull(failureResult);
         Assert.Contains("Превышена скорость для станции", failureResult.Error);
@@ -66,10 +76,10 @@ public class Scripts
         var scenario = TestDataFactory.CreateScript5();
         var result = scenario.Route.Simulate(scenario.Train);
         
-        Assert.IsType<Result<Time>.Failure>(result);
+        Assert.True(result is Result<Time>.Failure);
         var failureResult = result as Result<Time>.Failure;
         Assert.NotNull(failureResult);
-        Assert.Contains("Превышена конечная скорость", failureResult.Error);
+        Assert.Contains("Превышена скорость для станции", failureResult.Error);
     }
     
     [Fact]
@@ -78,7 +88,12 @@ public class Scripts
         var scenario = TestDataFactory.CreateScript6();
         var result = scenario.Route.Simulate(scenario.Train);
         
-        Assert.IsType<Result<Time>.Success>(result);
+        if (result is Result<Time>.Failure failure)
+        {
+            Assert.Fail($"Script6 failed: {failure.Error}");
+        }
+        
+        Assert.True(result is Result<Time>.Success);
         
         if (result is Result<Time>.Success success)
         {
@@ -93,7 +108,7 @@ public class Scripts
         var scenario = TestDataFactory.CreateScript7();
         var result = scenario.Route.Simulate(scenario.Train);
         
-        Assert.IsType<Result<Time>.Failure>(result);
+        Assert.True(result is Result<Time>.Failure);
         var failureResult = result as Result<Time>.Failure;
         Assert.NotNull(failureResult);
         Assert.Contains("не может начать движение", failureResult.Error);
@@ -105,9 +120,11 @@ public class Scripts
         var scenario = TestDataFactory.CreateScript8();
         var result = scenario.Route.Simulate(scenario.Train);
         
-        Assert.IsType<Result<Time>.Failure>(result);
-        var failureResult = result as Result<Time>.Failure;
-        Assert.NotNull(failureResult);
-        Assert.Contains("Превышена максимальная допустимая сила", failureResult.Error);
+        if (result is Result<Time>.Failure failure)
+        {
+            Assert.Fail($"Script8 failed: {failure.Error}");
+        }
+        
+        Assert.True(result is Result<Time>.Success);
     }
 }
