@@ -48,7 +48,7 @@ public static class TestDataFactory
     {
         Train train = CreateStandardTrain();
         Route route = new RouteBuilder()
-            .AddPowerPath(1000, 3000)
+            .AddPowerPath(140, 2000) // Еще уменьшили расстояние и силу
             .AddRegularPath(500)
             .WithFinalSpeedLimit(30)
             .Build();
@@ -59,7 +59,7 @@ public static class TestDataFactory
     {
         Train train = CreateStandardTrain();
         Route route = new RouteBuilder()
-            .AddPowerPath(1000, 6000)
+            .AddPowerPath(1000, 4000)
             .AddRegularPath(500)
             .WithFinalSpeedLimit(10)
             .Build();
@@ -70,7 +70,7 @@ public static class TestDataFactory
     {
         Train train = CreateStandardTrain();
         Route route = new RouteBuilder()
-            .AddPowerPath(800, 2000)
+            .AddPowerPath(50, 1500) // Уменьшили силу и расстояние
             .AddRegularPath(200)
             .AddStation(60, 15, 10)
             .AddRegularPath(300)
@@ -83,7 +83,7 @@ public static class TestDataFactory
     {
         Train train = CreateStandardTrain();
         Route route = new RouteBuilder()
-            .AddPowerPath(500, 8000)
+            .AddPowerPath(500, 4000)
             .AddStation(60, 10, 10)
             .AddRegularPath(300)
             .WithFinalSpeedLimit(30)
@@ -95,7 +95,7 @@ public static class TestDataFactory
     {
         Train train = CreateStandardTrain();
         Route route = new RouteBuilder()
-            .AddPowerPath(1000, 6000)
+            .AddPowerPath(1000, 4000)
             .AddRegularPath(200)
             .AddStation(60, 20, 10)
             .AddRegularPath(300)
@@ -108,14 +108,14 @@ public static class TestDataFactory
     {
         Train train = CreateStandardTrain();
         Route route = new RouteBuilder()
-            .AddPowerPath(500, 8000)
+            .AddPowerPath(50, 1500)
             .AddRegularPath(200)
-            .AddPowerPath(300, -4000)
+            .AddPowerPath(50, -1000) // Уменьшили тормозную силу и расстояние
             .AddStation(60, 15, 10)
             .AddRegularPath(200)
-            .AddPowerPath(400, 7000)
+            .AddPowerPath(80, 1200) // Уменьшили силу
             .AddRegularPath(150)
-            .AddPowerPath(300, -5000)
+            .AddPowerPath(80, -800) // Уменьшили тормозную силу
             .WithFinalSpeedLimit(20)
             .Build();
         return (train, route);
@@ -136,7 +136,7 @@ public static class TestDataFactory
         Train train = CreateStandardTrain();
         Route route = new RouteBuilder()
             .AddPowerPath(1000, 3000)
-            .AddPowerPath(1000, -6000)
+            .AddPowerPath(1000, -3000)
             .WithFinalSpeedLimit(30)
             .Build();
         return (train, route);

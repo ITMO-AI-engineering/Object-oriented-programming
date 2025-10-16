@@ -53,7 +53,6 @@ public class TestRoute
             .AddPowerPath(50, 1000);
         
         builder.Reset();
-        var route = builder.Build();
         
         Assert.Throws<InvalidOperationException>(() => builder.Build());
     }

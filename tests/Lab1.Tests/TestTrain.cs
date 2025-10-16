@@ -30,7 +30,7 @@ public class TestTrain
         var train = TestDataFactory.CreateStandardTrain();
         train.ApplyForce(new Force(1000)); 
         var distance = new Distance(50);
-        var result = train.PassageTime(distance);
+        var result = train.CalculatePassageTime(distance);
         Assert.IsType<Result<Time>.Success>(result);
         if (result is Result<Time>.Success success)
         {
@@ -44,7 +44,7 @@ public class TestTrain
     {
         var train = TestDataFactory.CreateStandardTrain();
         var distance = new Distance(100);
-        var result = train.PassageTime(distance);
+        var result = train.CalculatePassageTime(distance);
         Assert.IsType<Result<Time>.Failure>(result);
         var failure = (Result<Time>.Failure)result;
         Assert.Contains("не может начать движение", failure.Error);
@@ -56,7 +56,7 @@ public class TestTrain
         var train = TestDataFactory.CreateStandardTrain();
         train.ApplyForce(new Force(-1000));
         var distance = new Distance(100);
-        var result = train.PassageTime(distance);
+        var result = train.CalculatePassageTime(distance);
         Assert.IsType<Result<Time>.Failure>(result);
     }
     
