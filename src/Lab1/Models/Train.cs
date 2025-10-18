@@ -9,10 +9,10 @@ public class Train
     public Speed MaxSpeed { get; }
     public Force MaxForce { get; }
     public Time Precision { get; }
-    
+
     public Speed CurrentSpeed { get; private set; }
     public Acceleration CurrentAcceleration { get; private set; }
-    
+
     public Train(Mass mass, Speed maxSpeed, Force maxForce, Time precision)
     {
         Mass = mass;
@@ -23,10 +23,10 @@ public class Train
         CurrentAcceleration = Acceleration.Zero;
     }
 
-    public Result<Time> CalculatePassageTime(Distance distance)
+    public ResultWithTime CalculatePassageTime(Distance distance)
     {
         if (CurrentSpeed == Speed.Zero && CurrentAcceleration == Acceleration.Zero)
-            return new Result<Time>.Failure("Поезд не может начать движение без скорости или ускорения");
+            return new ResultWithTime.Failure();
 
         Distance remainingDistance = distance;
         Time totalTime = Time.Zero;
@@ -34,42 +34,39 @@ public class Train
 
         while (remainingDistance > Distance.Zero)
         {
-            Speed newSpeed = currentSpeed + new Speed(CurrentAcceleration.MetersPerSecondSquared * Precision.Seconds);
+            Speed newSpeed = currentSpeed + new Speed(CurrentAcceleration.Value * Precision.Value);
+            if (newSpeed > MaxSpeed) newSpeed = MaxSpeed;
+            if (newSpeed.Value < 0) return new ResultWithTime.Failure();
 
-            if (newSpeed.MetersPerSecond < 0)
-                return new Result<Time>.Failure("Скорость поезда стала отрицательной");
+            Speed averageSpeed = new Speed((currentSpeed.Value + newSpeed.Value) / 2);
+            Distance distanceCovered = new Distance(averageSpeed.Value * Precision.Value);
+            if (distanceCovered <= Distance.Zero) return new ResultWithTime.Failure();
 
-            Speed averageSpeed = new Speed((currentSpeed.MetersPerSecond + newSpeed.MetersPerSecond) / 2);
-            Distance distanceCovered = new Distance(averageSpeed.MetersPerSecond * Precision.Seconds);
+            if (remainingDistance > distanceCovered)
+                remainingDistance = new Distance(remainingDistance.Value - distanceCovered.Value);
+            else
+                remainingDistance = Distance.Zero;
 
-            if (distanceCovered <= Distance.Zero)
-                return new Result<Time>.Failure("Поезд остановился до завершения маршрута");
-
-            remainingDistance = new Distance(remainingDistance.Meters - distanceCovered.Meters);
-            totalTime = new Time(totalTime.Seconds + Precision.Seconds);
+            totalTime = new Time(totalTime.Value + Precision.Value);
             currentSpeed = newSpeed;
 
-            if (totalTime.Seconds > 1000000)
-                return new Result<Time>.Failure("Расчет времени превысил разумные пределы");
+            if (totalTime.Value > 1_000_000) return new ResultWithTime.Failure();
         }
 
         CurrentSpeed = currentSpeed;
-        return new Result<Time>.Success(totalTime);
+        return new ResultWithTime.Success(totalTime);
     }
-    
-    public Result<Unit> ApplyForce(Force force)
+
+    public Result ApplyForce(Force force)
     {
-        if (Math.Abs(force.Newtons) > MaxForce.Newtons)
-            return new Result<Unit>.Failure($"Превышена максимальная допустимая сила: {Math.Abs(force.Newtons)} > {MaxForce.Newtons}");
-            
-        CurrentAcceleration = new Acceleration(force.Newtons / Mass.Kilograms);
-        return new Result<Unit>.Success(Unit.Value);
+        if (Math.Abs(force.Value) > MaxForce.Value)
+            return new Result.Failure();
+
+        CurrentAcceleration = new Acceleration(force.Value / Mass.Value);
+        return new Result.Success();
     }
-    
-    public void ResetAcceleration()
-    {
-        CurrentAcceleration = Acceleration.Zero;
-    }
+
+    public void ResetAcceleration() => CurrentAcceleration = Acceleration.Zero;
     
     public void Reset()
     {

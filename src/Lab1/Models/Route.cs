@@ -6,53 +6,36 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Models;
 
 public class Route
 {
-    public IReadOnlyList<IRouteSegment> Segments { get; }
-    public Speed FinalSpeedLimit { get; }
-    
-    public Route(IEnumerable<IRouteSegment> segments, Speed finalSpeedLimit)
+    private readonly IReadOnlyCollection<IRouteSegment> _segments;
+    private readonly Speed _finalSpeedLimit;
+
+    public Route(IReadOnlyCollection<IRouteSegment> segments, Speed finalSpeedLimit)
     {
-        if (segments == null)
-        {
-            throw new ArgumentNullException(nameof(segments));
-        }
-        else
-        {
-            Segments = segments.ToArray();
-        }
-        
-        FinalSpeedLimit = finalSpeedLimit;
+        _segments = segments ?? throw new ArgumentNullException(nameof(segments));
+        if (segments.Count == 0) throw new ArgumentException("Дорога должна состоять хоть из одного сегмента", nameof(segments));
+        _finalSpeedLimit = finalSpeedLimit;
     }
-    
-    public Result<Time> Simulate(Train train)
+
+    public ResultWithTime Pass(Train train)
     {
-        if (train is null)
-        {
-            return new Result<Time>.Failure("Поезд не может быть null");
-        }
-            
+        if (train == null)
+            throw new ArgumentNullException(nameof(train));
+        
         Time totalTime = Time.Zero;
-        
-        foreach (IRouteSegment segment in Segments)
+
+        foreach (IRouteSegment segment in _segments)
         {
-            Result<Time> segmentResult = segment.Pass(train);
-            
-            if (segmentResult is Result<Time>.Failure failure)
-            {
-                return failure;
-            }
-                
-            if (segmentResult is Result<Time>.Success success)
-            {
-                totalTime = new Time(totalTime.Seconds + success.Value.Seconds);
-            }
+            ResultWithTime segmentResult = segment.Pass(train);
+            if (segmentResult is ResultWithTime.Failure)
+                return new ResultWithTime.Failure();
+
+            var success = (ResultWithTime.Success)segmentResult;
+            totalTime = new Time(totalTime.Value + success.Time.Value);
         }
-        
-        if (train.CurrentSpeed > FinalSpeedLimit)
-        {
-            return new Result<Time>.Failure(
-                $"Превышена конечная скорость маршрута: {train.CurrentSpeed.MetersPerSecond} > {FinalSpeedLimit.MetersPerSecond}");
-        }
-            
-        return new Result<Time>.Success(totalTime);
+
+        if (train.CurrentSpeed > _finalSpeedLimit)
+            return new ResultWithTime.Failure();
+
+        return new ResultWithTime.Success(totalTime);
     }
 }

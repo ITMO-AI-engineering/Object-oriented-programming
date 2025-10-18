@@ -1,15 +1,15 @@
+using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
+
 namespace Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-public sealed record Unit
+public abstract record Result
 {
-    public static Unit Value { get; } = new();
-    private Unit() { }
+    public record Success : Result;
+    public record Failure : Result;
 }
 
-public abstract record Result<T>
+public abstract record ResultWithTime
 {
-    private Result() { }
-    
-    public sealed record Success(T Value) : Result<T>;
-    public sealed record Failure(string Error) : Result<T>;
+    public record Success(Time Time) : ResultWithTime;
+    public record Failure : ResultWithTime;
 }

@@ -7,21 +7,19 @@ public class PowerPath : IRouteSegment
 {
     public Distance Length { get; }
     public Force AppliedForce { get; }
-    
+
     public PowerPath(Distance length, Force appliedForce)
     {
         Length = length;
         AppliedForce = appliedForce;
     }
-    
-    public Result<Time> Pass(Train train)
+
+    public ResultWithTime Pass(Train train)
     {
-        Result<Unit> forceResult = train.ApplyForce(AppliedForce);
-        if (forceResult is Result<Unit>.Failure failure)
-        {
-            return new Result<Time>.Failure(failure.Error);
-        }
-            
+        Result forceResult = train.ApplyForce(AppliedForce);
+        if (forceResult is Result.Failure)
+            return new ResultWithTime.Failure();
+
         return train.CalculatePassageTime(Length);
     }
 }
