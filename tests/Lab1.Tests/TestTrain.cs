@@ -7,75 +7,68 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 public class TestTrain
 {
     [Fact]
-    public void ApplyForce_WithinLimit()
+    public void Train_InitialState()
     {
         var train = TestDataFactory.CreateStandardTrain();
-        var result = train.ApplyForce(new Force(3000));
-        Assert.IsType<Result<Unit>.Success>(result);
+
+        Assert.Equal(Speed.Zero, train.CurrentSpeed);
+        Assert.Equal(Acceleration.Zero, train.CurrentAcceleration);
+        Assert.Equal(1000, train.Mass.Value);
+        Assert.Equal(50, train.MaxSpeed.Value);
     }
-    
+
     [Fact]
-    public void ApplyForce_ExceedsLimit()
+    public void Train_ApplyValidForce()
+    {
+        var train = TestDataFactory.CreateStandardTrain();
+        var result = train.ApplyForce(new Force(1000));
+
+        Assert.True(result is Result.Success);
+        Assert.NotEqual(Acceleration.Zero, train.CurrentAcceleration);
+    }
+
+    [Fact]
+    public void Train_ApplyExcessiveForce()
     {
         var train = TestDataFactory.CreateStandardTrain();
         var result = train.ApplyForce(new Force(6000));
-        Assert.IsType<Result<Unit>.Failure>(result);
-        var failure = (Result<Unit>.Failure)result;
-        Assert.Contains("Превышена максимальная допустимая сила", failure.Error);
-    }
-    
-    [Fact]
-    public void PassageTime_WithAcceleration()
-    {
-        var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(1000)); 
-        var distance = new Distance(50);
-        var result = train.CalculatePassageTime(distance);
-        Assert.IsType<Result<Time>.Success>(result);
-        if (result is Result<Time>.Success success)
-        {
-            Assert.True(success.Value.Seconds > 0);
-            Assert.True(success.Value.Seconds < 100);
-        }
-    }
-    
-    [Fact]
-    public void PassageTime_NoSpeedNoAcceleration()
-    {
-        var train = TestDataFactory.CreateStandardTrain();
-        var distance = new Distance(100);
-        var result = train.CalculatePassageTime(distance);
-        Assert.IsType<Result<Time>.Failure>(result);
-        var failure = (Result<Time>.Failure)result;
-        Assert.Contains("не может начать движение", failure.Error);
-    }
-    
-    [Fact]
-    public void PassageTime_NegativeSpeed()
-    {
-        var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(-1000));
-        var distance = new Distance(100);
-        var result = train.CalculatePassageTime(distance);
-        Assert.IsType<Result<Time>.Failure>(result);
-    }
-    
-    [Fact]
-    public void Reset()
-    {
-        var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(2000));
-        train.Reset();
-        Assert.Equal(Speed.Zero, train.CurrentSpeed);
+
+        Assert.True(result is Result.Failure);
         Assert.Equal(Acceleration.Zero, train.CurrentAcceleration);
     }
-    
+
     [Fact]
-    public void ResetAcceleration()
+    public void Train_CalculatePassageTime_WithAcceleration()
     {
         var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(2000));
-        train.ResetAcceleration();
+        train.ApplyForce(new Force(1000));
+
+        var result = train.CalculatePassageTime(new Distance(100));
+
+        Assert.True(result is ResultWithTime.Success);
+        Assert.True(train.CurrentSpeed.Value > 0);
+    }
+
+    [Fact]
+    public void Train_CalculatePassageTime_NoAcceleration()
+    {
+        var train = TestDataFactory.CreateStandardTrain();
+
+        var result = train.CalculatePassageTime(new Distance(100));
+
+        Assert.True(result is ResultWithTime.Failure);
+    }
+
+    [Fact]
+    public void Train_Reset()
+    {
+        var train = TestDataFactory.CreateStandardTrain();
+        train.ApplyForce(new Force(1000));
+        train.CalculatePassageTime(new Distance(50));
+
+        train.Reset();
+
+        Assert.Equal(Speed.Zero, train.CurrentSpeed);
         Assert.Equal(Acceleration.Zero, train.CurrentAcceleration);
     }
 }

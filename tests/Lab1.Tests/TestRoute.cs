@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Models;
+using Itmo.ObjectOrientedProgramming.Lab1.Models.Routes;
 using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 using Xunit;
@@ -10,50 +11,35 @@ public class TestRoute
     [Fact]
     public void Route_EmptySegments()
     {
-        Assert.Throws<InvalidOperationException>(() => 
-            new RouteBuilder().Build());
+        Assert.Throws<ArgumentException>(() =>
+            new Route(new List<IRouteSegment>(), new Speed(30)));
     }
-    
+
     [Fact]
     public void Route_NullTrain()
     {
-        var route = new RouteBuilder()
-            .AddRegularPath(100)
-            .WithFinalSpeedLimit(30)
-            .Build();
-        var result = route.Simulate(null!);
-        Assert.IsType<Result<Time>.Failure>(result);
-        var failure = (Result<Time>.Failure)result;
-        Assert.Contains("не может быть null", failure.Error);
+        var route = new Route(
+            new List<IRouteSegment> { new RegularPath(new Distance(100)) },
+            new Speed(30));
+
+        Assert.Throws<ArgumentNullException>(() => route.Pass(null!));
     }
-    
+
     [Fact]
-    public void Route_ValidSimulation()
+    public void Route_ValidPass()
     {
         var train = TestDataFactory.CreateStandardTrain();
-        var route = new RouteBuilder()
-            .AddPowerPath(100, 2000)
-            .AddRegularPath(50)
-            .WithFinalSpeedLimit(30)
-            .Build();
-        var result = route.Simulate(train);
 
-        Assert.IsType<Result<Time>.Success>(result);
-        if (result is Result<Time>.Success success)
+        var segments = new List<IRouteSegment>
         {
-            Assert.True(success.Value.Seconds > 0);
-        }
-    }
-    
-    [Fact]
-    public void RouteBuilder_Reset()
-    {
-        var builder = new RouteBuilder()
-            .AddRegularPath(100)
-            .AddPowerPath(50, 1000);
-        
-        builder.Reset();
-        
-        Assert.Throws<InvalidOperationException>(() => builder.Build());
+            new PowerPath(new Distance(100), new Force(2000)),
+            new RegularPath(new Distance(50)),
+        };
+
+        var route = new Route(segments, new Speed(30));
+        var result = route.Pass(train);
+
+        var success = Assert.IsType<ResultWithTime.Success>(result);
+        Assert.True(success.Time.Value > 0);
     }
 }

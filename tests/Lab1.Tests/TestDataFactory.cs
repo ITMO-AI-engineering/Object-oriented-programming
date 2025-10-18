@@ -46,99 +46,111 @@ public static class TestDataFactory
 
     public static (Train Train, Route Route) CreateScript1()
     {
-        Train train = CreateStandardTrain();
-        Route route = new RouteBuilder()
-            .AddPowerPath(140, 2000) // Еще уменьшили расстояние и силу
-            .AddRegularPath(500)
-            .WithFinalSpeedLimit(30)
-            .Build();
+        var train = CreateStandardTrain();
+        var segments = new List<IRouteSegment>
+        {
+            new PowerPath(new Distance(120), new Force(1200)),
+            new RegularPath(new Distance(300)),
+            new PowerPath(new Distance(60), new Force(-600)),
+            new RegularPath(new Distance(100)),
+        };
+        var route = new Route(segments, new Speed(50));
         return (train, route);
     }
 
     public static (Train Train, Route Route) CreateScript2()
     {
-        Train train = CreateStandardTrain();
-        Route route = new RouteBuilder()
-            .AddPowerPath(1000, 4000)
-            .AddRegularPath(500)
-            .WithFinalSpeedLimit(10)
-            .Build();
+        var train = CreateStandardTrain();
+        var segments = new List<IRouteSegment>
+        {
+            new PowerPath(new Distance(1000), new Force(4000)),
+            new RegularPath(new Distance(500)),
+        };
+        var route = new Route(segments, new Speed(10));
         return (train, route);
     }
 
     public static (Train Train, Route Route) CreateScript3()
     {
-        Train train = CreateStandardTrain();
-        Route route = new RouteBuilder()
-            .AddPowerPath(50, 1500) // Уменьшили силу и расстояние
-            .AddRegularPath(200)
-            .AddStation(60, 15, 10)
-            .AddRegularPath(300)
-            .WithFinalSpeedLimit(20)
-            .Build();
+        var train = CreateStandardTrain();
+        var segments = new List<IRouteSegment>
+        {
+            new PowerPath(new Distance(50), new Force(1500)),
+            new RegularPath(new Distance(200)),
+            new Station(new Time(60), new Speed(50), new Time(10)),
+            new RegularPath(new Distance(300)),
+        };
+        var route = new Route(segments, new Speed(50));
         return (train, route);
     }
 
     public static (Train Train, Route Route) CreateScript4()
     {
-        Train train = CreateStandardTrain();
-        Route route = new RouteBuilder()
-            .AddPowerPath(500, 4000)
-            .AddStation(60, 10, 10)
-            .AddRegularPath(300)
-            .WithFinalSpeedLimit(30)
-            .Build();
+        var train = CreateStandardTrain();
+        var segments = new List<IRouteSegment>
+        {
+            new PowerPath(new Distance(500), new Force(4000)),
+            new Station(new Time(60), new Speed(10), new Time(10)),
+            new RegularPath(new Distance(300)),
+        };
+        var route = new Route(segments, new Speed(30));
         return (train, route);
     }
 
     public static (Train Train, Route Route) CreateScript5()
     {
-        Train train = CreateStandardTrain();
-        Route route = new RouteBuilder()
-            .AddPowerPath(1000, 4000)
-            .AddRegularPath(200)
-            .AddStation(60, 20, 10)
-            .AddRegularPath(300)
-            .WithFinalSpeedLimit(15)
-            .Build();
+        var train = CreateStandardTrain();
+        var segments = new List<IRouteSegment>
+        {
+            new PowerPath(new Distance(1000), new Force(4000)),
+            new RegularPath(new Distance(200)),
+            new Station(new Time(60), new Speed(20), new Time(10)),
+            new RegularPath(new Distance(300)),
+        };
+        var route = new Route(segments, new Speed(15));
         return (train, route);
     }
 
     public static (Train Train, Route Route) CreateScript6()
     {
-        Train train = CreateStandardTrain();
-        Route route = new RouteBuilder()
-            .AddPowerPath(50, 1500)
-            .AddRegularPath(200)
-            .AddPowerPath(50, -1000) // Уменьшили тормозную силу и расстояние
-            .AddStation(60, 15, 10)
-            .AddRegularPath(200)
-            .AddPowerPath(80, 1200) // Уменьшили силу
-            .AddRegularPath(150)
-            .AddPowerPath(80, -800) // Уменьшили тормозную силу
-            .WithFinalSpeedLimit(20)
-            .Build();
+        var train = CreateStandardTrain();
+        var segments = new List<IRouteSegment>
+        {
+            new PowerPath(new Distance(50), new Force(1500)),
+            new RegularPath(new Distance(200)),
+            new PowerPath(new Distance(50), new Force(-1000)),
+            new Station(new Time(60), new Speed(50), new Time(10)),
+            new RegularPath(new Distance(200)),
+            new PowerPath(new Distance(80), new Force(1200)),
+            new RegularPath(new Distance(150)),
+            new PowerPath(new Distance(80), new Force(-800)),
+        };
+        var route = new Route(segments, new Speed(50));
         return (train, route);
     }
 
     public static (Train Train, Route Route) CreateScript7()
     {
-        Train train = CreateStandardTrain();
-        Route route = new RouteBuilder()
-            .AddRegularPath(1000)
-            .WithFinalSpeedLimit(30)
-            .Build();
+        var train = CreateStandardTrain();
+        var segments = new List<IRouteSegment>
+        {
+            new RegularPath(new Distance(1000)),
+        };
+        var route = new Route(segments, new Speed(30));
         return (train, route);
     }
 
     public static (Train Train, Route Route) CreateScript8()
     {
-        Train train = CreateStandardTrain();
-        Route route = new RouteBuilder()
-            .AddPowerPath(1000, 3000)
-            .AddPowerPath(1000, -3000)
-            .WithFinalSpeedLimit(30)
-            .Build();
+        var train = CreateStandardTrain();
+        var segments = new List<IRouteSegment>
+        {
+            new PowerPath(new Distance(800), new Force(2500)),
+            new PowerPath(new Distance(150), new Force(-500)),
+            new Station(new Time(10), new Speed(100)),
+            new RegularPath(new Distance(100)),
+        };
+        var route = new Route(segments, new Speed(100));
         return (train, route);
     }
 }
