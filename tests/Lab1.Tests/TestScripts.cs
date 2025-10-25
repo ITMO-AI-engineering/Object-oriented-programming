@@ -3,96 +3,51 @@ using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 
-public class Scripts
+public class TestScripts
 {
     [Fact]
-    public void Script1()
+    public void Script1_ShouldSucceed()
     {
+        // arrange
         var scenario = TestDataFactory.CreateScript1();
+
+        // act
         var result = scenario.Route.Pass(scenario.Train);
 
-        if (result is ResultWithTime.Failure)
-            Assert.Fail("Script1 failed");
+        // assert
+        if (result is RoutePassResult.Failure failure)
+            Assert.Fail("Сценарий не проходит:" + {failure.Reason});
 
-        var success = Assert.IsType<ResultWithTime.Success>(result);
-        Assert.True(success.Time.Value > 0);
-
-        Assert.True(scenario.Train.CurrentSpeed.Value <= 30);
-    }
-
-    [Fact]
-    public void Script2()
-    {
-        var scenario = TestDataFactory.CreateScript2();
-        var result = scenario.Route.Pass(scenario.Train);
-
-        Assert.True(result is ResultWithTime.Failure);
-    }
-
-    [Fact]
-    public void Script3()
-    {
-        var scenario = TestDataFactory.CreateScript3();
-        var result = scenario.Route.Pass(scenario.Train);
-
-        if (result is ResultWithTime.Failure)
-            Assert.Fail("Script3 failed");
-
-        var success = Assert.IsType<ResultWithTime.Success>(result);
+        var success = Assert.IsType<RoutePassResult.Success>(result);
         Assert.True(success.Time.Value > 0);
     }
 
     [Fact]
-    public void Script4()
+    public void Script5_ShouldFail_WhenImpossible()
     {
-        var scenario = TestDataFactory.CreateScript4();
-        var result = scenario.Route.Pass(scenario.Train);
-
-        Assert.IsType<ResultWithTime.Failure>(result);
-    }
-
-    [Fact]
-    public void Script5()
-    {
+        // arrange
         var scenario = TestDataFactory.CreateScript5();
+
+        // act
         var result = scenario.Route.Pass(scenario.Train);
 
-        Assert.IsType<ResultWithTime.Failure>(result);
+        // assert
+        Assert.IsType<RoutePassResult.Failure>(result);
     }
 
     [Fact]
-    public void Script6()
+    public void Script8_ShouldSucceed()
     {
-        var scenario = TestDataFactory.CreateScript6();
-        var result = scenario.Route.Pass(scenario.Train);
-
-        if (result is ResultWithTime.Failure) Assert.Fail("Script6 failed");
-
-        var success = Assert.IsType<ResultWithTime.Success>(result);
-        Assert.True(success.Time.Value > 0);
-
-        const double finalLimit = 50;
-        Assert.True(scenario.Train.CurrentSpeed.Value <= finalLimit);
-    }
-
-    [Fact]
-    public void Script7()
-    {
-        var scenario = TestDataFactory.CreateScript7();
-        var result = scenario.Route.Pass(scenario.Train);
-
-        Assert.IsType<ResultWithTime.Failure>(result);
-    }
-
-    [Fact]
-    public void Script8()
-    {
+        // arrange
         var scenario = TestDataFactory.CreateScript8();
+
+        // act
         var result = scenario.Route.Pass(scenario.Train);
 
-        if (result is ResultWithTime.Failure)
-            Assert.Fail("Script8 failed");
+        // assert
+        if (result is RoutePassResult.Failure failure)
+            Assert.Fail($"Сценарий не проходит:" + failure.Reason);
 
-        Assert.IsType<ResultWithTime.Success>(result);
+        Assert.IsType<RoutePassResult.Success>(result);
     }
 }

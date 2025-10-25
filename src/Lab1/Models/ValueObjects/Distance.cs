@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
+namespace Distance;
 
 public record Distance
 {

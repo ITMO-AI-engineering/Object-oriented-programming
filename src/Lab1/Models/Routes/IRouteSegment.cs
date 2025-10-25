@@ -1,8 +1,8 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Routes;
+namespace IRoutesegment;
 
 public interface IRouteSegment
 {
-    ResultWithTime Pass(Train train);
+    SegmentPassResult Pass(Train train);
 }

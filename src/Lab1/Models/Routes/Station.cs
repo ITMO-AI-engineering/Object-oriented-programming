@@ -1,7 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Routes;
+namespace Station;
 
 public record Station : IRouteSegment
 {
@@ -16,18 +16,20 @@ public record Station : IRouteSegment
         AdditionalTime = additionalTime;
     }
 
-    public Station(Time boardingTime, Speed speedLimit) 
+    public Station(Time boardingTime, Speed speedLimit)
         : this(boardingTime, speedLimit, new Time(10))
     {
     }
 
-    public ResultWithTime Pass(Train train)
+    public SegmentPassResult Pass(Train train)
     {
         if (train.CurrentSpeed > SpeedLimit)
-            return new ResultWithTime.Failure();
+            return new SegmentPassResult.Failure("Скорость поезда превышает допустимую");
 
         var totalTime = new Time(BoardingTime.Value + AdditionalTime.Value);
+
         train.ResetAcceleration();
-        return new ResultWithTime.Success(totalTime);
+
+        return new SegmentPassResult.Success(totalTime);
     }
 }

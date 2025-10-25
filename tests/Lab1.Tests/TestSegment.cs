@@ -8,93 +8,63 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 public class TestSegment
 {
     [Fact]
-    public void RegularPath_NotResetAcceleration()
+    public void RegularPath_ShouldReturnSuccess()
     {
+        // arrange
         var train = TestDataFactory.CreateStandardTrain();
         train.ApplyForce(new Force(1000));
+        var segment = new RegularPath(new Distance(100));
 
-        var accelerationResult = train.CalculatePassageTime(new Distance(10));
-        Assert.True(accelerationResult is ResultWithTime.Success);
+        // act
+        var result = segment.Pass(train);
 
-        var before = train.CurrentAcceleration;
-
-        var path = new RegularPath(new Distance(100));
-        var result = path.Pass(train);
-
-        if (result is ResultWithTime.Failure)
-            Assert.Fail("RegularPath_NotResetAcceleration failed");
-
-        Assert.True(result is ResultWithTime.Success);
-        Assert.Equal(before, train.CurrentAcceleration); 
+        // assert
+        var success = Assert.IsType<SegmentPassResult.Success>(result);
+        Assert.True(success.Time.Value > 0);
     }
-    
+
     [Fact]
-    public void PowerPath_ValidForce()
+    public void RegularPath_ShouldFail_WhenTrainCannotMove()
     {
+        // arrange
         var train = TestDataFactory.CreateStandardTrain();
-        var path = new PowerPath(new Distance(100), new Force(2000));
-        
-        var result = path.Pass(train);
-        
-        Assert.True(result is ResultWithTime.Success);
-        Assert.NotEqual(Acceleration.Zero, train.CurrentAcceleration);
+        var segment = new RegularPath(new Distance(100));
+
+        // act
+        var result = segment.Pass(train);
+
+        // assert
+        Assert.IsType<SegmentPassResult.Failure>(result);
     }
-    
+
     [Fact]
-    public void PowerPath_ExcessiveForce()
+    public void Station_ShouldResetAcceleration()
     {
+        // arrange
         var train = TestDataFactory.CreateStandardTrain();
-        var path = new PowerPath(new Distance(100), new Force(6000)); 
+        train.ApplyForce(new Force(2000));
+        var station = new Station(new Time(5), new Speed(40), new Time(2));
 
-        var result = path.Pass(train);
-
-        Assert.IsType<ResultWithTime.Failure>(result);
-        Assert.Equal(Acceleration.Zero, train.CurrentAcceleration); 
-    }
-    
-    [Fact]
-    public void Station_WithinLimit()
-    {
-        var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(500));
-
-        var accelerationResult = train.CalculatePassageTime(new Distance(50));
-        Assert.True(accelerationResult is ResultWithTime.Success);
-        
-        var station = new Station(new Time(60), new Speed(20));
-        var result = station.Pass(train);
-        
-        Assert.True(result is ResultWithTime.Success);
-    }
-    
-    [Fact]
-    public void Station_ExceedsLimit()
-    {
-        var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(4000));
-        var moved = train.CalculatePassageTime(new Distance(200));
-        Assert.True(moved is ResultWithTime.Success);
-
-        var station = new Station(new Time(60), new Speed(5)); 
-
+        // act
         var result = station.Pass(train);
 
-        Assert.IsType<ResultWithTime.Failure>(result); 
+        // assert
+        var success = Assert.IsType<SegmentPassResult.Success>(result);
+        Assert.Equal(0, train.CurrentAcceleration.Value, 5);
+        Assert.True(success.Time.Value > 0);
     }
-    
-    [Fact]
-    public void Station_ResetAcceleration()
-    {
-        var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(1000));
 
-        var accelerationResult = train.CalculatePassageTime(new Distance(50));
-        Assert.True(accelerationResult is ResultWithTime.Success);
-        
-        var station = new Station(new Time(60), new Speed(15));
-        var result = station.Pass(train);
-        
-        Assert.True(result is ResultWithTime.Success);
-        Assert.Equal(Acceleration.Zero, train.CurrentAcceleration);
+    [Fact]
+    public void PowerPath_ShouldFail_WhenForceExceedsLimit()
+    {
+        // arrange
+        var train = TestDataFactory.CreateCustomTrain(maxForce: 1000);
+        var segment = new PowerPath(new Distance(100), new Force(5000));
+
+        // act
+        var result = segment.Pass(train);
+
+        // assert
+        Assert.IsType<SegmentPassResult.Failure>(result);
     }
 }

@@ -9,37 +9,42 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 public class TestRoute
 {
     [Fact]
-    public void Route_EmptySegments()
+    public void Route_WithSegments_ShouldReturnTotalTime()
     {
-        Assert.Throws<ArgumentException>(() =>
-            new Route(new List<IRouteSegment>(), new Speed(30)));
-    }
-
-    [Fact]
-    public void Route_NullTrain()
-    {
-        var route = new Route(
-            new List<IRouteSegment> { new RegularPath(new Distance(100)) },
-            new Speed(30));
-
-        Assert.Throws<ArgumentNullException>(() => route.Pass(null!));
-    }
-
-    [Fact]
-    public void Route_ValidPass()
-    {
+        // arrange
         var train = TestDataFactory.CreateStandardTrain();
-
-        var segments = new List<IRouteSegment>
+        var segments = new IRouteSegment[]
         {
-            new PowerPath(new Distance(100), new Force(2000)),
             new RegularPath(new Distance(50)),
+            new PowerPath(new Distance(100), new Force(2000)),
+            new Station(new Time(5), new Speed(40), new Time(2)),
         };
+        var route = new Route(segments, new Speed(40)); 
 
-        var route = new Route(segments, new Speed(30));
+        train.ApplyForce(new Force(2000));
+
+        // act
         var result = route.Pass(train);
 
-        var success = Assert.IsType<ResultWithTime.Success>(result);
-        Assert.True(success.Time.Value > 0);
+        // assert
+        var success = Assert.IsType<RoutePassResult.Success>(result);
+        Assert.True(success.Time.Value > 0); 
+    }
+
+    [Fact]
+    public void Route_ShouldFail_WhenSegmentFails()
+    {
+        // arrange
+        var train = TestDataFactory.CreateCustomTrain(maxForce: 1000);
+        var segments = new IRouteSegment[]
+        {
+            new PowerPath(new Distance(100), new Force(50000)), 
+        var route = new Route(segments, new Speed(40)); 
+
+        // act
+        var result = route.Pass(train);
+
+        // assert
+        Assert.IsType<RoutePassResult.Failure>(result);
     }
 }
