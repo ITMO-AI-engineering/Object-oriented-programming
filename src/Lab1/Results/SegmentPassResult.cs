@@ -1,6 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 
-namespace SegmentPassResult;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Results;
 
 public abstract record SegmentPassResult
 {

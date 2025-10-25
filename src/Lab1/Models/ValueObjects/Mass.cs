@@ -1,4 +1,4 @@
-namespace Mass;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 
 public record Mass
 {

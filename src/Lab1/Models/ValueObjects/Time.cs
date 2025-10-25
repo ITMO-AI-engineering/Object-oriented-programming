@@ -1,4 +1,4 @@
-namespace Time;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 
 public record Time(double Value)
 {

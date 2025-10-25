@@ -1,4 +1,4 @@
-namespace Acceleration;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 
 public record Acceleration(double Value)
 {

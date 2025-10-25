@@ -1,6 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-namespace IRoutesegment;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Routes;
 
 public interface IRouteSegment
 {

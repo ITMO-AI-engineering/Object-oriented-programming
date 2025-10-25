@@ -1,7 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-namespace PowerPath;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Routes;
 
 public class PowerPath : IRouteSegment
 {
