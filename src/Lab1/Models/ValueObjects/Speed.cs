@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
+namespace Speed;
 
 public record Speed(double Value)
 {

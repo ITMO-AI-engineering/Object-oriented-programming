@@ -1,25 +1,32 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Routes;
+namespace PowerPath;
 
 public class PowerPath : IRouteSegment
 {
-    public Distance Length { get; }
-    public Force AppliedForce { get; }
+    private readonly Distance _length;
+    private readonly Force _appliedForce;
 
     public PowerPath(Distance length, Force appliedForce)
     {
-        Length = length;
-        AppliedForce = appliedForce;
+        _length = length;
+        _appliedForce = appliedForce;
     }
 
-    public ResultWithTime Pass(Train train)
+    public SegmentPassResult Pass(Train train)
     {
-        Result forceResult = train.ApplyForce(AppliedForce);
-        if (forceResult is Result.Failure)
-            return new ResultWithTime.Failure();
+        var forceResult = train.ApplyForce(_appliedForce);
+        if (forceResult is ApplyForceResult.Failure f)
+            return new SegmentPassResult.Failure($"Сила не применена: {f.Reason}");
 
-        return train.CalculatePassageTime(Length);
+        var timeResult = train.CalculatePassageTime(_length);
+        if (timeResult is TrainPassageTimeResult.Success success)
+            return new SegmentPassResult.Success(success.Time);
+
+        if (timeResult is TrainPassageTimeResult.Failure failure)
+            return new SegmentPassResult.Failure(failure.Reason);
+
+        return new SegmentPassResult.Failure("Ошибка");
     }
 }

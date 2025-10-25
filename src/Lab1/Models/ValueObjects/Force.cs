@@ -1,3 +1,3 @@
-namespace Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
+namespace Force;
 
 public record Force(double Value);

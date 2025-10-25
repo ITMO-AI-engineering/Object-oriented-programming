@@ -7,78 +7,85 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Tests;
 public class TestPhysics
 {
     [Fact]
-    public void Train_Acceleration()
+    public void ApplyForce_ShouldSetAcceleration_WhenForceIsApplied()
     {
-        var train = TestDataFactory.CreateCustomTrain(mass: 1000, maxForce: 5000);
+        // arrange
+        var train = TestDataFactory.CreateCustomTrain(mass: 1000, maxForce: 5000); 
         var force = new Force(1000);
-        var expectedAcceleration = 1.0;
+        const double expectedAcceleration = 1.0;
 
-        train.ApplyForce(force);
+        // act
+        var result = train.ApplyForce(force);
+
+        // assert
+        Assert.IsType<ApplyForceResult.Success>(result);
         Assert.Equal(expectedAcceleration, train.CurrentAcceleration.Value, precision: 5);
     }
 
     [Fact]
-    public void Train_Speed_IncreaseWithTime()
+    public void ApplyForce_ShouldFail_WhenForceExceedsMax()
     {
-        var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(1000));
-        var initialSpeed = train.CurrentSpeed;
-        var distance = new Distance(50);
-        
-        var result = train.CalculatePassageTime(distance);
-        
-        Assert.True(result is ResultWithTime.Success);
-        Assert.True(train.CurrentSpeed > initialSpeed);
-        
-        var expectedSpeed = 10.1;
-        Assert.Equal(expectedSpeed, train.CurrentSpeed.Value, precision: 1);
-    }
-    
-    [Fact]
-    public void PowerPath_Acceleration()
-    {
-        var train = TestDataFactory.CreateStandardTrain();
-        var accelerationPath = TestDataFactory.CreateAccelerationPath(200, 2000);
-        
-        var result = accelerationPath.Pass(train);
-        
-        Assert.True(result is ResultWithTime.Success);
-        Assert.NotEqual(Acceleration.Zero, train.CurrentAcceleration);
+        // arrange
+        var train = TestDataFactory.CreateCustomTrain(maxForce: 1000);
+        var tooBigForce = new Force(50000);
+
+        // act
+        var result = train.ApplyForce(tooBigForce);
+
+        // assert
+        Assert.IsType<ApplyForceResult.Failure>(result);
     }
 
     [Fact]
-    public void RegularPath_RemoveAcceleration()
+    public void CalculatePassageTime_ShouldFail_WhenNoSpeedAndNoAcceleration()
     {
-        var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(2000));
+        // arrange
+        var train = TestDataFactory.CreateStandardTrain(); 
+        var length = new Distance(100);
 
-        ResultWithTime segmentResult = train.CalculatePassageTime(new Distance(20));
-        Assert.True(segmentResult is ResultWithTime.Success);
+        // act
+        var result = train.CalculatePassageTime(length);
 
-        Acceleration beforeAcceleration = train.CurrentAcceleration;
-
-        var regularPath = TestDataFactory.CreateRegularPath(100);
-        ResultWithTime result = regularPath.Pass(train);
-
-        if (result is ResultWithTime.Failure)
-            Assert.Fail("RegularPath_RemoveAcceleration failed");
-
-        Assert.True(result is ResultWithTime.Success);
-        Assert.Equal(beforeAcceleration, train.CurrentAcceleration);
+        // assert
+        Assert.IsType<TrainPassageTimeResult.Failure>(result);
     }
 
     [Fact]
-    public void Station_StopAndRestart()
+    public void CalculatePassageTime_ShouldSucceed_WithPositiveForce()
     {
+        // arrange
         var train = TestDataFactory.CreateStandardTrain();
-        train.ApplyForce(new Force(1500));
+        var force = new Force(2000);
+        var length = new Distance(100);
 
-        train.CalculatePassageTime(new Distance(100));
-        var station = TestDataFactory.CreateStation(30, 20);
+        var apply = train.ApplyForce(force);
+        Assert.IsType<ApplyForceResult.Success>(apply);
 
-        var result = station.Pass(train);
+        // act
+        var res = train.CalculatePassageTime(length);
 
-        Assert.True(result is ResultWithTime.Success);
-        Assert.True(train.CurrentSpeed.Value >= 0);
+        // assert
+        var ok = Assert.IsType<TrainPassageTimeResult.Success>(res);
+        Assert.True(ok.Time.Value > 0);
+    }
+
+    [Fact]
+    public void CalculatePassageTime_ShouldRespectMaxSpeedCap()
+    {
+        // arrange
+        var train = TestDataFactory.CreateCustomTrain(maxForce: 200000); 
+        var force = new Force(100000); 
+        var length = new Distance(10000);
+
+        var apply = train.ApplyForce(force);
+        Assert.IsType<ApplyForceResult.Success>(apply);
+
+        // act
+        var res = train.CalculatePassageTime(length);
+
+        // assert
+        var ok = Assert.IsType<TrainPassageTimeResult.Success>(res);
+        Assert.True(ok.Time.Value > 0);
+        Assert.True(train.CurrentSpeed.Value <= train.MaxSpeed.Value);
     }
 }

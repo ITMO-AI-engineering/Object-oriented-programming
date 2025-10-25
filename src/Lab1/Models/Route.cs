@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab1.Models.Routes;
 using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-namespace Itmo.ObjectOrientedProgramming.Lab1.Models;
+namespace Route;
 
 public class Route
 {
@@ -11,31 +11,30 @@ public class Route
 
     public Route(IReadOnlyCollection<IRouteSegment> segments, Speed finalSpeedLimit)
     {
-        _segments = segments ?? throw new ArgumentNullException(nameof(segments));
-        if (segments.Count == 0) throw new ArgumentException("Дорога должна состоять хоть из одного сегмента", nameof(segments));
+        if (segments.Count == 0)
+            throw new ArgumentException("Дорога должна состоять хоть из одного сегмента", nameof(segments));
+
+        _segments = segments;
         _finalSpeedLimit = finalSpeedLimit;
     }
 
-    public ResultWithTime Pass(Train train)
+    public RoutePassResult Pass(Train train)
     {
-        if (train == null)
-            throw new ArgumentNullException(nameof(train));
-        
-        Time totalTime = Time.Zero;
+        var totalTime = Time.Zero;
 
-        foreach (IRouteSegment segment in _segments)
+        foreach (var segment in _segments)
         {
-            ResultWithTime segmentResult = segment.Pass(train);
-            if (segmentResult is ResultWithTime.Failure)
-                return new ResultWithTime.Failure();
+            var seg = segment.Pass(train);
+            if (seg is SegmentPassResult.Failure f)
+                return new RoutePassResult.Failure("Прохождение сегмента не удалось: " + f.Reason);
 
-            var success = (ResultWithTime.Success)segmentResult;
-            totalTime = new Time(totalTime.Value + success.Time.Value);
+            var s = (SegmentPassResult.Success)seg;
+            totalTime = new Time(totalTime.Value + s.Time.Value);
         }
 
         if (train.CurrentSpeed > _finalSpeedLimit)
-            return new ResultWithTime.Failure();
+            return new RoutePassResult.Failure("Финаловая скорость слишком велика для поезда");
 
-        return new ResultWithTime.Success(totalTime);
+        return new RoutePassResult.Success(totalTime);
     }
 }

@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab1.Results;
+namespace Unit;
 
 public record Unit
 {
