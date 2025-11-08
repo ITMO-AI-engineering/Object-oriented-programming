@@ -24,7 +24,7 @@ public class Train
 
     public ApplyForceResult ApplyForce(Force force)
     {
-        if (System.Math.Abs(force.Value) > System.Math.Abs(_maxForce.Value))
+        if (Math.Abs(force.Value) > Math.Abs(_maxForce.Value))
             return new ApplyForceResult.Failure();
 
         _currentAcceleration = new Acceleration(force.Value / _mass.Value);
