@@ -10,9 +10,9 @@ public class TestPhysics
     public void ApplyForce_ShouldSetAcceleration_WhenForceIsApplied()
     {
         // arrange
-        var train = TestDataFactory.CreateCustomTrain(mass: 1000, maxForce: 5000); 
+        var train = TestDataFactory.CreateCustomTrain(mass: 1000, maxForce: 5000);
         var force = new Force(1000);
-
+        
         // act
         var result = train.ApplyForce(force);
 
@@ -38,7 +38,7 @@ public class TestPhysics
     public void CalculatePassageTime_ShouldFail_WhenNoSpeedAndNoAcceleration()
     {
         // arrange
-        var train = TestDataFactory.CreateStandardTrain(); 
+        var train = TestDataFactory.CreateStandardTrain();
         var length = new Distance(100);
 
         // act
@@ -71,8 +71,8 @@ public class TestPhysics
     public void CalculatePassageTime_ShouldRespectMaxSpeedCap()
     {
         // arrange
-        var train = TestDataFactory.CreateCustomTrain(maxForce: 200000); 
-        var force = new Force(100000); 
+        var train = TestDataFactory.CreateCustomTrain(maxForce: 200000);
+        var force = new Force(100000);
         var length = new Distance(10000);
 
         var apply = train.ApplyForce(force);

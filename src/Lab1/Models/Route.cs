@@ -27,7 +27,7 @@ public class Route
         foreach (var segment in _segments)
         {
             var segmentResult = segment.Pass(train);
-            
+
             if (segmentResult is not SegmentPassResult.Success successResult)
                 return new RoutePassResult.Failure();
 

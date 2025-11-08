@@ -19,7 +19,7 @@ public class TestRoute
             new PowerPath(new Distance(100), new Force(2000)),
             new Station(new Time(5), new Speed(40), new Time(2)),
         };
-        var route = new Route(segments, new Speed(40)); 
+        var route = new Route(segments, new Speed(40));
 
         train.ApplyForce(new Force(2000));
 
@@ -28,7 +28,7 @@ public class TestRoute
 
         // assert
         var success = Assert.IsType<RoutePassResult.Success>(result);
-        Assert.True(success.Time.Value > 0); 
+        Assert.True(success.Time.Value > 0);
     }
 
     [Fact]
@@ -40,7 +40,7 @@ public class TestRoute
         {
             new PowerPath(new Distance(100), new Force(50000)),
         };
-        var route = new Route(segments, new Speed(40)); 
+        var route = new Route(segments, new Speed(40));
 
         // act
         var result = route.Pass(train);
