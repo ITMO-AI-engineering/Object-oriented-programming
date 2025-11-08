@@ -5,35 +5,35 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Models;
 
 public class Train
 {
-    public Speed CurrentSpeed { get; private set; }
-    public Acceleration CurrentAcceleration { get; private set; }
-
     private readonly Mass _mass;
     private readonly Force _maxForce;
     private readonly Time _precision;
+    private Acceleration _currentAcceleration;
 
-    public Train(Mass mass, Speed maxSpeed, Force maxForce, Time precision)
+    public Train(Mass mass, Force maxForce, Time precision)
     {
         _mass = mass;
         _maxForce = maxForce;
         _precision = precision;
 
         CurrentSpeed = Speed.Zero;
-        CurrentAcceleration = Acceleration.Zero;
+        _currentAcceleration = Acceleration.Zero;
     }
+
+    public Speed CurrentSpeed { get; private set; }
 
     public ApplyForceResult ApplyForce(Force force)
     {
         if (System.Math.Abs(force.Value) > System.Math.Abs(_maxForce.Value))
             return new ApplyForceResult.Failure();
 
-        CurrentAcceleration = new Acceleration(force.Value / _mass.Value);
+        _currentAcceleration = new Acceleration(force.Value / _mass.Value);
         return new ApplyForceResult.Success();
     }
 
     public TrainPassageTimeResult CalculatePassageTime(Distance length)
     {
-        if (CurrentSpeed == Speed.Zero && CurrentAcceleration == Acceleration.Zero)
+        if (CurrentSpeed == Speed.Zero && _currentAcceleration == Acceleration.Zero)
             return new TrainPassageTimeResult.Failure();
 
         Distance traveled = Distance.Zero;
@@ -42,7 +42,7 @@ public class Train
 
         while (traveled < length)
         {
-            Speed newSpeed = speed + new Speed(CurrentAcceleration.Value * _precision.Value);
+            Speed newSpeed = speed + new Speed(_currentAcceleration.Value * _precision.Value);
 
             if (newSpeed.Value < 0)
                 return new TrainPassageTimeResult.Failure();
@@ -53,7 +53,7 @@ public class Train
             if (distanceStep <= Distance.Zero)
                 return new TrainPassageTimeResult.Failure();
 
-            traveled = traveled + distanceStep;
+            traveled += distanceStep;
 
             totalTime = new Time(totalTime.Value + _precision.Value);
             speed = newSpeed;
@@ -63,11 +63,11 @@ public class Train
         return new TrainPassageTimeResult.Success(totalTime);
     }
 
-    public void ResetAcceleration() => CurrentAcceleration = Acceleration.Zero;
+    public void ResetAcceleration() => _currentAcceleration = Acceleration.Zero;
 
     public void Reset()
     {
         CurrentSpeed = Speed.Zero;
-        CurrentAcceleration = Acceleration.Zero;
+        _currentAcceleration = Acceleration.Zero;
     }
 }

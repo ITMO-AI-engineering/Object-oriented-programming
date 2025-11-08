@@ -11,12 +11,8 @@ public class Route
 
     public Route(IReadOnlyCollection<IRouteSegment> segments, Speed finalSpeedLimit)
     {
-        if (segments is null)
-            throw new ArgumentNullException(nameof(segments));
         if (segments.Count == 0)
             throw new ArgumentException("Дорога должна состоять хоть из одного сегмента", nameof(segments));
-        if (finalSpeedLimit is null)
-            throw new ArgumentNullException(nameof(finalSpeedLimit));
         if (finalSpeedLimit.Value < 0)
             throw new ArgumentOutOfRangeException(nameof(finalSpeedLimit), "Финальная скорость не может быть отрицательной");
 
@@ -26,9 +22,6 @@ public class Route
 
     public RoutePassResult Pass(Train train)
     {
-        if (train is null)
-            throw new ArgumentNullException(nameof(train));
-
         var totalTime = Time.Zero;
 
         foreach (var segment in _segments)
