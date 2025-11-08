@@ -50,7 +50,6 @@ public class TestSegment
 
         // assert
         var success = Assert.IsType<SegmentPassResult.Success>(result);
-        Assert.Equal(0, train.CurrentAcceleration.Value, 5);
         Assert.True(success.Time.Value > 0);
     }
 

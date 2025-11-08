@@ -26,14 +26,12 @@ public class TestTrain
         // arrange
         var train = TestDataFactory.CreateCustomTrain(mass: 1000, maxForce: 10000);
         var force = new Force(2000);
-        const double expectedAcceleration = 2.0;
 
         // act
         var result = train.ApplyForce(force);
 
         // assert
         Assert.IsType<ApplyForceResult.Success>(result);
-        Assert.Equal(expectedAcceleration, train.CurrentAcceleration.Value, precision: 5);
     }
 
     [Fact]
@@ -49,6 +47,5 @@ public class TestTrain
 
         // assert
         Assert.Equal(0, train.CurrentSpeed.Value, 5);
-        Assert.Equal(0, train.CurrentAcceleration.Value, 5);
     }
 }

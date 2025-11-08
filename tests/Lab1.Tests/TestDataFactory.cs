@@ -10,16 +10,14 @@ public static class TestDataFactory
     {
         return new Train(
             new Mass(1000),
-            new Speed(50),
             new Force(5000),
             new Time(0.1));
     }
 
-    public static Train CreateCustomTrain(double mass = 1000, double maxSpeed = 50, double maxForce = 5000, double precision = 0.1)
+    public static Train CreateCustomTrain(double mass = 1000, double maxForce = 5000, double precision = 0.1)
     {
         return new Train(
             new Mass(mass),
-            new Speed(maxSpeed),
             new Force(maxForce),
             new Time(precision));
     }
