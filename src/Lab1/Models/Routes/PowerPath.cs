@@ -1,7 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-namespace PowerPath;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Routes;
 
 public class PowerPath : IRouteSegment
 {
@@ -16,17 +16,15 @@ public class PowerPath : IRouteSegment
 
     public SegmentPassResult Pass(Train train)
     {
-        var forceResult = train.ApplyForce(_appliedForce);
-        if (forceResult is ApplyForceResult.Failure f)
-            return new SegmentPassResult.Failure($"Сила не применена: {f.Reason}");
+        var applyResult = train.ApplyForce(_appliedForce);
+        if (applyResult is ApplyForceResult.Failure)
+            return new SegmentPassResult.Failure();
 
         var timeResult = train.CalculatePassageTime(_length);
-        if (timeResult is TrainPassageTimeResult.Success success)
-            return new SegmentPassResult.Success(success.Time);
-
-        if (timeResult is TrainPassageTimeResult.Failure failure)
-            return new SegmentPassResult.Failure(failure.Reason);
-
-        return new SegmentPassResult.Failure("Ошибка");
+        return timeResult switch
+        {
+            TrainPassageTimeResult.Success success => new SegmentPassResult.Success(success.Time),
+            _ => new SegmentPassResult.Failure(),
+        };
     }
 }

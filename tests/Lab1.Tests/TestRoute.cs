@@ -36,9 +36,10 @@ public class TestRoute
     {
         // arrange
         var train = TestDataFactory.CreateCustomTrain(maxForce: 1000);
-        var segments = new IRouteSegment[]
+        IRouteSegment[] segments = new IRouteSegment[]
         {
-            new PowerPath(new Distance(100), new Force(50000)), 
+            new PowerPath(new Distance(100), new Force(50000)),
+        };
         var route = new Route(segments, new Speed(40)); 
 
         // act

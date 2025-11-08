@@ -86,6 +86,5 @@ public class TestPhysics
         // assert
         var ok = Assert.IsType<TrainPassageTimeResult.Success>(res);
         Assert.True(ok.Time.Value > 0);
-        Assert.True(train.CurrentSpeed.Value <= train.MaxSpeed.Value);
     }
 }

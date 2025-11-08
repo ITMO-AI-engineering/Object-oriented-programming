@@ -1,24 +1,22 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-namespace Train;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models;
 
 public class Train
 {
-    public Mass Mass { get; }
-    public Speed MaxSpeed { get; }
     public Speed CurrentSpeed { get; private set; }
     public Acceleration CurrentAcceleration { get; private set; }
 
+    private readonly Mass _mass;
     private readonly Force _maxForce;
     private readonly Time _precision;
 
     public Train(Mass mass, Speed maxSpeed, Force maxForce, Time precision)
     {
-        Mass = mass ?? throw new ArgumentNullException(nameof(mass));
-        MaxSpeed = maxSpeed ?? throw new ArgumentNullException(nameof(maxSpeed));
-        _maxForce = maxForce ?? throw new ArgumentNullException(nameof(maxForce));
-        _precision = precision ?? throw new ArgumentNullException(nameof(precision));
+        _mass = mass;
+        _maxForce = maxForce;
+        _precision = precision;
 
         CurrentSpeed = Speed.Zero;
         CurrentAcceleration = Acceleration.Zero;
@@ -26,42 +24,36 @@ public class Train
 
     public ApplyForceResult ApplyForce(Force force)
     {
-        if (Math.Abs(force.Value) > Math.Abs(_maxForce.Value))
-            return new ApplyForceResult.Failure("Слишком большая сила для поезда");
+        if (System.Math.Abs(force.Value) > System.Math.Abs(_maxForce.Value))
+            return new ApplyForceResult.Failure();
 
-        CurrentAcceleration = new Acceleration(force.Value / Mass.Value);
+        CurrentAcceleration = new Acceleration(force.Value / _mass.Value);
         return new ApplyForceResult.Success();
     }
 
     public TrainPassageTimeResult CalculatePassageTime(Distance length)
     {
-        if (_precision is null || _precision.Value <= 0)
-            return new TrainPassageTimeResult.Failure("Отрицательная точность расчёта времени");
-
         if (CurrentSpeed == Speed.Zero && CurrentAcceleration == Acceleration.Zero)
-            return new TrainPassageTimeResult.Failure("Нулевая скорость и ускорение");
+            return new TrainPassageTimeResult.Failure();
 
-        Distance remainingDistance = length;
+        Distance traveled = Distance.Zero;
         Time totalTime = Time.Zero;
         Speed speed = CurrentSpeed;
 
-        while (remainingDistance > Distance.Zero)
+        while (traveled < length)
         {
             Speed newSpeed = speed + new Speed(CurrentAcceleration.Value * _precision.Value);
 
-            if (newSpeed > MaxSpeed)
-                newSpeed = MaxSpeed;
-
             if (newSpeed.Value < 0)
-                return new TrainPassageTimeResult.Failure("Скорость < 0");
+                return new TrainPassageTimeResult.Failure();
 
-            Speed avgSpeed = new Speed((speed.Value + newSpeed.Value) / 2);
-            Distance distanceStep = new Distance(avgSpeed.Value * _precision.Value);
+            Speed averageSpeed = new Speed((speed.Value + newSpeed.Value) / 2);
+            Distance distanceStep = new Distance(averageSpeed.Value * _precision.Value);
 
-            if (remainingDistance > distanceStep)
-                remainingDistance = new Distance(remainingDistance.Value - distanceStep.Value);
-            else
-                remainingDistance = Distance.Zero;
+            if (distanceStep <= Distance.Zero)
+                return new TrainPassageTimeResult.Failure();
+
+            traveled = traveled + distanceStep;
 
             totalTime = new Time(totalTime.Value + _precision.Value);
             speed = newSpeed;

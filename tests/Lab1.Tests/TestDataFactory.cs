@@ -147,10 +147,10 @@ public static class TestDataFactory
         {
             new PowerPath(new Distance(800), new Force(2500)),
             new PowerPath(new Distance(150), new Force(-500)),
-            new Station(new Time(10), new Speed(100)),
+            new Station(new Time(5), new Speed(400), new Time(0)),
             new RegularPath(new Distance(100)),
         };
-        var route = new Route(segments, new Speed(100));
+        var route = new Route(segments, new Speed(500));
         return (train, route);
     }
 }

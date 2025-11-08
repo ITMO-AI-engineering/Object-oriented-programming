@@ -1,11 +1,11 @@
 using Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 using Itmo.ObjectOrientedProgramming.Lab1.Results;
 
-namespace RegularPath;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models.Routes;
 
 public class RegularPath : IRouteSegment
 {
-    public Distance Length { get; }
+    private Distance Length { get; }
 
     public RegularPath(Distance length)
     {
@@ -14,14 +14,11 @@ public class RegularPath : IRouteSegment
 
     public SegmentPassResult Pass(Train train)
     {
-        var res = train.CalculatePassageTime(Length);
-
-        if (res is TrainPassageTimeResult.Success success)
-            return new SegmentPassResult.Success(success.Time);
-
-        if (res is TrainPassageTimeResult.Failure failure)
-            return new SegmentPassResult.Failure(failure.Reason);
-
-        return new SegmentPassResult.Failure("Ошибка");
+        var timeResult = train.CalculatePassageTime(Length);
+        return timeResult switch
+        {
+            TrainPassageTimeResult.Success success => new SegmentPassResult.Success(success.Time),
+            _ => new SegmentPassResult.Failure(),
+        };
     }
 }

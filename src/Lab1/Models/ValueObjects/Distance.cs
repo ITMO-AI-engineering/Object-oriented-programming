@@ -1,12 +1,14 @@
-namespace Distance;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Models.ValueObjects;
 
 public record Distance
 {
-    public double Value { get; }
+    private double Value { get; }
 
     public Distance(double value)
     {
-        if (value < 0) throw new ArgumentOutOfRangeException(nameof(value), "Растояние не должно быть отрицательным");
+        if (value < 0)
+            throw new ArgumentOutOfRangeException(nameof(value), "Расстояние < 0");
+
         Value = value;
     }
 
@@ -14,12 +16,7 @@ public record Distance
 
     public static Distance operator +(Distance a, Distance b) => new(a.Value + b.Value);
 
-    public static Distance operator -(Distance a, Distance b)
-    {
-        double result = a.Value - b.Value;
-        if (result < 0) throw new InvalidOperationException("Расстояние не должно быть отрицательным");
-        return new(result);
-    }
+    public static Distance operator -(Distance a, Distance b) => new(a.Value - b.Value);
 
     public static bool operator <=(Distance a, Distance b) => a.Value <= b.Value;
     public static bool operator >=(Distance a, Distance b) => a.Value >= b.Value;

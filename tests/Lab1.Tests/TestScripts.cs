@@ -16,7 +16,7 @@ public class TestScripts
 
         // assert
         if (result is RoutePassResult.Failure failure)
-            Assert.Fail("Сценарий не проходит:" + {failure.Reason});
+            Assert.Fail("Сценарий не проходит");
 
         var success = Assert.IsType<RoutePassResult.Success>(result);
         Assert.True(success.Time.Value > 0);
@@ -46,7 +46,7 @@ public class TestScripts
 
         // assert
         if (result is RoutePassResult.Failure failure)
-            Assert.Fail($"Сценарий не проходит:" + failure.Reason);
+            Assert.Fail($"Сценарий не проходит");
 
         Assert.IsType<RoutePassResult.Success>(result);
     }
