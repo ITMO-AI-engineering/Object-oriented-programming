@@ -12,7 +12,7 @@ public class TestPhysics
         // arrange
         var train = TestDataFactory.CreateCustomTrain(mass: 1000, maxForce: 5000);
         var force = new Force(1000);
-        
+
         // act
         var result = train.ApplyForce(force);
 
