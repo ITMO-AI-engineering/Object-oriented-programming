@@ -1,6 +1,8 @@
+using Itmo.ObjectOrientedProgramming.Lab2.Logging;
+
 namespace Itmo.ObjectOrientedProgramming.Lab2.Tests;
 
-public class MockLogger : Itmo.ObjectOrientedProgramming.Lab2.Logging.ILogger
+public class MockLogger : ILogger
 {
     public bool HasLogged { get; private set; }
 

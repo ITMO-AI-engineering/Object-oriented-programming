@@ -18,7 +18,7 @@ public class User
         MessageStatus? messageStatus = FindMessageStatus(message);
         if (messageStatus is null)
         {
-            return new Results.MarkAsReadResult.NotFound();
+            return new MarkAsReadResult.NotFound();
         }
 
         return messageStatus.MarkAsRead();
