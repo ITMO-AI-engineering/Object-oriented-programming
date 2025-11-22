@@ -4,9 +4,9 @@ public class TextNotificationSystem : INotificationSystem
 {
     private readonly string _message;
 
-    public TextNotificationSystem(string? message)
+    public TextNotificationSystem(string message = "Suspicious content!")
     {
-        _message = string.IsNullOrWhiteSpace(message) ? "Suspicious content!" : message;
+        _message = message;
     }
 
     public void Notify()
