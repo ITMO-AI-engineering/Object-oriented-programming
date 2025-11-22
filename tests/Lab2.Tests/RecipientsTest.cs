@@ -119,7 +119,7 @@ public class RecipientsTest
         var mockLogger = new MockLogger();
         var user = new User();
         var userRecipient = new UserRecipient(user);
-        var decoratedRecipient = new LoggingRecipientDecorator(userRecipient, mockLogger);
+        var decoratedRecipient = new LoggingRecipient(userRecipient, mockLogger);
         var message = new Message(new MessageHeader("Test Header"), new MessageBody("Test Body"), MessageImportanceLevel.High);
 
         // Act
@@ -136,7 +136,7 @@ public class RecipientsTest
         // Arrange
         var user = new User();
         var userRecipient = new UserRecipient(user);
-        var decoratedRecipient = new ImportanceRecipientDecorator(userRecipient, MessageImportanceLevel.High);
+        var decoratedRecipient = new ImportanceRecipient(userRecipient, MessageImportanceLevel.High);
         var lowMessage = new Message(new MessageHeader("Low"), new MessageBody("Body"), MessageImportanceLevel.Low);
         var highMessage = new Message(new MessageHeader("High"), new MessageBody("Body"), MessageImportanceLevel.High);
 
