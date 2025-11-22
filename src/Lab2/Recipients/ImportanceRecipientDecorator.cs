@@ -19,7 +19,7 @@ public class ImportanceRecipientDecorator : IRecipient
 
         if (message.ImportanceLevel >= _minImportance)
         {
-             _recipient.Receive(message);
+            _recipient.Receive(message);
         }
     }
 }
