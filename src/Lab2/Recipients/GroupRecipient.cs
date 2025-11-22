@@ -6,7 +6,7 @@ public class GroupRecipient : IRecipient
 {
     private readonly IReadOnlyCollection<IRecipient> _recipients;
 
-    public GroupRecipient(IEnumerable<IRecipient> recipients, string name = "Group")
+    public GroupRecipient(IEnumerable<IRecipient> recipients)
     {
         var recipientsList = recipients?.ToList();
         if (recipientsList == null || recipientsList.Count == 0)
@@ -15,10 +15,7 @@ public class GroupRecipient : IRecipient
         }
 
         _recipients = recipientsList;
-        Name = name;
     }
-
-    public string Name { get; }
 
     public void Receive(Message message)
     {

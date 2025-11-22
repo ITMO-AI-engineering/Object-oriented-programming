@@ -13,11 +13,10 @@ public class FormattingArchiver : IArchiver
         _formatter = formatter;
     }
 
-    public IReadOnlyCollection<string> FormattedMessages => _formattedMessages;
-
     public void Archive(Message message)
     {
-        string formattedMessage = _formatter.FormatMessage(message);
-        _formattedMessages.Add(formattedMessage);
+        string formattedHeader = _formatter.FormatHeader(message.Header.Value);
+        string formattedBody = _formatter.FormatBody(message.Body.Value);
+        _formattedMessages.Add($"{formattedHeader}\n{formattedBody}");
     }
 }

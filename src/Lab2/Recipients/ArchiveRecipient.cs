@@ -7,13 +7,10 @@ public class ArchiveRecipient : IRecipient
 {
     private readonly IArchiver _archiver;
 
-    public ArchiveRecipient(IArchiver archiver, string name)
+    public ArchiveRecipient(IArchiver archiver)
     {
         _archiver = archiver;
-        Name = name;
     }
-
-    public string Name { get; }
 
     public void Receive(Message message)
     {

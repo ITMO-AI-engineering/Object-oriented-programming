@@ -11,15 +11,11 @@ public class NotificationSystemRecipient : IRecipient
 
     public NotificationSystemRecipient(
         INotificationSystem notificationSystem,
-        IEnumerable<string> suspiciousWords,
-        string name)
+        IEnumerable<string> suspiciousWords)
     {
         _notificationSystem = notificationSystem;
         _suspiciousWords = suspiciousWords?.Select(w => w.ToLowerInvariant()).ToList() ?? new List<string>();
-        Name = name;
     }
-
-    public string Name { get; }
 
     public void Receive(Message message)
     {

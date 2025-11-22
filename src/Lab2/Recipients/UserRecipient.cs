@@ -11,11 +11,8 @@ public class UserRecipient : IRecipient
         _user = user;
     }
 
-    public string Name => _user.Name;
-
     public void Receive(Message message)
     {
-        ArgumentNullException.ThrowIfNull(message);
         _user.Receive(message);
     }
 }

@@ -3,7 +3,7 @@ using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.Tests;
 
-public class TestMessage
+public class MessageTest
 {
     [Fact]
     public void Message_ShouldCreateWithValidParameters()
@@ -14,7 +14,7 @@ public class TestMessage
         MessageImportanceLevel importanceLevel = MessageImportanceLevel.High;
 
         // Act
-        var message = new Message(header, body, importanceLevel);
+        var message = new Message(new MessageHeader(header), new MessageBody(body), importanceLevel);
 
         // Assert
         Assert.Equal(header, message.Header.Value);
@@ -26,14 +26,14 @@ public class TestMessage
     public void Message_ShouldThrowException_WhenHeaderIsNull()
     {
         // Arrange & Act & Assert
-        Assert.Throws<ArgumentException>(() => new Message("   ", "body", MessageImportanceLevel.Normal));
+        Assert.Throws<ArgumentException>(() => new Message(new MessageHeader("   "), new MessageBody("body"), MessageImportanceLevel.Normal));
     }
 
     [Fact]
     public void Message_ShouldAcceptEmptyBody()
     {
         // Arrange & Act
-        var message = new Message("header", string.Empty, MessageImportanceLevel.Normal);
+        var message = new Message(new MessageHeader("header"), new MessageBody(string.Empty), MessageImportanceLevel.Normal);
 
         // Assert
         Assert.Equal(string.Empty, message.Body.Value);
@@ -51,7 +51,7 @@ public class TestMessage
         string body = "Test Body";
 
         // Act
-        var message = new Message(header, body, importanceLevel);
+        var message = new Message(new MessageHeader(header), new MessageBody(body), importanceLevel);
 
         // Assert
         Assert.Equal(importanceLevel, message.ImportanceLevel);
@@ -61,7 +61,7 @@ public class TestMessage
     public void Message_ShouldHaveCorrectHeaderAndBody()
     {
         // Arrange
-        var message = new Message("Test Header", "Test Body", MessageImportanceLevel.High);
+        var message = new Message(new MessageHeader("Test Header"), new MessageBody("Test Body"), MessageImportanceLevel.High);
 
         // Act & Assert
         Assert.Equal("Test Header", message.Header.Value);

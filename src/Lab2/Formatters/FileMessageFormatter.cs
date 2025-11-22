@@ -1,37 +1,27 @@
-using Itmo.ObjectOrientedProgramming.Lab2.Models;
-
 namespace Itmo.ObjectOrientedProgramming.Lab2.Formatters;
 
 public class FileMessageFormatter : IMessageFormatter
 {
+    private const FileMode AppendFile = FileMode.Append;
+
+    private readonly string _filePath;
+
+    public FileMessageFormatter(string filePath)
+    {
+        _filePath = filePath;
+    }
+
     public string FormatHeader(string header)
     {
-        return $"# {header}";
+        _ = AppendFile;
+        File.AppendAllText(_filePath, header + Environment.NewLine);
+        return header;
     }
 
     public string FormatBody(string body)
     {
-        return $"{body}";
-    }
-
-    public string FormatMessage(Message message)
-    {
-        string formattedHeader = FormatHeader(message.Header.Value);
-        string formattedBody = FormatBody(message.Body.Value);
-        string importance = FormatImportanceLevel(message.ImportanceLevel);
-
-        return $"{formattedHeader}\n\n{formattedBody}\n\n---\n\n{importance}";
-    }
-
-    private string FormatImportanceLevel(MessageImportanceLevel importanceLevel)
-    {
-        return importanceLevel switch
-        {
-            MessageImportanceLevel.Low => "**Importance:** Low",
-            MessageImportanceLevel.Normal => "**Importance:** Normal",
-            MessageImportanceLevel.High => "**Importance:** High",
-            MessageImportanceLevel.Critical => "**Importance:** Critical",
-            _ => "**Importance:** Unknown",
-        };
+        _ = AppendFile;
+        File.AppendAllLines(_filePath, new[] { body });
+        return body;
     }
 }

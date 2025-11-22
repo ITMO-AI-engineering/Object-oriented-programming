@@ -1,7 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab2.Models;
-using Itmo.ObjectOrientedProgramming.Lab2.Recipients;
 
-namespace Itmo.ObjectOrientedProgramming.Lab2.Decorators;
+namespace Itmo.ObjectOrientedProgramming.Lab2.Recipients;
 
 public class ImportanceRecipientDecorator : IRecipient
 {
@@ -10,21 +9,17 @@ public class ImportanceRecipientDecorator : IRecipient
 
     public ImportanceRecipientDecorator(IRecipient recipient, MessageImportanceLevel minImportance)
     {
-        _recipient = recipient ?? throw new ArgumentNullException(nameof(recipient));
+        _recipient = recipient;
         _minImportance = minImportance;
     }
-
-    public string Name => _recipient.Name;
 
     public void Receive(Message message)
     {
         ArgumentNullException.ThrowIfNull(message);
 
-        if (message.ImportanceLevel < _minImportance)
+        if (message.ImportanceLevel >= _minImportance)
         {
-            return;
+             _recipient.Receive(message);
         }
-
-        _recipient.Receive(message);
     }
 }
