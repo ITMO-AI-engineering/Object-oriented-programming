@@ -2,12 +2,12 @@ using Itmo.ObjectOrientedProgramming.Lab2.Models;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.Recipients;
 
-public class ImportanceRecipientDecorator : IRecipient
+public class ImportanceRecipient : IRecipient
 {
     private readonly IRecipient _recipient;
     private readonly MessageImportanceLevel _minImportance;
 
-    public ImportanceRecipientDecorator(IRecipient recipient, MessageImportanceLevel minImportance)
+    public ImportanceRecipient(IRecipient recipient, MessageImportanceLevel minImportance)
     {
         _recipient = recipient;
         _minImportance = minImportance;

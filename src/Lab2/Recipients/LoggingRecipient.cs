@@ -3,12 +3,12 @@ using Itmo.ObjectOrientedProgramming.Lab2.Models;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.Recipients;
 
-public class LoggingRecipientDecorator : IRecipient
+public class LoggingRecipient : IRecipient
 {
     private readonly IRecipient _recipient;
     private readonly ILogger _logger;
 
-    public LoggingRecipientDecorator(IRecipient recipient, ILogger logger)
+    public LoggingRecipient(IRecipient recipient, ILogger logger)
     {
         _recipient = recipient;
         _logger = logger;
