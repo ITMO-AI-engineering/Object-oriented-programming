@@ -15,6 +15,18 @@ public class Battle
 
     public BattleResult Fight()
     {
+        bool player1HasAlive = _player1.HasAliveEntities;
+        bool player2HasAlive = _player2.HasAliveEntities;
+
+        if (!player1HasAlive && !player2HasAlive)
+            return BattleResult.Draw;
+
+        if (!player1HasAlive)
+            return BattleResult.Player2Wins;
+
+        if (!player2HasAlive)
+            return BattleResult.Player1Wins;
+
         bool player1Turn = true;
         int turnsWithoutProgress = 0;
         const int maxTurnsWithoutProgress = 100;
@@ -24,22 +36,11 @@ public class Battle
             PlayerBoard attackerBoard = player1Turn ? _player1 : _player2;
             PlayerBoard defenderBoard = player1Turn ? _player2 : _player1;
 
-            if (!attackerBoard.HasAliveEntities && !defenderBoard.HasAliveEntities)
-                return BattleResult.Draw;
-
-            if (!attackerBoard.HasAliveEntities)
-                return player1Turn ? BattleResult.Player2Wins : BattleResult.Player1Wins;
-
-            if (!defenderBoard.HasAliveEntities)
-                return player1Turn ? BattleResult.Player1Wins : BattleResult.Player2Wins;
-
             Interfaces.IMonster? attacker = attackerBoard.GetNextAttacker();
             Interfaces.IMonster? defender = defenderBoard.GetNextDefender();
 
             if (attacker is null)
             {
-                if (!defenderBoard.HasAliveEntities)
-                    return player1Turn ? BattleResult.Player1Wins : BattleResult.Player2Wins;
                 Interfaces.IMonster? otherAttacker = defenderBoard.GetNextAttacker();
                 if (otherAttacker is null)
                     return BattleResult.Draw;
@@ -52,10 +53,10 @@ public class Battle
             if (defender is null)
                 return player1Turn ? BattleResult.Player1Wins : BattleResult.Player2Wins;
 
-            int defenderHealthBefore = defender.Health;
+            int defenderHealthBefore = defender.Health.Value;
             attacker.AttackMonster(defender);
 
-            if (defender.Health < defenderHealthBefore)
+            if (defender.Health.Value < defenderHealthBefore)
             {
                 turnsWithoutProgress = 0;
             }

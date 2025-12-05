@@ -1,5 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Effects;
-using Itmo.ObjectOrientedProgramming.Lab3.Monster;
+using Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Tests;
@@ -11,14 +11,14 @@ public class TestCreatures
     {
         // Arrange
         var analyst = new BattleAnalyst();
-        var target = new Models.Monster(3, 10);
+        var target = new Monster(3, 10);
 
         // Act
         analyst.AttackMonster(target);
 
         // Assert
-        Assert.Equal(4, analyst.Attack);
-        Assert.Equal(6, target.Health);
+        Assert.Equal(3, analyst.Attack);
+        Assert.Equal(7, target.Health);
     }
 
     [Fact]
@@ -26,8 +26,8 @@ public class TestCreatures
     {
         // Arrange
         var analyst = new BattleAnalyst();
-        var target1 = new Models.Monster(3, 10);
-        var target2 = new Models.Monster(3, 10);
+        var target1 = new Monster(3, 10);
+        var target2 = new Monster(3, 10);
 
         // Act
         analyst.AttackMonster(target1);
@@ -35,7 +35,7 @@ public class TestCreatures
         analyst.AttackMonster(target2);
 
         // Assert
-        Assert.Equal(4, analyst.Attack);
+        Assert.Equal(3, analyst.Attack);
         Assert.Equal(attackAfterFirst, analyst.Attack);
     }
 
@@ -44,7 +44,8 @@ public class TestCreatures
     {
         // Arrange
         var fighter = new ViciousFighter();
-        var attacker = new Models.Monster(2, 10);
+        fighter.ModifyHealth(5);
+        var attacker = new Monster(2, 10);
 
         // Act
         attacker.AttackMonster(fighter);
@@ -59,7 +60,7 @@ public class TestCreatures
     {
         // Arrange
         var fighter = new ViciousFighter();
-        var attacker = new Models.Monster(10, 10);
+        var attacker = new Monster(10, 10);
 
         // Act
         attacker.AttackMonster(fighter);
@@ -74,7 +75,7 @@ public class TestCreatures
     {
         // Arrange
         var mimic = new MimicChest();
-        var target = new Models.Monster(5, 2);
+        var target = new Monster(5, 2);
 
         // Act
         mimic.AttackMonster(target);
@@ -92,7 +93,7 @@ public class TestCreatures
         var mimic = new MimicChest();
         mimic.ModifyAttack(9);
         mimic.ModifyHealth(9);
-        var target = new Models.Monster(5, 2);
+        var target = new Monster(5, 2);
 
         // Act
         mimic.AttackMonster(target);
@@ -107,7 +108,7 @@ public class TestCreatures
     {
         // Arrange
         var horror = new ImmortalHorror();
-        var attacker = new Models.Monster(10, 10);
+        var attacker = new Monster(10, 10);
 
         // Act
         attacker.AttackMonster(horror);
@@ -115,7 +116,7 @@ public class TestCreatures
         // Assert
         Assert.True(horror.IsAlive);
         Assert.Equal(1, horror.Health);
-        Assert.Equal(4, horror.Attack);
+        Assert.Equal(1, horror.Attack);
     }
 
     [Fact]
@@ -123,7 +124,7 @@ public class TestCreatures
     {
         // Arrange
         var horror = new ImmortalHorror();
-        var attacker = new Models.Monster(10, 10);
+        var attacker = new Monster(10, 10);
 
         // Act
         attacker.AttackMonster(horror);

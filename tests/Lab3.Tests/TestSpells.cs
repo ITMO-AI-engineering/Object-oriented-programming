@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Effects;
+using Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 using Itmo.ObjectOrientedProgramming.Lab3.Spells;
 using Xunit;
 
@@ -10,7 +11,7 @@ public class TestSpells
     public void StrengthPotion_ShouldIncreaseAttack()
     {
         // Arrange
-        var monster = new Models.Monster(5, 10);
+        var monster = new Monster(5, 10);
         var spell = new StrengthPotion();
 
         // Act
@@ -25,7 +26,7 @@ public class TestSpells
     public void EndurancePotion_ShouldIncreaseHealth()
     {
         // Arrange
-        var monster = new Models.Monster(5, 10);
+        var monster = new Monster(5, 10);
         var spell = new EndurancePotion();
 
         // Act
@@ -40,7 +41,7 @@ public class TestSpells
     public void ProtectionAmulet_ShouldAddMagicShield()
     {
         // Arrange
-        var monster = new Models.Monster(5, 10);
+        var monster = new Monster(5, 10);
         var spell = new ProtectionAmulet();
 
         // Act
@@ -56,7 +57,7 @@ public class TestSpells
     public void MagicMirror_ShouldSwapAttackAndHealth()
     {
         // Arrange
-        var monster = new Models.Monster(5, 10);
+        var monster = new Monster(5, 10);
         var spell = new MagicMirror();
 
         // Act

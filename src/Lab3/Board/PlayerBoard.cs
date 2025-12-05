@@ -1,5 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
 using Itmo.ObjectOrientedProgramming.Lab3.Spells;
+using System.Security.Cryptography;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Board;
 
@@ -7,12 +8,10 @@ public class PlayerBoard
 {
     private const int MaxMonsters = 7;
     private readonly List<IMonster> _monsters;
-    private int _nextAttackerIndex = 0;
-    private int _nextDefenderIndex = 0;
 
-    public PlayerBoard(IEnumerable<IMonster>? initialMonsters = null)
+    public PlayerBoard(IEnumerable<IMonster> initialMonsters)
     {
-        _monsters = initialMonsters?.Select(m => m.Clone()).ToList() ?? new List<IMonster>();
+        _monsters = initialMonsters.Select(m => m.Clone()).ToList();
         if (_monsters.Count > MaxMonsters)
             throw new InvalidOperationException($"Too many monsters");
     }
@@ -35,19 +34,13 @@ public class PlayerBoard
 
     public IMonster? GetNextAttacker()
     {
-        if (!HasAliveEntities)
-            return null;
-
-        var alive = _monsters.Where(m => m.IsAlive && m.Attack > 0).ToList();
+        var alive = _monsters.Where(m => m.IsAlive && m.Attack.Value > 0).ToList();
         if (alive.Count == 0)
             return null;
 
-        if (_nextAttackerIndex >= alive.Count)
-            _nextAttackerIndex = 0;
-
-        IMonster attacker = alive[_nextAttackerIndex];
-        _nextAttackerIndex++;
-        return attacker;
+        using var rng = RandomNumberGenerator.Create();
+        int index = GetRandomIndex(rng, alive.Count);
+        return alive[index];
     }
 
     public IMonster? GetNextDefender()
@@ -56,12 +49,9 @@ public class PlayerBoard
         if (alive.Count == 0)
             return null;
 
-        if (_nextDefenderIndex >= alive.Count)
-            _nextDefenderIndex = 0;
-
-        IMonster defender = alive[_nextDefenderIndex];
-        _nextDefenderIndex++;
-        return defender;
+        using var rng = RandomNumberGenerator.Create();
+        int index = GetRandomIndex(rng, alive.Count);
+        return alive[index];
     }
 
     public void ApplySpellToMonster(IMonster monster, ISpell spell)
@@ -75,4 +65,15 @@ public class PlayerBoard
     }
 
     public IReadOnlyList<IMonster> Entities => _monsters.AsReadOnly();
+
+    private static int GetRandomIndex(RandomNumberGenerator rng, int maxValue)
+    {
+        if (maxValue <= 0)
+            return 0;
+
+        byte[] bytes = new byte[4];
+        rng.GetBytes(bytes);
+        uint randomValue = BitConverter.ToUInt32(bytes, 0);
+        return (int)(randomValue % (uint)maxValue);
+    }
 }

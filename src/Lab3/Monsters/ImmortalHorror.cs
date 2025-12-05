@@ -1,16 +1,16 @@
-namespace Itmo.ObjectOrientedProgramming.Lab3.Monster;
+namespace Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 
-public class ImmortalHorror : Models.Monster
+public class ImmortalHorror : Monster
 {
     private bool _hasRevived = false;
 
-    public ImmortalHorror() : base(4, 4, "ImmortalHorror")
+    public ImmortalHorror() : base(1, 1)
     {
     }
 
     public override void TakeDamage(int damage)
     {
-        int healthBefore = Health;
+        int healthBefore = Health.Value;
         base.TakeDamage(damage);
 
         if (!IsAlive && !_hasRevived && healthBefore > 0)

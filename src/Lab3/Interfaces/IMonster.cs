@@ -1,12 +1,12 @@
+using Itmo.ObjectOrientedProgramming.Lab3.States;
+
 namespace Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
 
 public interface IMonster
 {
-    string Name { get; }
+    Attack Attack { get; }
 
-    int Attack { get; }
-
-    int Health { get; }
+    Health Health { get; }
 
     bool IsAlive { get; }
 

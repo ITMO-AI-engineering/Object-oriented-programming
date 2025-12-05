@@ -1,5 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
-using Itmo.ObjectOrientedProgramming.Lab3.Monster;
+using Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Catalog;
 
@@ -7,6 +7,10 @@ public class MimicChestFactory : IMonsterFactory
 {
     public IMonster CreateMonster()
     {
-        return new MimicChest();
+        return new MonsterBuilder()
+            .WithFactory(() => new MimicChest())
+            .WithAttack(1)
+            .WithHealth(1)
+            .Build();
     }
 }

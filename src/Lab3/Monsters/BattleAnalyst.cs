@@ -1,12 +1,12 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
 
-namespace Itmo.ObjectOrientedProgramming.Lab3.Monster;
+namespace Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 
-public class BattleAnalyst : Models.Monster
+public class BattleAnalyst : Monster
 {
     private bool _boosted = false;
 
-    public BattleAnalyst() : base(2, 4, "BattleAnalyst")
+    public BattleAnalyst() : base(1, 1)
     {
     }
 

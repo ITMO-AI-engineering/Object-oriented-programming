@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Board;
+using Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Tests;
@@ -9,8 +10,8 @@ public class TestBoard
     public void PlayerBoard_ShouldAddMonster()
     {
         // Arrange
-        var board = new PlayerBoard();
-        var monster = new Models.Monster(5, 10);
+        var board = new PlayerBoard(Array.Empty<Monster>());
+        var monster = new Monster(5, 10);
 
         // Act
         board.Add(monster);
@@ -23,26 +24,26 @@ public class TestBoard
     public void PlayerBoard_ShouldNotExceedMaxMonsters()
     {
         // Arrange
-        var board = new PlayerBoard();
+        var board = new PlayerBoard(Array.Empty<Monster>());
 
         // Act
         for (int i = 0; i < 7; i++)
         {
-            board.Add(new Models.Monster(1, 1));
+            board.Add(new Monster(1, 1));
         }
 
         // Assert
-        Assert.Throws<InvalidOperationException>(() => board.Add(new Models.Monster(1, 1)));
+        Assert.Throws<InvalidOperationException>(() => board.Add(new Monster(1, 1)));
     }
 
     [Fact]
     public void PlayerBoard_ShouldGetAttackingMonsters()
     {
         // Arrange
-        var board = new PlayerBoard();
-        board.Add(new Models.Monster(5, 10));
-        board.Add(new Models.Monster(0, 1));
-        var monster = new Models.Monster(3, 1);
+        var board = new PlayerBoard(Array.Empty<Monster>());
+        board.Add(new Monster(5, 10));
+        board.Add(new Monster(0, 1));
+        var monster = new Monster(3, 1);
         board.Add(monster);
 
         Interfaces.IMonster monsterOnBoard = board.Entities.First(m => m.Attack == 3);
@@ -60,9 +61,9 @@ public class TestBoard
     public void PlayerBoard_ShouldGetAttackableMonsters()
     {
         // Arrange
-        var board = new PlayerBoard();
-        board.Add(new Models.Monster(5, 10));
-        var monster = new Models.Monster(3, 1);
+        var board = new PlayerBoard(Array.Empty<Monster>());
+        board.Add(new Monster(5, 10));
+        var monster = new Monster(3, 1);
         board.Add(monster);
 
         Interfaces.IMonster monsterOnBoard = board.Entities.First(m => m.Attack == 3);
@@ -80,9 +81,9 @@ public class TestBoard
     public void PlayerBoard_ShouldGetOnlyAliveMonsters()
     {
         // Arrange
-        var board = new PlayerBoard();
-        var alive = new Models.Monster(5, 10);
-        var dead = new Models.Monster(3, 1);
+        var board = new PlayerBoard(Array.Empty<Monster>());
+        var alive = new Monster(5, 10);
+        var dead = new Monster(3, 1);
         board.Add(alive);
         board.Add(dead);
         Interfaces.IMonster deadMonsterOnBoard = board.Entities.First(m => m.Attack == 3);
@@ -100,8 +101,8 @@ public class TestBoard
     public void PlayerBoard_ShouldCloneMonsters_WhenAdding()
     {
         // Arrange
-        var board = new PlayerBoard();
-        var monster = new Models.Monster(5, 10);
+        var board = new PlayerBoard(Array.Empty<Monster>());
+        var monster = new Monster(5, 10);
 
         // Act
         board.Add(monster);

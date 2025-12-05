@@ -1,24 +1,22 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
+using Itmo.ObjectOrientedProgramming.Lab3.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Effects;
 
 public sealed class MagicShieldMonster : IMonster
 {
     private readonly IMonster _monster;
-    private bool _used = false;
 
-    internal bool Used { get; set; } = false;
+    internal bool Used { get; set; }
 
     public MagicShieldMonster(IMonster monster)
     {
         _monster = monster;
     }
 
-    public string Name => _monster.Name;
+    public Attack Attack => _monster.Attack;
 
-    public int Attack => _monster.Attack;
-
-    public int Health => _monster.Health;
+    public Health Health => _monster.Health;
 
     public bool IsAlive => _monster.IsAlive;
 
@@ -26,9 +24,9 @@ public sealed class MagicShieldMonster : IMonster
 
     public void TakeDamage(int damage)
     {
-        if (!_used)
+        if (!Used)
         {
-            _used = true;
+            Used = true;
             return;
         }
 
@@ -42,7 +40,7 @@ public sealed class MagicShieldMonster : IMonster
     public IMonster Clone()
     {
         var cloned = new MagicShieldMonster(_monster.Clone());
-        cloned.Used = _used;
+        cloned.Used = Used;
         return cloned;
     }
 }

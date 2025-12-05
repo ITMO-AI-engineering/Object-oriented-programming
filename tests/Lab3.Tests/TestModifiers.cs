@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Effects;
+using Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Tests;
@@ -9,7 +10,7 @@ public class TestModifiers
     public void MagicShield_ShouldBlockFirstDamage()
     {
         // Arrange
-        var baseMonster = new Models.Monster(5, 10);
+        var baseMonster = new Monster(5, 10);
         var applier = new MagicShieldApplier();
         Interfaces.IMonster monsterWithShield = applier.ApplyModifier(baseMonster);
 
@@ -25,7 +26,7 @@ public class TestModifiers
     public void MagicShield_ShouldNotBlockSecondDamage()
     {
         // Arrange
-        var baseMonster = new Models.Monster(5, 10);
+        var baseMonster = new Monster(5, 10);
         var applier = new MagicShieldApplier();
         Interfaces.IMonster monsterWithShield = applier.ApplyModifier(baseMonster);
 
@@ -41,10 +42,10 @@ public class TestModifiers
     public void AttackMastery_ShouldAttackTwice()
     {
         // Arrange
-        var baseMonster = new Models.Monster(5, 10);
+        var baseMonster = new Monster(5, 10);
         var applier = new AttackMasteryApplier();
         Interfaces.IMonster monsterWithMastery = applier.ApplyModifier(baseMonster);
-        var target = new Models.Monster(3, 20);
+        var target = new Monster(3, 20);
 
         // Act
         monsterWithMastery.AttackMonster(target);
@@ -57,10 +58,10 @@ public class TestModifiers
     public void AttackMastery_ShouldNotAttackTwice_IfMonsterDies()
     {
         // Arrange
-        var baseMonster = new Models.Monster(5, 2);
+        var baseMonster = new Monster(5, 2);
         var applier = new AttackMasteryApplier();
         Interfaces.IMonster monsterWithMastery = applier.ApplyModifier(baseMonster);
-        var target = new Models.Monster(10, 20);
+        var target = new Monster(10, 20);
 
         // Act
         target.AttackMonster(monsterWithMastery);
@@ -75,14 +76,14 @@ public class TestModifiers
     public void MultipleModifiers_ShouldWorkTogether()
     {
         // Arrange
-        var baseMonster = new Models.Monster(5, 10);
+        var baseMonster = new Monster(5, 10);
         var shieldApplier = new MagicShieldApplier();
         var masteryApplier = new AttackMasteryApplier();
         Interfaces.IMonster monster = masteryApplier.ApplyModifier(shieldApplier.ApplyModifier(baseMonster));
 
         // Act
         monster.TakeDamage(100);
-        var target = new Models.Monster(3, 20);
+        var target = new Monster(3, 20);
         monster.AttackMonster(target);
 
         // Assert

@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Spells;
 
-public sealed class EndurancePotion : ISpell
+public class EndurancePotion : ISpell
 {
     private readonly int _healthIncrease;
 

@@ -1,33 +1,31 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
+using Itmo.ObjectOrientedProgramming.Lab3.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Effects;
 
 public sealed class AttackMasteryMonster : IMonster
 {
     private readonly IMonster _monster;
-    private bool _used = false;
 
-    internal bool Used { get; set; } = false;
+    internal bool Used { get; set; }
 
     public AttackMasteryMonster(IMonster monster)
     {
         _monster = monster;
     }
 
-    public string Name => _monster.Name;
+    public Attack Attack => _monster.Attack;
 
-    public int Attack => _monster.Attack;
-
-    public int Health => _monster.Health;
+    public Health Health => _monster.Health;
 
     public bool IsAlive => _monster.IsAlive;
 
     public void AttackMonster(IMonster target)
     {
         _monster.AttackMonster(target);
-        if (!_used && _monster.IsAlive)
+        if (!Used && _monster.IsAlive)
         {
-            _used = true;
+            Used = true;
             _monster.AttackMonster(target);
         }
     }
@@ -41,7 +39,7 @@ public sealed class AttackMasteryMonster : IMonster
     public IMonster Clone()
     {
         var cloned = new AttackMasteryMonster(_monster.Clone());
-        cloned.Used = _used;
+        cloned.Used = Used;
         return cloned;
     }
 }
