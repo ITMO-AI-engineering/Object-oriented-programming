@@ -7,7 +7,7 @@ public sealed class AttackMasteryMonster : IMonster
 {
     private readonly IMonster _monster;
 
-    internal bool Used { get; set; }
+    private bool Used { get; set; }
 
     public AttackMasteryMonster(IMonster monster)
     {
@@ -30,16 +30,27 @@ public sealed class AttackMasteryMonster : IMonster
         }
     }
 
-    public void TakeDamage(int damage) => _monster.TakeDamage(damage);
+    public void TakeDamage(int damage)
+    {
+        _monster.TakeDamage(damage);
+    }
 
-    public void ModifyAttack(int delta) => _monster.ModifyAttack(delta);
+    public void ModifyAttack(int delta)
+    {
+        _monster.ModifyAttack(delta);
+    }
 
-    public void ModifyHealth(int delta) => _monster.ModifyHealth(delta);
+    public void ModifyHealth(int delta)
+    {
+        _monster.ModifyHealth(delta);
+    }
 
     public IMonster Clone()
     {
-        var cloned = new AttackMasteryMonster(_monster.Clone());
-        cloned.Used = Used;
+        var cloned = new AttackMasteryMonster(_monster.Clone())
+        {
+            Used = Used,
+        };
         return cloned;
     }
 }
