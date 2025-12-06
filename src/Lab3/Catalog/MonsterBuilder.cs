@@ -18,7 +18,7 @@ public class MonsterBuilder
 
     public MonsterBuilder()
     {
-        throw new NotImplementedException();
+        throw new Exception();
     }
 
     public MonsterBuilder WithAttack(Attack attack)

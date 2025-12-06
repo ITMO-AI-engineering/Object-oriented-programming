@@ -1,6 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Catalog;
 using Itmo.ObjectOrientedProgramming.Lab3.Effects;
-using Itmo.ObjectOrientedProgramming.Lab3.Monsters;
+using Itmo.ObjectOrientedProgramming.Lab3.States;
 using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Tests;
@@ -11,12 +11,12 @@ public class TestCatalog
     public void MonsterBuilder_ShouldBuildMonsterWithModifiers()
     {
         // Arrange
-        var builder = new MonsterBuilder();
-        var baseMonster = new Monster(5, 10);
+        MonsterBuilder builder = new MonsterBuilder(new TestMonsterFactory())
+            .WithAttack(new Attack(5))
+            .WithHealth(new Health(10));
 
         // Act
         Interfaces.IMonster monster = builder
-            .WithFactory(() => baseMonster)
             .WithModifier(new MagicShieldApplier())
             .Build();
 
@@ -29,17 +29,16 @@ public class TestCatalog
     public void MonsterBuilder_ShouldBuildMonsterWithMonster()
     {
         // Arrange
-        var builder = new MonsterBuilder();
-        var baseMonster = new Monster(5, 10);
+        MonsterBuilder builder = new MonsterBuilder(new TestMonsterFactory())
+            .WithAttack(new Attack(5))
+            .WithHealth(new Health(10));
 
         // Act
-        Interfaces.IMonster monster = builder
-            .WithFactory(() => baseMonster)
-            .Build();
+        Interfaces.IMonster monster = builder.Build();
 
         // Assert
         Assert.NotNull(monster);
-        Assert.Equal(5, monster.Attack);
-        Assert.Equal(10, monster.Health);
+        Assert.Equal(5, monster.Attack.Value);
+        Assert.Equal(10, monster.Health.Value);
     }
 }

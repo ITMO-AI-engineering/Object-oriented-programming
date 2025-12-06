@@ -32,7 +32,14 @@ public class Battle
                 return new BattleResult.Draw();
 
             if (attacker is null)
-                return player1Turn ? new BattleResult.Player2Wins() : new BattleResult.Player1Wins();
+            {
+                Interfaces.IMonster? otherAttacker = defenderBoard.GetNextAttacker();
+                if (otherAttacker is null)
+                    return new BattleResult.Draw();
+
+                turn++;
+                continue;
+            }
 
             if (defender is null)
                 return player1Turn ? new BattleResult.Player1Wins() : new BattleResult.Player2Wins();
