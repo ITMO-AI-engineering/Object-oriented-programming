@@ -1,12 +1,13 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
+using Itmo.ObjectOrientedProgramming.Lab3.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 
 public class ImmortalHorror : Monster
 {
-    private bool _hasRevived = false;
+    private bool _hasRevived;
 
-    public ImmortalHorror(int attack, int health) : base(attack, health)
+    public ImmortalHorror(Attack attack, Health health) : base(attack, health)
     {
     }
 

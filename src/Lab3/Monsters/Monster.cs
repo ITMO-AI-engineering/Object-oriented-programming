@@ -5,10 +5,10 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 
 public abstract class Monster : IMonster
 {
-    protected Monster(int attack, int health)
+    protected Monster(Attack attack, Health health)
     {
-        Attack = new Attack(attack);
-        Health = new Health(health);
+        Attack = attack;
+        Health = health;
     }
 
     public Attack Attack { get; private set; }
@@ -42,12 +42,12 @@ public abstract class Monster : IMonster
         Health = Health.IncreaseBy(delta);
     }
 
-    public virtual void SetAttack(int value)
+    public virtual void SetAttack(Attack value)
     {
         Attack = new Attack(value);
     }
 
-    public virtual void SetHealth(int value)
+    public virtual void SetHealth(Health value)
     {
         Health = new Health(value);
     }

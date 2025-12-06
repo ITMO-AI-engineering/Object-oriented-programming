@@ -1,10 +1,11 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
+using Itmo.ObjectOrientedProgramming.Lab3.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 
 public class ViciousFighter : Monster
 {
-    public ViciousFighter(int attack, int health) : base(attack, health)
+    public ViciousFighter(Attack attack, Health health) : base(attack, health)
     {
     }
 

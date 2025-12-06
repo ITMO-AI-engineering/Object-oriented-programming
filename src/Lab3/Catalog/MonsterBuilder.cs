@@ -1,27 +1,33 @@
 using Itmo.ObjectOrientedProgramming.Lab3.Effects;
 using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
+using Itmo.ObjectOrientedProgramming.Lab3.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Catalog;
 
 public class MonsterBuilder
 {
     private readonly List<IModifierApplier> _modifierAppliers = new();
-    private readonly System.Func<int, int, IMonster> _factory;
-    private int? _attack;
-    private int? _health;
+    private readonly IMonsterFactory _factory;
+    private Attack? _attack;
+    private Health? _health;
 
-    public MonsterBuilder(System.Func<int, int, IMonster> factory)
+    public MonsterBuilder(IMonsterFactory factory)
     {
         _factory = factory;
     }
 
-    public MonsterBuilder WithAttack(int attack)
+    public MonsterBuilder()
+    {
+        throw new NotImplementedException();
+    }
+
+    public MonsterBuilder WithAttack(Attack attack)
     {
         _attack = attack;
         return this;
     }
 
-    public MonsterBuilder WithHealth(int health)
+    public MonsterBuilder WithHealth(Health health)
     {
         _health = health;
         return this;
@@ -35,14 +41,13 @@ public class MonsterBuilder
 
     public IMonster Build()
     {
-        int attackValue = _attack ?? 1;
-        int healthValue = _health ?? 1;
-        IMonster result = _factory(attackValue, healthValue);
+        Attack attack = _attack ?? new Attack(1);
+        Health health = _health ?? new Health(1);
+
+        IMonster result = _factory.Create(attack, health);
 
         foreach (IModifierApplier applier in _modifierAppliers)
-        {
             result = applier.ApplyModifier(result);
-        }
 
         return result;
     }

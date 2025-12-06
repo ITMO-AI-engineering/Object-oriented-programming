@@ -13,7 +13,7 @@ public class Battle
         _player2 = player2.CloneForBattle();
     }
 
-    public BattleResultType Fight()
+    public BattleResult Fight()
     {
         int turn = 0;
         const int maxTurns = 200;
@@ -21,6 +21,7 @@ public class Battle
         while (turn < maxTurns)
         {
             bool player1Turn = turn % 2 == 0;
+
             PlayerBoard attackerBoard = player1Turn ? _player1 : _player2;
             PlayerBoard defenderBoard = player1Turn ? _player2 : _player1;
 
@@ -28,18 +29,18 @@ public class Battle
             Interfaces.IMonster? defender = defenderBoard.GetNextDefender();
 
             if (attacker is null && defender is null)
-                return BattleResultType.Draw;
+                return new BattleResult.Draw();
 
             if (attacker is null)
-                return player1Turn ? BattleResultType.Player2Wins : BattleResultType.Player1Wins;
+                return player1Turn ? new BattleResult.Player2Wins() : new BattleResult.Player1Wins();
 
             if (defender is null)
-                return player1Turn ? BattleResultType.Player1Wins : BattleResultType.Player2Wins;
+                return player1Turn ? new BattleResult.Player1Wins() : new BattleResult.Player2Wins();
 
             attacker.AttackMonster(defender);
             turn++;
         }
 
-        return BattleResultType.Draw;
+        return new BattleResult.Draw();
     }
 }
