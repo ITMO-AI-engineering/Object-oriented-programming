@@ -13,61 +13,33 @@ public class Battle
         _player2 = player2.CloneForBattle();
     }
 
-    public BattleResult Fight()
+    public BattleResultType Fight()
     {
-        bool player1HasAlive = _player1.HasAliveEntities;
-        bool player2HasAlive = _player2.HasAliveEntities;
+        int turn = 0;
+        const int maxTurns = 200;
 
-        if (!player1HasAlive && !player2HasAlive)
-            return BattleResult.Draw;
-
-        if (!player1HasAlive)
-            return BattleResult.Player2Wins;
-
-        if (!player2HasAlive)
-            return BattleResult.Player1Wins;
-
-        bool player1Turn = true;
-        int turnsWithoutProgress = 0;
-        const int maxTurnsWithoutProgress = 100;
-
-        while (turnsWithoutProgress < maxTurnsWithoutProgress)
+        while (turn < maxTurns)
         {
+            bool player1Turn = turn % 2 == 0;
             PlayerBoard attackerBoard = player1Turn ? _player1 : _player2;
             PlayerBoard defenderBoard = player1Turn ? _player2 : _player1;
 
             Interfaces.IMonster? attacker = attackerBoard.GetNextAttacker();
             Interfaces.IMonster? defender = defenderBoard.GetNextDefender();
 
-            if (attacker is null)
-            {
-                Interfaces.IMonster? otherAttacker = defenderBoard.GetNextAttacker();
-                if (otherAttacker is null)
-                    return BattleResult.Draw;
+            if (attacker is null && defender is null)
+                return BattleResultType.Draw;
 
-                player1Turn = !player1Turn;
-                turnsWithoutProgress++;
-                continue;
-            }
+            if (attacker is null)
+                return player1Turn ? BattleResultType.Player2Wins : BattleResultType.Player1Wins;
 
             if (defender is null)
-                return player1Turn ? BattleResult.Player1Wins : BattleResult.Player2Wins;
+                return player1Turn ? BattleResultType.Player1Wins : BattleResultType.Player2Wins;
 
-            int defenderHealthBefore = defender.Health.Value;
             attacker.AttackMonster(defender);
-
-            if (defender.Health.Value < defenderHealthBefore)
-            {
-                turnsWithoutProgress = 0;
-            }
-            else
-            {
-                turnsWithoutProgress++;
-            }
-
-            player1Turn = !player1Turn;
+            turn++;
         }
 
-        return BattleResult.Draw;
+        return BattleResultType.Draw;
     }
 }

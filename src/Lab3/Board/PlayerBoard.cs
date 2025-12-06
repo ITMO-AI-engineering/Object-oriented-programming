@@ -9,14 +9,14 @@ public class PlayerBoard
     private const int MaxMonsters = 7;
     private readonly List<IMonster> _monsters;
 
-    public PlayerBoard(IEnumerable<IMonster> initialMonsters)
+    public PlayerBoard(IEnumerable<Interfaces.IMonster> initialMonsters)
     {
         _monsters = initialMonsters.Select(m => m.Clone()).ToList();
         if (_monsters.Count > MaxMonsters)
             throw new InvalidOperationException($"Too many monsters");
     }
 
-    public void Add(IMonster monster)
+    public void Add(Interfaces.IMonster monster)
     {
         if (_monsters.Count >= MaxMonsters)
             throw new InvalidOperationException($"Too many monsters");
@@ -32,7 +32,7 @@ public class PlayerBoard
         return new PlayerBoard(clonedMonsters);
     }
 
-    public IMonster? GetNextAttacker()
+    public Interfaces.IMonster? GetNextAttacker()
     {
         var alive = _monsters.Where(m => m.IsAlive && m.Attack.Value > 0).ToList();
         if (alive.Count == 0)
@@ -43,7 +43,7 @@ public class PlayerBoard
         return alive[index];
     }
 
-    public IMonster? GetNextDefender()
+    public Interfaces.IMonster? GetNextDefender()
     {
         var alive = _monsters.Where(m => m.IsAlive).ToList();
         if (alive.Count == 0)
@@ -54,17 +54,15 @@ public class PlayerBoard
         return alive[index];
     }
 
-    public void ApplySpellToMonster(IMonster monster, ISpell spell)
+    public void ApplySpellToMonster(Interfaces.IMonster monster, ISpell spell)
     {
         int index = _monsters.IndexOf(monster);
         if (index == -1)
             throw new ArgumentException("Monster not found", nameof(monster));
 
-        IMonster monsterAt = _monsters[index];
+        Interfaces.IMonster monsterAt = _monsters[index];
         _monsters[index] = spell.Apply(monsterAt);
     }
-
-    public IReadOnlyList<IMonster> Entities => _monsters.AsReadOnly();
 
     private static int GetRandomIndex(RandomNumberGenerator rng, int maxValue)
     {

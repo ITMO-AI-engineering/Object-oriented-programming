@@ -1,11 +1,18 @@
+using Itmo.ObjectOrientedProgramming.Lab3.Interfaces;
+
 namespace Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 
 public class ImmortalHorror : Monster
 {
     private bool _hasRevived = false;
 
-    public ImmortalHorror() : base(1, 1)
+    public ImmortalHorror(int attack, int health) : base(attack, health)
     {
+    }
+
+    public override IMonster Clone()
+    {
+        return new ImmortalHorror(Attack.Value, Health.Value);
     }
 
     public override void TakeDamage(int damage)

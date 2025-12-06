@@ -6,8 +6,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Effects;
 public sealed class AttackMasteryMonster : IMonster
 {
     private readonly IMonster _monster;
-
-    private bool Used { get; set; }
+    private bool _used;
 
     public AttackMasteryMonster(IMonster monster)
     {
@@ -23,9 +22,9 @@ public sealed class AttackMasteryMonster : IMonster
     public void AttackMonster(IMonster target)
     {
         _monster.AttackMonster(target);
-        if (!Used && _monster.IsAlive)
+        if (!_used && _monster.IsAlive)
         {
-            Used = true;
+            _used = true;
             _monster.AttackMonster(target);
         }
     }
@@ -47,10 +46,8 @@ public sealed class AttackMasteryMonster : IMonster
 
     public IMonster Clone()
     {
-        var cloned = new AttackMasteryMonster(_monster.Clone())
-        {
-            Used = Used,
-        };
+        var cloned = new AttackMasteryMonster(_monster.Clone());
+        cloned._used = _used;
         return cloned;
     }
 }

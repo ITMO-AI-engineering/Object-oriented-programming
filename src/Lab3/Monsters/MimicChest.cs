@@ -4,8 +4,13 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 
 public class MimicChest : Monster
 {
-    public MimicChest() : base(1, 1)
+    public MimicChest(int attack, int health) : base(attack, health)
     {
+    }
+
+    public override IMonster Clone()
+    {
+        return new MimicChest(Attack.Value, Health.Value);
     }
 
     public override void AttackMonster(IMonster target)

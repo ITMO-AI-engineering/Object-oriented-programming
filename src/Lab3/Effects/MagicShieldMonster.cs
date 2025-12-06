@@ -6,8 +6,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Effects;
 public sealed class MagicShieldMonster : IMonster
 {
     private readonly IMonster _monster;
-
-    private bool Used { get; set; }
+    private bool _used;
 
     public MagicShieldMonster(IMonster monster)
     {
@@ -27,9 +26,9 @@ public sealed class MagicShieldMonster : IMonster
 
     public void TakeDamage(int damage)
     {
-        if (!Used)
+        if (!_used)
         {
-            Used = true;
+            _used = true;
             return;
         }
 
@@ -48,10 +47,8 @@ public sealed class MagicShieldMonster : IMonster
 
     public IMonster Clone()
     {
-        var cloned = new MagicShieldMonster(_monster.Clone())
-        {
-            Used = Used,
-        };
+        var cloned = new MagicShieldMonster(_monster.Clone());
+        cloned._used = _used;
         return cloned;
     }
 }

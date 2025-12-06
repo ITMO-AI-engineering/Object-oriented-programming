@@ -6,8 +6,13 @@ public class BattleAnalyst : Monster
 {
     private bool _boosted = false;
 
-    public BattleAnalyst() : base(1, 1)
+    public BattleAnalyst(int attack, int health) : base(attack, health)
     {
+    }
+
+    public override IMonster Clone()
+    {
+        return new BattleAnalyst(Attack.Value, Health.Value);
     }
 
     public override void AttackMonster(IMonster target)

@@ -6,14 +6,13 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.Catalog;
 public class MonsterBuilder
 {
     private readonly List<IModifierApplier> _modifierAppliers = new();
-    private Func<IMonster>? _factory;
+    private readonly System.Func<int, int, IMonster> _factory;
     private int? _attack;
     private int? _health;
 
-    public MonsterBuilder WithFactory(Func<IMonster> factory)
+    public MonsterBuilder(System.Func<int, int, IMonster> factory)
     {
         _factory = factory;
-        return this;
     }
 
     public MonsterBuilder WithAttack(int attack)
@@ -36,21 +35,9 @@ public class MonsterBuilder
 
     public IMonster Build()
     {
-        if (_factory == null)
-            throw new InvalidOperationException("Factory must be set before building");
-        IMonster result = _factory();
-
-        if (_attack.HasValue)
-        {
-            int currentAttack = result.Attack.Value;
-            result.ModifyAttack(-currentAttack + _attack.Value);
-        }
-
-        if (_health.HasValue)
-        {
-            int currentHealth = result.Health.Value;
-            result.ModifyHealth(-currentHealth + _health.Value);
-        }
+        int attackValue = _attack ?? 1;
+        int healthValue = _health ?? 1;
+        IMonster result = _factory(attackValue, healthValue);
 
         foreach (IModifierApplier applier in _modifierAppliers)
         {

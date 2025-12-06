@@ -3,15 +3,10 @@ using Itmo.ObjectOrientedProgramming.Lab3.States;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.Monsters;
 
-public class Monster : IMonster
+public abstract class Monster : IMonster
 {
-    public Monster(int attack, int health)
+    protected Monster(int attack, int health)
     {
-        if (attack < 0)
-            throw new ArgumentException("Attack negative", nameof(attack));
-        if (health <= 0)
-            throw new ArgumentException("Health negative", nameof(health));
-
         Attack = new Attack(attack);
         Health = new Health(health);
     }
@@ -49,20 +44,13 @@ public class Monster : IMonster
 
     public virtual void SetAttack(int value)
     {
-        if (value < 0)
-            throw new ArgumentException("Attack negative", nameof(value));
         Attack = new Attack(value);
     }
 
     public virtual void SetHealth(int value)
     {
-        if (value < 0)
-            throw new ArgumentException("Health negative", nameof(value));
         Health = new Health(value);
     }
 
-    public virtual IMonster Clone()
-    {
-        return (IMonster)MemberwiseClone();
-    }
+    public abstract IMonster Clone();
 }

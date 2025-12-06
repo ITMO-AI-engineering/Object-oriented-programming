@@ -1,6 +1,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab3.Battle;
 
-public enum BattleResult
+public enum BattleResultType
 {
     Player1Wins,
     Player2Wins,
