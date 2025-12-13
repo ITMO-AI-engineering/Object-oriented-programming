@@ -1,0 +1,9 @@
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
+
+public sealed class FileEntry : FileSystemEntry
+{
+    public FileEntry(string name, string path)
+        : base(name, path)
+    {
+    }
+}
