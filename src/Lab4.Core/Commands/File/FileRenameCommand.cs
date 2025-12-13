@@ -1,4 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Application;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.File;
 
@@ -6,10 +8,22 @@ public class FileRenameCommand : IApplicationCommand
 {
     public FileRenameCommand(string path, string name)
     {
+        Path = path;
+        Name = name;
     }
+
+    private string Path { get; }
+
+    private string Name { get; }
 
     public void Execute(SessionContext context)
     {
-        context.Output.WriteLine("File rename operation completed");
+        IFileSystem fileSystem = context.FileSystem ?? new LocalFileSystem();
+        AbsolutePath connectionRoot = context.Root ?? new AbsolutePath("/");
+
+        var resolver = new PathResolver(fileSystem);
+        PathResolutionResult result = resolver.ResolveFile(connectionRoot, context.CurrentLocalPath, Path);
+        var success = (PathResolutionResult.Success)result;
+        fileSystem.RenameFile(success.Path.Value, Name);
     }
 }

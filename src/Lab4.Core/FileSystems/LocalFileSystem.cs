@@ -3,89 +3,42 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
 public class LocalFileSystem : IFileSystem
 {
     public bool DirectoryExists(string absolutePath)
-    {
-        return Directory.Exists(absolutePath);
-    }
+        => Directory.Exists(absolutePath);
 
     public bool FileExists(string absolutePath)
-    {
-        return File.Exists(absolutePath);
-    }
+        => File.Exists(absolutePath);
 
     public IEnumerable<FileSystemEntry> EnumerateDirectory(string absolutePath)
     {
         foreach (string directory in Directory.EnumerateDirectories(absolutePath))
-        {
             yield return new DirectoryEntry(Path.GetFileName(directory), directory);
-        }
 
         foreach (string file in Directory.EnumerateFiles(absolutePath))
-        {
             yield return new FileEntry(Path.GetFileName(file), file);
-        }
     }
 
     public string ReadAllText(string absolutePath)
+        => File.ReadAllText(absolutePath);
+
+    public void MoveFile(string sourcePath, string destinationDirectoryPath)
     {
-        return File.ReadAllText(absolutePath);
+        string destinationPath = Path.Combine(destinationDirectoryPath, Path.GetFileName(sourcePath));
+        File.Move(sourcePath, destinationPath);
     }
 
-    public FileOperationResult MoveFile(string sourceAbsolutePath, string destinationDirectoryAbsolutePath)
+    public void CopyFile(string sourcePath, string destinationDirectoryPath)
     {
-        if (!File.Exists(sourceAbsolutePath))
-            return new FileOperationResult.NotFound();
-
-        if (!Directory.Exists(destinationDirectoryAbsolutePath))
-            return new FileOperationResult.NotFound();
-
-        string destinationPath = Path.Combine(destinationDirectoryAbsolutePath, Path.GetFileName(sourceAbsolutePath));
-
-        if (File.Exists(destinationPath))
-            return new FileOperationResult.NameCollision();
-
-        File.Move(sourceAbsolutePath, destinationPath);
-        return new FileOperationResult.Success();
+        string destinationPath = Path.Combine(destinationDirectoryPath, Path.GetFileName(sourcePath));
+        File.Copy(sourcePath, destinationPath);
     }
 
-    public FileOperationResult CopyFile(string sourceAbsolutePath, string destinationDirectoryAbsolutePath)
+    public void DeleteFile(string absolutePath)
+        => File.Delete(absolutePath);
+
+    public void RenameFile(string absolutePath, string newName)
     {
-        if (!File.Exists(sourceAbsolutePath))
-            return new FileOperationResult.NotFound();
-
-        if (!Directory.Exists(destinationDirectoryAbsolutePath))
-            return new FileOperationResult.NotFound();
-
-        string destinationPath = Path.Combine(destinationDirectoryAbsolutePath, Path.GetFileName(sourceAbsolutePath));
-
-        if (File.Exists(destinationPath))
-            return new FileOperationResult.NameCollision();
-
-        File.Copy(sourceAbsolutePath, destinationPath);
-        return new FileOperationResult.Success();
-    }
-
-    public FileOperationResult DeleteFile(string absolutePath)
-    {
-        if (!File.Exists(absolutePath))
-            return new FileOperationResult.NotFound();
-
-        File.Delete(absolutePath);
-        return new FileOperationResult.Success();
-    }
-
-    public FileOperationResult RenameFile(string absolutePath, string newName)
-    {
-        if (!File.Exists(absolutePath))
-            return new FileOperationResult.NotFound();
-
-        string directory = Path.GetDirectoryName(absolutePath) ?? string.Empty;
-
-        string destinationPath = Path.Combine(directory, newName);
-
-        if (File.Exists(destinationPath))
-            return new FileOperationResult.NameCollision();
-
+        string? directory = Path.GetDirectoryName(absolutePath);
+        string destinationPath = Path.Combine(directory ?? string.Empty, newName);
         File.Move(absolutePath, destinationPath);
-        return new FileOperationResult.Success();
     }
 }

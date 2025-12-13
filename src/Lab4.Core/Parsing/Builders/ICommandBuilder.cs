@@ -1,4 +1,4 @@
-namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Builders;
 
 public interface ICommandBuilder
 {

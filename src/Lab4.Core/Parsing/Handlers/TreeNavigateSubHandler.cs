@@ -5,11 +5,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Handlers;
 
 public class TreeNavigateSubHandler : SubCommandHandlerBase
 {
-    private readonly PathArgumentHandler<TreeNavigateCommandBuilder> _parameterChain;
+    private readonly PathArgumentHandler<TreeGotoCommandBuilder> _parameterChain;
 
     public TreeNavigateSubHandler()
     {
-        var pathHandler = new PathArgumentHandler<TreeNavigateCommandBuilder>((builder, path) => builder.WithPath(path));
+        var pathHandler = new PathArgumentHandler<TreeGotoCommandBuilder>((builder, path) => builder.WithPath(path));
         _parameterChain = pathHandler;
     }
 
@@ -22,7 +22,7 @@ public class TreeNavigateSubHandler : SubCommandHandlerBase
     {
         iterator.MoveNext();
 
-        var builder = new TreeNavigateCommandBuilder();
+        var builder = new TreeGotoCommandBuilder();
 
         while (iterator.HasNext)
         {

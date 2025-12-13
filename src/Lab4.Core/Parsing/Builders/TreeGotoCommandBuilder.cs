@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Tree;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Builders;
 
-public class TreeNavigateCommandBuilder : ICommandBuilder
+public class TreeGotoCommandBuilder : ICommandBuilder
 {
     private string _path = string.Empty;
 
@@ -16,6 +16,6 @@ public class TreeNavigateCommandBuilder : ICommandBuilder
         if (string.IsNullOrWhiteSpace(_path))
             return new CommandParsingResult.Failure("tree goto requires a path");
 
-        return new CommandParsingResult.Success(new TreeNavigateCommand(_path));
+        return new CommandParsingResult.Success(new TreeGotoCommand(_path));
     }
 }

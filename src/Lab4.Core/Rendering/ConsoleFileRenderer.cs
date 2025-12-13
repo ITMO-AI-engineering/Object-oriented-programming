@@ -2,8 +2,8 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering;
 
 public class ConsoleFileRenderer : IFileRenderer
 {
-    public void Render(string content)
+    public string Render(string content)
     {
-        Console.WriteLine(content);
+        return content;
     }
 }

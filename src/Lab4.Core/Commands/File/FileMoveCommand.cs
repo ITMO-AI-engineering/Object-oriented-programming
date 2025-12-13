@@ -1,4 +1,6 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Application;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.File;
 
@@ -6,10 +8,27 @@ public class FileMoveCommand : IApplicationCommand
 {
     public FileMoveCommand(string sourcePath, string destinationPath)
     {
+        SourcePath = sourcePath;
+        DestinationPath = destinationPath;
     }
+
+    private string SourcePath { get; }
+
+    private string DestinationPath { get; }
 
     public void Execute(SessionContext context)
     {
-        context.Output.WriteLine("File move operation completed");
+        IFileSystem fileSystem = context.FileSystem ?? new LocalFileSystem();
+        AbsolutePath connectionRoot = context.Root ?? new AbsolutePath("/");
+
+        var resolver = new PathResolver(fileSystem);
+
+        PathResolutionResult sourceResult = resolver.ResolveFile(connectionRoot, context.CurrentLocalPath, SourcePath);
+        var sourceSuccess = (PathResolutionResult.Success)sourceResult;
+
+        PathResolutionResult destResult = resolver.ResolveDirectory(connectionRoot, context.CurrentLocalPath, DestinationPath);
+        var destSuccess = (PathResolutionResult.Success)destResult;
+
+        fileSystem.MoveFile(sourceSuccess.Path.Value, destSuccess.Path.Value);
     }
 }
