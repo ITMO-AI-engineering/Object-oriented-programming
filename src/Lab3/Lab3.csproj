@@ -1,8 +1,0 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-    <PropertyGroup>
-        <RootNamespace>Itmo.ObjectOrientedProgramming.Lab3</RootNamespace>
-        <NoWarn>CA1724</NoWarn>
-    </PropertyGroup>
-    
-</Project>
