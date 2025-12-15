@@ -28,8 +28,8 @@ public class TestConnection
 
             // Assert
             Assert.NotNull(context.FileSystem);
-            Assert.NotNull(context.ConnectionRoot);
-            Assert.Equal(Path.GetFullPath(basePath).Replace('\\', '/'), context.ConnectionRoot.Value);
+            Assert.NotNull(context.Root);
+            Assert.Equal(Path.GetFullPath(basePath).Replace('\\', '/'), context.Root.Value);
         }
         finally
         {
@@ -60,7 +60,7 @@ public class TestConnection
 
             // Assert
             Assert.Null(context.FileSystem);
-            Assert.Null(context.ConnectionRoot);
+            Assert.Null(context.Root);
         }
         finally
         {
@@ -97,8 +97,8 @@ public class TestConnection
 
             // Assert
             Assert.NotNull(context.FileSystem);
-            Assert.NotNull(context.ConnectionRoot);
-            Assert.Equal(Path.GetFullPath(basePath2).Replace('\\', '/'), context.ConnectionRoot.Value);
+            Assert.NotNull(context.Root);
+            Assert.Equal(Path.GetFullPath(basePath2).Replace('\\', '/'), context.Root.Value);
         }
         finally
         {

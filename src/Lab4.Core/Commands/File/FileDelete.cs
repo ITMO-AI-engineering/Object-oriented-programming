@@ -16,7 +16,7 @@ public class FileDelete : IApplicationCommand
     public void Execute(SessionContext context)
     {
         IFileSystem fileSystem = context.FileSystem ?? new LocalFileSystem();
-        AbsolutePath connectionRoot = context.ConnectionRoot ?? new AbsolutePath("/");
+        AbsolutePath connectionRoot = context.Root ?? new AbsolutePath("/");
 
         var resolver = new PathResolver(fileSystem);
         PathResolutionResult result = resolver.ResolveFile(connectionRoot, context.CurrentLocalPath, Path);

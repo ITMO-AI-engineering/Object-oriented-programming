@@ -18,23 +18,23 @@ public class SessionContext
 
     public IFileSystem? FileSystem { get; private set; }
 
-    public AbsolutePath? ConnectionRoot { get; private set; }
+    public AbsolutePath? Root { get; private set; }
 
     public string? CurrentLocalPath { get; private set; }
 
-    public bool IsConnected => FileSystem is not null && ConnectionRoot is not null;
+    public bool IsConnected => FileSystem is not null && Root is not null;
 
     public void Connect(IFileSystem fileSystem, AbsolutePath root)
     {
         FileSystem = fileSystem;
-        ConnectionRoot = root;
+        Root = root;
         CurrentLocalPath = ".";
     }
 
     public void Disconnect()
     {
         FileSystem = null;
-        ConnectionRoot = null;
+        Root = null;
         CurrentLocalPath = null;
     }
 
