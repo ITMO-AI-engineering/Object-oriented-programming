@@ -33,6 +33,6 @@ public class TreeGotoCommand : IApplicationCommand
         var localSuccess = (LocalPathResult.Success)localResult;
 
         context.SetLocalPath(localSuccess.Path);
-        context.Output.WriteLine($"Current directory: {localSuccess.Path}");
+        context.Output.WriteLine("Current directory: " + localSuccess.Path);
     }
 }

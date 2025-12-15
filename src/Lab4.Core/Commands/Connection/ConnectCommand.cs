@@ -27,6 +27,6 @@ public class ConnectCommand : IApplicationCommand
         var fileSystem = new LocalFileSystem();
 
         context.Connect(fileSystem, root);
-        context.Output.WriteLine($"Connected to {root.Value}");
+        context.Output.WriteLine("Connected to" + root.Value);
     }
 }
