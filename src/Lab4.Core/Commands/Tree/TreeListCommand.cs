@@ -15,7 +15,7 @@ public class TreeListCommand : IApplicationCommand
         _renderer = renderer;
     }
 
-    public int Depth { get; }
+    private int Depth { get; }
 
     public void Execute(SessionContext context)
     {

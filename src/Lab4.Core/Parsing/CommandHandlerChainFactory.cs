@@ -9,7 +9,7 @@ public class CommandHandlerChainFactory
         var connectHandler = new ConnectCommandHandler();
         var disconnectHandler = new DisconnectCommandHandler();
         var treeHandler = new TreeCommandHandler();
-        var fileHandler = new FileCommandHandler();
+        var fileHandler = new FileCommandHandler(null);
 
         connectHandler.NextHandler = disconnectHandler;
         disconnectHandler.NextHandler = treeHandler;

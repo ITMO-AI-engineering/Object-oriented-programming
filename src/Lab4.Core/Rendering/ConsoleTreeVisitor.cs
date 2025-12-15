@@ -29,12 +29,10 @@ public class ConsoleTreeVisitor : IFileSystemVisitor
     {
         AppendEntry(_options.DirectoryPrefix, directory.Name, depth);
 
-        if (depth + 1 < _maxDepth)
+        if (depth + 1 >= _maxDepth) return;
+        foreach (FileSystemEntry child in _fileSystem.EnumerateDirectory(directory.Path))
         {
-            foreach (FileSystemEntry child in _fileSystem.EnumerateDirectory(directory.Path))
-            {
-                child.Accept(this, depth + 1);
-            }
+            child.Accept(this, depth + 1);
         }
     }
 

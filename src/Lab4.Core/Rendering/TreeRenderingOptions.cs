@@ -4,9 +4,9 @@ public class TreeRenderingOptions
 {
     public TreeRenderingOptions(string directoryPrefix, string filePrefix, string indent)
     {
-        DirectoryPrefix = directoryPrefix ?? string.Empty;
-        FilePrefix = filePrefix ?? string.Empty;
-        Indent = indent ?? string.Empty;
+        DirectoryPrefix = directoryPrefix;
+        FilePrefix = filePrefix;
+        Indent = indent;
     }
 
     public string DirectoryPrefix { get; }

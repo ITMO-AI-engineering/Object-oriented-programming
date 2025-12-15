@@ -5,12 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Handlers;
 
 public class TreeListSubHandler : SubCommandHandlerBase
 {
-    private readonly DepthFlagHandler _flagHandler;
-
-    public TreeListSubHandler()
-    {
-        _flagHandler = new DepthFlagHandler();
-    }
+    private readonly DepthFlagHandler _flagHandler = new();
 
     protected override bool CanHandle(CommandIterator iterator)
     {

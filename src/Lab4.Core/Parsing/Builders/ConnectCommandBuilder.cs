@@ -8,9 +8,8 @@ public class ConnectCommandBuilder : ICommandBuilder
 
     public CommandParsingResult Build()
     {
-        if (string.IsNullOrWhiteSpace(Address))
-            return new CommandParsingResult.Failure("connect requires address");
-
-        return new CommandParsingResult.Success(new ConnectCommand(Address));
+        return string.IsNullOrWhiteSpace(Address)
+            ? new CommandParsingResult.Failure("connect requires address")
+            : new CommandParsingResult.Success(new ConnectCommand(Address));
     }
 }

@@ -22,31 +22,16 @@ public class CommandIterator
 
         string[] tokens = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-        if (tokens.Length == 0)
-            return new CommandIteratorResult.Empty();
-
-        return new CommandIteratorResult.Success(new CommandIterator(tokens));
+        return tokens.Length == 0 ? new CommandIteratorResult.Empty() : new CommandIteratorResult.Success(new CommandIterator(tokens));
     }
 
     public string? MoveNext()
     {
-        if (!HasNext) return null;
-        return _tokens[_position++];
+        return !HasNext ? null : _tokens[_position++];
     }
 
     public string? Peek()
     {
         return Current;
-    }
-
-    public string? PeekAt(int offset)
-    {
-        int index = _position + offset;
-        return index < _tokens.Length ? _tokens[index] : null;
-    }
-
-    public void Reset()
-    {
-        _position = 0;
     }
 }

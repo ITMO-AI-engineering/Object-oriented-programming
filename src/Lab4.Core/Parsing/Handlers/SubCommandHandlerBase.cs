@@ -6,15 +6,9 @@ public abstract class SubCommandHandlerBase : ISubCommandHandler
 
     public CommandParsingResult Handle(CommandIterator iterator)
     {
-        if (CanHandle(iterator))
-        {
-            return HandleInternal(iterator);
-        }
-
-        if (NextHandler is not null)
-            return NextHandler.Handle(iterator);
-
-        return new CommandParsingResult.Failure("Unknown subcommand");
+        return CanHandle(iterator)
+            ? HandleInternal(iterator)
+            : NextHandler is not null ? NextHandler.Handle(iterator) : new CommandParsingResult.Failure("Unknown subcommand");
     }
 
     protected abstract bool CanHandle(CommandIterator iterator);

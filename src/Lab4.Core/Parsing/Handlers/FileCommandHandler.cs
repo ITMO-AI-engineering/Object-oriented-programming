@@ -4,8 +4,9 @@ public class FileCommandHandler : ICommandHandler
 {
     private readonly FileShowSubHandler _subChain;
 
-    public FileCommandHandler()
+    public FileCommandHandler(ICommandHandler? nextHandler)
     {
+        NextHandler = nextHandler;
         var showHandler = new FileShowSubHandler();
         var copyHandler = new FileCopySubHandler();
         var moveHandler = new FileMoveSubHandler();
@@ -20,22 +21,19 @@ public class FileCommandHandler : ICommandHandler
         _subChain = showHandler;
     }
 
-    public ICommandHandler? NextHandler { get; set; }
+    private ICommandHandler? NextHandler { get; }
 
     public CommandParsingResult Handle(CommandIterator iterator)
     {
         if (!CanHandle(iterator))
         {
-            if (NextHandler is not null)
-                return NextHandler.Handle(iterator);
-
-            return new CommandParsingResult.Failure("Unknown command");
+            return NextHandler is not null ? NextHandler.Handle(iterator) : new CommandParsingResult.Failure("Unknown command");
         }
 
         iterator.MoveNext();
 
-        CommandParsingResult? result = _subChain.Handle(iterator);
-        return result ?? new CommandParsingResult.Failure("Unknown file subcommand");
+        CommandParsingResult result = _subChain.Handle(iterator);
+        return result;
     }
 
     private static bool CanHandle(CommandIterator iterator)

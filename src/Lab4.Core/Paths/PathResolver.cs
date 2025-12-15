@@ -12,7 +12,7 @@ public class PathResolver
     {
     }
 
-    public PathResolver(IFileSystem fileSystem, IPathResolutionStrategy strategy)
+    private PathResolver(IFileSystem fileSystem, IPathResolutionStrategy strategy)
     {
         _fileSystem = fileSystem;
         _strategy = strategy;
@@ -22,35 +22,32 @@ public class PathResolver
     {
         AbsolutePathResult internalResult = ResolveInternal(root, currentLocalPath, rawPath);
 
-        if (internalResult is AbsolutePathResult.InvalidPath invalid)
-            return new PathResolutionResult.InvalidPath(invalid.Message);
+        if (internalResult is AbsolutePathResult.InvalidPath)
+            return new PathResolutionResult.InvalidPath();
 
         var success = (AbsolutePathResult.Success)internalResult;
         AbsolutePath absolute = success.Path;
 
-        if (!_strategy.IsInsideRoot(root.Value, absolute.Value))
-            return new PathResolutionResult.OutsideRoot("Path is outside connection root");
-
-        if (!_fileSystem.DirectoryExists(absolute.Value))
-            return new PathResolutionResult.DirectoryNotFound("Directory does not exist");
-
-        return new PathResolutionResult.Success(absolute);
+        return !_strategy.IsInsideRoot(root.Value, absolute.Value)
+            ? new PathResolutionResult.OutsideRoot()
+            : !_fileSystem.DirectoryExists(absolute.Value)
+                ? new PathResolutionResult.DirectoryNotFound()
+                : new PathResolutionResult.Success(absolute);
     }
 
     public PathResolutionResult ResolveFile(AbsolutePath root, string? currentLocalPath, string rawPath)
     {
         AbsolutePathResult internalResult = ResolveInternal(root, currentLocalPath, rawPath);
 
-        if (internalResult is AbsolutePathResult.InvalidPath invalid)
-            return new PathResolutionResult.InvalidPath(invalid.Message);
+        if (internalResult is AbsolutePathResult.InvalidPath)
+            return new PathResolutionResult.InvalidPath();
 
         var success = (AbsolutePathResult.Success)internalResult;
         AbsolutePath absolute = success.Path;
 
-        if (!_strategy.IsInsideRoot(root.Value, absolute.Value))
-            return new PathResolutionResult.OutsideRoot("Path is outside connection root");
-
-        return new PathResolutionResult.Success(absolute);
+        return !_strategy.IsInsideRoot(root.Value, absolute.Value)
+            ? new PathResolutionResult.OutsideRoot()
+            : new PathResolutionResult.Success(absolute);
     }
 
     public LocalPathResult ToLocalPath(AbsolutePath root, AbsolutePath path)

@@ -10,9 +10,8 @@ public class FileRenameCommandBuilder : ICommandBuilder
 
     public CommandParsingResult Build()
     {
-        if (string.IsNullOrWhiteSpace(Path) || string.IsNullOrWhiteSpace(NewName))
-            return new CommandParsingResult.Failure("file rename requires path and new name");
-
-        return new CommandParsingResult.Success(new FileRenameCommand(Path, NewName));
+        return string.IsNullOrWhiteSpace(Path) || string.IsNullOrWhiteSpace(NewName)
+            ? new CommandParsingResult.Failure("file rename requires path and new name")
+            : new CommandParsingResult.Success(new FileRenameCommand(Path, NewName));
     }
 }

@@ -4,12 +4,6 @@ public class CommandParser
 {
     private readonly ICommandHandler _handlerChain;
 
-    public CommandParser()
-    {
-        var factory = new CommandHandlerChainFactory();
-        _handlerChain = factory.Create();
-    }
-
     public CommandParser(ICommandHandler handlerChain)
     {
         _handlerChain = handlerChain;

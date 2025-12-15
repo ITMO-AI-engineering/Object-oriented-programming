@@ -19,10 +19,7 @@ public class TreeCommandHandler : ICommandHandler
     {
         if (!CanHandle(iterator))
         {
-            if (NextHandler is not null)
-                return NextHandler.Handle(iterator);
-
-            return new CommandParsingResult.Failure("Unknown command");
+            return NextHandler is not null ? NextHandler.Handle(iterator) : new CommandParsingResult.Failure("Unknown command");
         }
 
         iterator.MoveNext();

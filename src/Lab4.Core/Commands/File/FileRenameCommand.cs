@@ -24,13 +24,7 @@ public class FileRenameCommand : IApplicationCommand
         var resolver = new PathResolver(fileSystem);
         PathResolutionResult result = resolver.ResolveFile(connectionRoot, context.CurrentLocalPath, Path);
 
-        if (result is not PathResolutionResult.Success success)
-        {
-            context.Output.WriteLine("File does not exist");
-            return;
-        }
-
-        if (!fileSystem.FileExists(success.Path.Value))
+        if (result is not PathResolutionResult.Success success || !fileSystem.FileExists(success.Path.Value))
         {
             context.Output.WriteLine("File does not exist");
             return;

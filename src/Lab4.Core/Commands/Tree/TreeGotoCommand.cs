@@ -11,7 +11,7 @@ public class TreeGotoCommand : IApplicationCommand
         Path = path;
     }
 
-    public string Path { get; }
+    private string Path { get; }
 
     public void Execute(SessionContext context)
     {

@@ -6,11 +6,9 @@ public abstract record PathResolutionResult
 
     public sealed record Success(AbsolutePath Path) : PathResolutionResult;
 
-    public sealed record DirectoryNotFound(string Message) : PathResolutionResult;
+    public sealed record DirectoryNotFound : PathResolutionResult;
 
-    public sealed record FileNotFound(string Message) : PathResolutionResult;
+    public sealed record OutsideRoot : PathResolutionResult;
 
-    public sealed record OutsideRoot(string Message) : PathResolutionResult;
-
-    public sealed record InvalidPath(string Message) : PathResolutionResult;
+    public sealed record InvalidPath : PathResolutionResult;
 }
