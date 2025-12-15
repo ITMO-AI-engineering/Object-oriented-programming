@@ -12,6 +12,6 @@ public class FileCopyCommandBuilder : ICommandBuilder
     {
         return string.IsNullOrWhiteSpace(SourcePath) || string.IsNullOrWhiteSpace(DestinationPath)
             ? new CommandParsingResult.Failure("file copy requires source and destination paths")
-            : new CommandParsingResult.Success(new FileCopyCommand(SourcePath, DestinationPath));
+            : new CommandParsingResult.Success(new FileCopy(SourcePath, DestinationPath));
     }
 }

@@ -4,9 +4,9 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Tree;
 
-public class TreeGotoCommand : IApplicationCommand
+public class TreeGoto : IApplicationCommand
 {
-    public TreeGotoCommand(string path)
+    public TreeGoto(string path)
     {
         Path = path;
     }

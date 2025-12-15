@@ -4,9 +4,9 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.File;
 
-public class FileDeleteCommand : IApplicationCommand
+public class FileDelete : IApplicationCommand
 {
-    public FileDeleteCommand(string path)
+    public FileDelete(string path)
     {
         Path = path;
     }

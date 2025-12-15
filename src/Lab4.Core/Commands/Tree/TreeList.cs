@@ -5,11 +5,11 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Tree;
 
-public class TreeListCommand : IApplicationCommand
+public class TreeList : IApplicationCommand
 {
     private readonly ITreeRenderer _renderer;
 
-    public TreeListCommand(int depth, ITreeRenderer renderer)
+    public TreeList(int depth, ITreeRenderer renderer)
     {
         Depth = depth > 0 ? depth : 1;
         _renderer = renderer;

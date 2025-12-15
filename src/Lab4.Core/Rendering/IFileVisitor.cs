@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering;
 
-public interface IFileSystemVisitor
+public interface IFileVisitor
 {
     void VisitFile(FileEntry file, int depth);
 

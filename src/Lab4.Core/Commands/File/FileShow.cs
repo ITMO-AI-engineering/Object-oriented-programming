@@ -5,11 +5,11 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.File;
 
-public class FileShowCommand : IApplicationCommand
+public class FileShow : IApplicationCommand
 {
     private readonly IFileRenderer _renderer;
 
-    public FileShowCommand(string path, IFileRenderer renderer)
+    public FileShow(string path, IFileRenderer renderer)
     {
         Path = path;
         _renderer = renderer;

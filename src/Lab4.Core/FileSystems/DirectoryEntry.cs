@@ -9,7 +9,7 @@ public sealed class DirectoryEntry : FileSystemEntry
     {
     }
 
-    public override void Accept(IFileSystemVisitor visitor, int depth)
+    public override void Accept(IFileVisitor visitor, int depth)
     {
         visitor.VisitDirectory(this, depth);
     }

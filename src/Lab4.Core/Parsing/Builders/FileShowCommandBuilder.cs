@@ -13,6 +13,6 @@ public class FileShowCommandBuilder : ICommandBuilder
             return new CommandParsingResult.Failure("file show requires path");
 
         IFileRenderer renderer = new ConsoleFileRenderer();
-        return new CommandParsingResult.Success(new FileShowCommand(Path, renderer));
+        return new CommandParsingResult.Success(new FileShow(Path, renderer));
     }
 }

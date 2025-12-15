@@ -4,9 +4,9 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.File;
 
-public class FileMoveCommand : IApplicationCommand
+public class FileCopy : IApplicationCommand
 {
-    public FileMoveCommand(string sourcePath, string destinationPath)
+    public FileCopy(string sourcePath, string destinationPath)
     {
         SourcePath = sourcePath;
         DestinationPath = destinationPath;
@@ -37,6 +37,6 @@ public class FileMoveCommand : IApplicationCommand
             return;
         }
 
-        fileSystem.MoveFile(sourceSuccess.Path.Value, destSuccess.Path.Value);
+        fileSystem.CopyFile(sourceSuccess.Path.Value, destSuccess.Path.Value);
     }
 }

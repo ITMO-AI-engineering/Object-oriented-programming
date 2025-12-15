@@ -15,6 +15,6 @@ public class TreeGotoSubHandler : SubCommandHandlerBase
 
         string path = iterator.MoveNext() ?? ".";
 
-        return new CommandParsingResult.Success(new TreeGotoCommand(path));
+        return new CommandParsingResult.Success(new TreeGoto(path));
     }
 }

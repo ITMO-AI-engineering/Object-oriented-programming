@@ -12,6 +12,6 @@ public class FileRenameCommandBuilder : ICommandBuilder
     {
         return string.IsNullOrWhiteSpace(Path) || string.IsNullOrWhiteSpace(NewName)
             ? new CommandParsingResult.Failure("file rename requires path and new name")
-            : new CommandParsingResult.Success(new FileRenameCommand(Path, NewName));
+            : new CommandParsingResult.Success(new FileRename(Path, NewName));
     }
 }

@@ -4,9 +4,9 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.File;
 
-public class FileRenameCommand : IApplicationCommand
+public class FileRename : IApplicationCommand
 {
-    public FileRenameCommand(string path, string name)
+    public FileRename(string path, string name)
     {
         Path = path;
         Name = name;

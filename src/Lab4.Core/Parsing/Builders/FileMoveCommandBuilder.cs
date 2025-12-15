@@ -12,6 +12,6 @@ public class FileMoveCommandBuilder : ICommandBuilder
     {
         return string.IsNullOrWhiteSpace(SourcePath) || string.IsNullOrWhiteSpace(DestinationPath)
             ? new CommandParsingResult.Failure("file move requires source and destination paths")
-            : new CommandParsingResult.Success(new FileMoveCommand(SourcePath, DestinationPath));
+            : new CommandParsingResult.Success(new FileMove(SourcePath, DestinationPath));
     }
 }

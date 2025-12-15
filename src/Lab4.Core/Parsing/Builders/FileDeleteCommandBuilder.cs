@@ -10,6 +10,6 @@ public class FileDeleteCommandBuilder : ICommandBuilder
     {
         return string.IsNullOrWhiteSpace(Path)
             ? new CommandParsingResult.Failure("file delete requires path")
-            : new CommandParsingResult.Success(new FileDeleteCommand(Path));
+            : new CommandParsingResult.Success(new FileDelete(Path));
     }
 }

@@ -14,5 +14,5 @@ public abstract class FileSystemEntry
 
     public string Path { get; }
 
-    public abstract void Accept(IFileSystemVisitor visitor, int depth);
+    public abstract void Accept(IFileVisitor visitor, int depth);
 }

@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering;
 
-public class ConsoleTreeVisitor : IFileSystemVisitor
+public class ConsoleTreeVisitor : IFileVisitor
 {
     private readonly StringBuilder _builder;
     private readonly TreeRenderingOptions _options;

@@ -14,6 +14,6 @@ public class TreeListCommandBuilder : ICommandBuilder
 
         var options = new TreeRenderingOptions("[D]", "[F]", "  ");
         var renderer = new TreeRenderer(options);
-        return new CommandParsingResult.Success(new TreeListCommand(Depth.Value, renderer));
+        return new CommandParsingResult.Success(new TreeList(Depth.Value, renderer));
     }
 }
