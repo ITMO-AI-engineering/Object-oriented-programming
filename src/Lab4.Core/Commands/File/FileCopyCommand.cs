@@ -19,15 +19,23 @@ public class FileCopyCommand : IApplicationCommand
     public void Execute(SessionContext context)
     {
         IFileSystem fileSystem = context.FileSystem ?? new LocalFileSystem();
-        AbsolutePath connectionRoot = context.Root ?? new AbsolutePath("/");
+        AbsolutePath connectionRoot = context.ConnectionRoot ?? new AbsolutePath("/");
 
         var resolver = new PathResolver(fileSystem);
 
         PathResolutionResult sourceResult = resolver.ResolveFile(connectionRoot, context.CurrentLocalPath, SourcePath);
-        var sourceSuccess = (PathResolutionResult.Success)sourceResult;
+        if (sourceResult is not PathResolutionResult.Success sourceSuccess)
+        {
+            context.Output.WriteLine("Source file not found");
+            return;
+        }
 
         PathResolutionResult destResult = resolver.ResolveDirectory(connectionRoot, context.CurrentLocalPath, DestinationPath);
-        var destSuccess = (PathResolutionResult.Success)destResult;
+        if (destResult is not PathResolutionResult.Success destSuccess)
+        {
+            context.Output.WriteLine("Destination directory not found");
+            return;
+        }
 
         fileSystem.CopyFile(sourceSuccess.Path.Value, destSuccess.Path.Value);
     }

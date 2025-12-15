@@ -1,22 +1,27 @@
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.ParameterizedHandling;
 
 public class PathArgumentHandler<TBuilder> : ParameterizedHandlerBase<TBuilder>
+    where TBuilder : class
 {
-    private readonly Action<TBuilder, string> _setter;
+    private readonly Action<TBuilder, string> _pathSetter;
 
-    public PathArgumentHandler(Action<TBuilder, string> setter)
+    public PathArgumentHandler(Action<TBuilder, string> pathSetter)
     {
-        _setter = setter;
+        _pathSetter = pathSetter;
     }
 
     protected override bool CanHandle(CommandIterator iterator)
     {
-        return iterator.HasNext;
+        string? current = iterator.Current;
+        return !string.IsNullOrWhiteSpace(current) && !current.StartsWith('-');
     }
 
     protected override void HandleInternal(CommandIterator iterator, TBuilder builder)
     {
-        string path = iterator.MoveNext();
-        _setter(builder, path);
+        string? path = iterator.MoveNext();
+        if (!string.IsNullOrWhiteSpace(path))
+        {
+            _pathSetter(builder, path);
+        }
     }
 }

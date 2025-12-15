@@ -9,13 +9,13 @@ public class FileDeleteSubHandler : SubCommandHandlerBase
 
     public FileDeleteSubHandler()
     {
-        var pathHandler = new PathArgumentHandler<FileDeleteCommandBuilder>((builder, path) => builder.WithPath(path));
-        _parameterChain = pathHandler;
+        _parameterChain = new PathArgumentHandler<FileDeleteCommandBuilder>(
+            (builder, path) => builder.Path = path);
     }
 
     protected override bool CanHandle(CommandIterator iterator)
     {
-        return string.Equals(iterator.Peek(), "delete", StringComparison.OrdinalIgnoreCase);
+        return string.Equals(iterator.Current, "delete", StringComparison.OrdinalIgnoreCase);
     }
 
     protected override CommandParsingResult HandleInternal(CommandIterator iterator)

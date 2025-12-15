@@ -9,13 +9,13 @@ public class FileShowSubHandler : SubCommandHandlerBase
 
     public FileShowSubHandler()
     {
-        var pathHandler = new PathArgumentHandler<FileShowCommandBuilder>((builder, path) => builder.WithPath(path));
-        _parameterChain = pathHandler;
+        _parameterChain = new PathArgumentHandler<FileShowCommandBuilder>(
+            (builder, path) => builder.Path = path);
     }
 
     protected override bool CanHandle(CommandIterator iterator)
     {
-        return string.Equals(iterator.Peek(), "show", StringComparison.OrdinalIgnoreCase);
+        return string.Equals(iterator.Current, "show", StringComparison.OrdinalIgnoreCase);
     }
 
     protected override CommandParsingResult HandleInternal(CommandIterator iterator)

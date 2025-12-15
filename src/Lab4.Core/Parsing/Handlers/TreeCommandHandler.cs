@@ -2,30 +2,33 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Handlers;
 
 public class TreeCommandHandler : ICommandHandler
 {
-    private readonly TreeListSubHandler _subCommandChain;
+    private readonly TreeListSubHandler _subChain;
 
     public TreeCommandHandler()
     {
         var listHandler = new TreeListSubHandler();
-        var gotoHandler = new TreeNavigateSubHandler();
+        var gotoHandler = new TreeGotoSubHandler();
 
         listHandler.NextHandler = gotoHandler;
-
-        _subCommandChain = listHandler;
+        _subChain = listHandler;
     }
 
-    public ICommandHandler NextHandler { get; set; } = EmptyCommandHandler.Instance;
+    public ICommandHandler? NextHandler { get; set; }
 
     public CommandParsingResult Handle(CommandIterator iterator)
     {
         if (!CanHandle(iterator))
         {
-            return NextHandler.Handle(iterator);
+            if (NextHandler is not null)
+                return NextHandler.Handle(iterator);
+
+            return new CommandParsingResult.Failure("Unknown command");
         }
 
         iterator.MoveNext();
 
-        return _subCommandChain.Handle(iterator);
+        CommandParsingResult result = _subChain.Handle(iterator);
+        return result;
     }
 
     private static bool CanHandle(CommandIterator iterator)

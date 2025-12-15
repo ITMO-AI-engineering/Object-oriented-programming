@@ -4,19 +4,29 @@ public class CommandParser
 {
     private readonly ICommandHandler _handlerChain;
 
+    public CommandParser()
+    {
+        var factory = new CommandHandlerChainFactory();
+        _handlerChain = factory.Create();
+    }
+
     public CommandParser(ICommandHandler handlerChain)
     {
         _handlerChain = handlerChain;
     }
 
-    public CommandParsingResult Parse(string input)
+    public CommandParsingResult Parse(string? input)
     {
-        string[] parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        CommandIteratorResult iteratorResult = CommandIterator.TryCreate(input);
 
-        if (parts.Length == 0)
+        if (iteratorResult is CommandIteratorResult.Empty)
             return new CommandParsingResult.Failure("Empty command");
 
-        var iterator = new CommandIterator(parts);
-        return _handlerChain.Handle(iterator);
+        var success = (CommandIteratorResult.Success)iteratorResult;
+
+        if (!success.Iterator.HasNext)
+            return new CommandParsingResult.Failure("Empty command");
+
+        return _handlerChain.Handle(success.Iterator);
     }
 }

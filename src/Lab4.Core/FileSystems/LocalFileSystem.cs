@@ -3,22 +3,32 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
 public class LocalFileSystem : IFileSystem
 {
     public bool DirectoryExists(string absolutePath)
-        => Directory.Exists(absolutePath);
+    {
+        return Directory.Exists(absolutePath);
+    }
 
     public bool FileExists(string absolutePath)
-        => File.Exists(absolutePath);
+    {
+        return File.Exists(absolutePath);
+    }
 
     public IEnumerable<FileSystemEntry> EnumerateDirectory(string absolutePath)
     {
         foreach (string directory in Directory.EnumerateDirectories(absolutePath))
+        {
             yield return new DirectoryEntry(Path.GetFileName(directory), directory);
+        }
 
         foreach (string file in Directory.EnumerateFiles(absolutePath))
+        {
             yield return new FileEntry(Path.GetFileName(file), file);
+        }
     }
 
     public string ReadAllText(string absolutePath)
-        => File.ReadAllText(absolutePath);
+    {
+        return File.ReadAllText(absolutePath);
+    }
 
     public void MoveFile(string sourcePath, string destinationDirectoryPath)
     {
@@ -33,7 +43,9 @@ public class LocalFileSystem : IFileSystem
     }
 
     public void DeleteFile(string absolutePath)
-        => File.Delete(absolutePath);
+    {
+        File.Delete(absolutePath);
+    }
 
     public void RenameFile(string absolutePath, string newName)
     {

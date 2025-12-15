@@ -4,24 +4,15 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Builders;
 
 public class FileMoveCommandBuilder : ICommandBuilder
 {
-    private string _sourcePath = string.Empty;
-    private string _destinationPath = string.Empty;
+    public string? SourcePath { get; set; }
 
-    public void WithSourcePath(string sourcePath)
-    {
-        _sourcePath = sourcePath;
-    }
-
-    public void WithDestinationPath(string destinationPath)
-    {
-        _destinationPath = destinationPath;
-    }
+    public string? DestinationPath { get; set; }
 
     public CommandParsingResult Build()
     {
-        if (string.IsNullOrWhiteSpace(_sourcePath) || string.IsNullOrWhiteSpace(_destinationPath))
+        if (string.IsNullOrWhiteSpace(SourcePath) || string.IsNullOrWhiteSpace(DestinationPath))
             return new CommandParsingResult.Failure("file move requires source and destination paths");
 
-        return new CommandParsingResult.Success(new FileMoveCommand(_sourcePath, _destinationPath));
+        return new CommandParsingResult.Success(new FileMoveCommand(SourcePath, DestinationPath));
     }
 }

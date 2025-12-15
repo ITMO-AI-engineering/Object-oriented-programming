@@ -4,24 +4,15 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Builders;
 
 public class FileRenameCommandBuilder : ICommandBuilder
 {
-    private string _path = string.Empty;
-    private string _newName = string.Empty;
+    public string? Path { get; set; }
 
-    public void WithPath(string path)
-    {
-        _path = path;
-    }
-
-    public void WithNewName(string newName)
-    {
-        _newName = newName;
-    }
+    public string? NewName { get; set; }
 
     public CommandParsingResult Build()
     {
-        if (string.IsNullOrWhiteSpace(_path) || string.IsNullOrWhiteSpace(_newName))
+        if (string.IsNullOrWhiteSpace(Path) || string.IsNullOrWhiteSpace(NewName))
             return new CommandParsingResult.Failure("file rename requires path and new name");
 
-        return new CommandParsingResult.Success(new FileRenameCommand(_path, _newName));
+        return new CommandParsingResult.Success(new FileRenameCommand(Path, NewName));
     }
 }

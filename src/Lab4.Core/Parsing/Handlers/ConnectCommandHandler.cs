@@ -9,19 +9,24 @@ public class ConnectCommandHandler : ICommandHandler
 
     public ConnectCommandHandler()
     {
-        var addressHandler =
-            new PathArgumentHandler<ConnectCommandBuilder>((builder, path) => builder.WithAddress(path));
-
-        _parameterChain = addressHandler;
+        _parameterChain = new PathArgumentHandler<ConnectCommandBuilder>(
+            (builder, path) =>
+            {
+                if (builder.Address is null)
+                    builder.Address = path;
+            });
     }
 
-    public ICommandHandler NextHandler { get; set; } = EmptyCommandHandler.Instance;
+    public ICommandHandler? NextHandler { get; set; }
 
     public CommandParsingResult Handle(CommandIterator iterator)
     {
         if (!CanHandle(iterator))
         {
-            return NextHandler.Handle(iterator);
+            if (NextHandler is not null)
+                return NextHandler.Handle(iterator);
+
+            return new CommandParsingResult.Failure("Unknown command");
         }
 
         iterator.MoveNext();

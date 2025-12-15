@@ -5,19 +5,14 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Builders;
 
 public class FileShowCommandBuilder : ICommandBuilder
 {
-    private string _path = string.Empty;
-
-    public void WithPath(string path)
-    {
-        _path = path;
-    }
+    public string? Path { get; set; }
 
     public CommandParsingResult Build()
     {
-        if (string.IsNullOrWhiteSpace(_path))
-            return new CommandParsingResult.Failure("file show requires a path");
+        if (string.IsNullOrWhiteSpace(Path))
+            return new CommandParsingResult.Failure("file show requires path");
 
         IFileRenderer renderer = new ConsoleFileRenderer();
-        return new CommandParsingResult.Success(new FileShowCommand(_path, renderer));
+        return new CommandParsingResult.Success(new FileShowCommand(Path, renderer));
     }
 }

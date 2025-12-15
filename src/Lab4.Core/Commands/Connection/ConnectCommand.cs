@@ -15,16 +15,18 @@ public class ConnectCommand : IApplicationCommand
 
     public void Execute(SessionContext context)
     {
+        AbsolutePathResult pathResult = AbsolutePath.TryCreate(Address);
+
+        if (pathResult is not AbsolutePathResult.Success success)
+        {
+            context.Output.WriteLine("Invalid root path");
+            return;
+        }
+
+        AbsolutePath root = success.Path;
         var fileSystem = new LocalFileSystem();
 
-        var pathResult = AbsolutePathResult.TryCreate(Address);
-
-        var pathSuccess = (AbsolutePathResult.Success)pathResult;
-
-        AbsolutePath root = pathSuccess.Path;
-
         context.Connect(fileSystem, root);
-
         context.Output.WriteLine($"Connected to {root.Value}");
     }
 }

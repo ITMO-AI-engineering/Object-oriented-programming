@@ -13,20 +13,23 @@ public class TestConnection
         // Arrange
         string basePath = CreateTempDirectory();
         var output = new MockOutput();
-        var context = new SessionContext { Output = output };
+        var input = new MockInput();
+        var context = new SessionContext(input, output);
         var fileSystem = new LocalFileSystem();
 
         try
         {
             // Act
-            (bool _, AbsolutePath root, string _) = AbsolutePath.TryCreate(basePath);
-            if (root is null) throw new InvalidOperationException("Failed to create path");
-            context.Connect(fileSystem, root);
+            AbsolutePathResult pathResult = AbsolutePath.TryCreate(basePath);
+            if (pathResult is not AbsolutePathResult.Success successPath)
+                throw new InvalidOperationException("Failed to create path");
+
+            context.Connect(fileSystem, successPath.Path);
 
             // Assert
             Assert.NotNull(context.FileSystem);
-            Assert.NotNull(context.Root);
-            Assert.Equal(Path.GetFullPath(basePath).Replace('\\', '/'), context.Root.Value);
+            Assert.NotNull(context.ConnectionRoot);
+            Assert.Equal(Path.GetFullPath(basePath).Replace('\\', '/'), context.ConnectionRoot.Value);
         }
         finally
         {
@@ -40,21 +43,24 @@ public class TestConnection
         // Arrange
         string basePath = CreateTempDirectory();
         var output = new MockOutput();
-        var context = new SessionContext { Output = output };
+        var input = new MockInput();
+        var context = new SessionContext(input, output);
         var fileSystem = new LocalFileSystem();
 
         try
         {
-            (bool _, AbsolutePath root, string _) = AbsolutePath.TryCreate(basePath);
-            if (root is null) throw new InvalidOperationException("Failed to create path");
-            context.Connect(fileSystem, root);
+            AbsolutePathResult pathResult = AbsolutePath.TryCreate(basePath);
+            if (pathResult is not AbsolutePathResult.Success successPath)
+                throw new InvalidOperationException("Failed to create path");
+
+            context.Connect(fileSystem, successPath.Path);
 
             // Act
             context.Disconnect();
 
             // Assert
             Assert.Null(context.FileSystem);
-            Assert.Null(context.Root);
+            Assert.Null(context.ConnectionRoot);
         }
         finally
         {
@@ -69,25 +75,30 @@ public class TestConnection
         string basePath1 = CreateTempDirectory();
         string basePath2 = CreateTempDirectory();
         var output = new MockOutput();
-        var context = new SessionContext { Output = output };
+        var input = new MockInput();
+        var context = new SessionContext(input, output);
         var fileSystem = new LocalFileSystem();
 
         try
         {
-            (bool _, AbsolutePath root1, string _) = AbsolutePath.TryCreate(basePath1);
-            if (root1 is null) throw new InvalidOperationException("Failed to create path");
-            context.Connect(fileSystem, root1);
+            AbsolutePathResult pathResult1 = AbsolutePath.TryCreate(basePath1);
+            if (pathResult1 is not AbsolutePathResult.Success successPath1)
+                throw new InvalidOperationException("Failed to create path");
+
+            context.Connect(fileSystem, successPath1.Path);
             context.Disconnect();
 
             // Act
-            (bool _, AbsolutePath root2, string _) = AbsolutePath.TryCreate(basePath2);
-            if (root2 is null) throw new InvalidOperationException("Failed to create path");
-            context.Connect(fileSystem, root2);
+            AbsolutePathResult pathResult2 = AbsolutePath.TryCreate(basePath2);
+            if (pathResult2 is not AbsolutePathResult.Success successPath2)
+                throw new InvalidOperationException("Failed to create path");
+
+            context.Connect(fileSystem, successPath2.Path);
 
             // Assert
             Assert.NotNull(context.FileSystem);
-            Assert.NotNull(context.Root);
-            Assert.Equal(Path.GetFullPath(basePath2).Replace('\\', '/'), context.Root.Value);
+            Assert.NotNull(context.ConnectionRoot);
+            Assert.Equal(Path.GetFullPath(basePath2).Replace('\\', '/'), context.ConnectionRoot.Value);
         }
         finally
         {
@@ -101,10 +112,11 @@ public class TestConnection
     {
         // Arrange
         var output = new MockOutput();
-        var context = new SessionContext { Output = output };
+        var input = new MockInput();
+        var context = new SessionContext(input, output);
 
         // Assert
-        Assert.Null(context.FileSystem);
+        Assert.False(context.IsConnected);
     }
 
     private string CreateTempDirectory()

@@ -2,7 +2,6 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Application;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
-using Itmo.ObjectOrientedProgramming.Lab4.Presentation;
 using Xunit;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Tests;
@@ -15,21 +14,24 @@ public class TestConsoleInterface
         // Arrange
         string basePath = CreateTempDirectory();
         var output = new MockOutput();
-        var context = new SessionContext { Output = output };
+        var input = new MockInput();
+        var context = new SessionContext(input, output);
         var fileSystem = new LocalFileSystem();
         var factory = new CommandHandlerChainFactory();
         var parser = new CommandParser(factory.Create());
 
         try
         {
-            (bool _, AbsolutePath root, string _) = AbsolutePath.TryCreate(basePath);
-            if (root is null) throw new InvalidOperationException("Failed to create path");
-            context.Connect(fileSystem, root);
+            AbsolutePathResult pathResult = AbsolutePath.TryCreate(basePath);
+            if (pathResult is not AbsolutePathResult.Success successPath)
+                throw new InvalidOperationException("Failed to create path");
+
+            context.Connect(fileSystem, successPath.Path);
 
             // Act
             CommandParsingResult parseResult = parser.Parse("tree list");
-            var success = (CommandParsingResult.Success)parseResult;
-            success.Command.Execute(context);
+            if (parseResult is CommandParsingResult.Success success)
+                success.Command.Execute(context);
 
             // Assert
             Assert.NotNull(context.FileSystem);
@@ -48,16 +50,19 @@ public class TestConsoleInterface
         string filePath = Path.Combine(basePath, "file.txt");
         File.WriteAllText(filePath, "test content");
         var output = new MockOutput();
-        var context = new SessionContext { Output = output };
+        var input = new MockInput();
+        var context = new SessionContext(input, output);
         var fileSystem = new LocalFileSystem();
         var factory = new CommandHandlerChainFactory();
         var parser = new CommandParser(factory.Create());
 
         try
         {
-            (bool _, AbsolutePath root, string _) = AbsolutePath.TryCreate(basePath);
-            if (root is null) throw new InvalidOperationException("Failed to create path");
-            context.Connect(fileSystem, root);
+            AbsolutePathResult pathResult = AbsolutePath.TryCreate(basePath);
+            if (pathResult is not AbsolutePathResult.Success successPath)
+                throw new InvalidOperationException("Failed to create path");
+
+            context.Connect(fileSystem, successPath.Path);
 
             // Act
             CommandParsingResult parseResult = parser.Parse("file show file.txt");

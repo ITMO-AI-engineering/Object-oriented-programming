@@ -4,32 +4,42 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Application;
 
-public class SessionContext()
+public class SessionContext
 {
+    public SessionContext(IInput input, IOutput output)
+    {
+        Input = input;
+        Output = output;
+    }
+
+    public IInput Input { get; }
+
+    public IOutput Output { get; }
+
     public IFileSystem? FileSystem { get; private set; }
 
-    public AbsolutePath? Root { get; private set; }
+    public AbsolutePath? ConnectionRoot { get; private set; }
 
-    public string CurrentLocalPath { get; private set; } = string.Empty;
+    public string? CurrentLocalPath { get; private set; }
 
-    public IOutput Output { get; set; } = new ConsoleOutput();
+    public bool IsConnected => FileSystem is not null && ConnectionRoot is not null;
 
     public void Connect(IFileSystem fileSystem, AbsolutePath root)
     {
         FileSystem = fileSystem;
-        Root = root;
-        CurrentLocalPath = string.Empty;
+        ConnectionRoot = root;
+        CurrentLocalPath = ".";
     }
 
     public void Disconnect()
     {
         FileSystem = null;
-        Root = null;
-        CurrentLocalPath = string.Empty;
+        ConnectionRoot = null;
+        CurrentLocalPath = null;
     }
 
     public void SetLocalPath(string localPath)
     {
-        CurrentLocalPath = localPath;
+        CurrentLocalPath = string.IsNullOrWhiteSpace(localPath) ? "." : localPath;
     }
 }

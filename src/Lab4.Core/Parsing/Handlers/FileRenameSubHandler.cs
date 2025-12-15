@@ -5,36 +5,28 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Handlers;
 
 public class FileRenameSubHandler : SubCommandHandlerBase
 {
-    private readonly ParameterizedHandlerBase<FileRenameCommandBuilder> _parameterChain;
-    private bool _pathSet;
+    private readonly PathArgumentHandler<FileRenameCommandBuilder> _parameterChain;
 
     public FileRenameSubHandler()
     {
-        var pathHandler = new PathArgumentHandler<FileRenameCommandBuilder>((builder, path) =>
-        {
-            if (!_pathSet)
+        _parameterChain = new PathArgumentHandler<FileRenameCommandBuilder>(
+            (builder, path) =>
             {
-                builder.WithPath(path);
-                _pathSet = true;
-            }
-            else
-            {
-                builder.WithNewName(path);
-            }
-        });
-
-        _parameterChain = pathHandler;
+                if (builder.Path is null)
+                    builder.Path = path;
+                else
+                    builder.NewName = path;
+            });
     }
 
     protected override bool CanHandle(CommandIterator iterator)
     {
-        return string.Equals(iterator.Peek(), "rename", StringComparison.OrdinalIgnoreCase);
+        return string.Equals(iterator.Current, "rename", StringComparison.OrdinalIgnoreCase);
     }
 
     protected override CommandParsingResult HandleInternal(CommandIterator iterator)
     {
         iterator.MoveNext();
-        _pathSet = false;
 
         var builder = new FileRenameCommandBuilder();
 

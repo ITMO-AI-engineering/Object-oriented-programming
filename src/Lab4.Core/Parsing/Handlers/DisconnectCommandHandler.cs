@@ -4,17 +4,19 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Handlers;
 
 public class DisconnectCommandHandler : ICommandHandler
 {
-    public ICommandHandler NextHandler { get; set; } = EmptyCommandHandler.Instance;
+    public ICommandHandler? NextHandler { get; set; }
 
     public CommandParsingResult Handle(CommandIterator iterator)
     {
         if (!CanHandle(iterator))
         {
-            return NextHandler.Handle(iterator);
+            if (NextHandler is not null)
+                return NextHandler.Handle(iterator);
+
+            return new CommandParsingResult.Failure("Unknown command");
         }
 
         iterator.MoveNext();
-
         return new CommandParsingResult.Success(new DisconnectCommand());
     }
 

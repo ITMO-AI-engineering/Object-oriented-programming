@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Handlers;
 
 public class FileCommandHandler : ICommandHandler
 {
-    private readonly FileShowSubHandler _subCommandChain;
+    private readonly FileShowSubHandler _subChain;
 
     public FileCommandHandler()
     {
@@ -17,21 +17,25 @@ public class FileCommandHandler : ICommandHandler
         moveHandler.NextHandler = deleteHandler;
         deleteHandler.NextHandler = renameHandler;
 
-        _subCommandChain = showHandler;
+        _subChain = showHandler;
     }
 
-    public ICommandHandler NextHandler { get; set; } = EmptyCommandHandler.Instance;
+    public ICommandHandler? NextHandler { get; set; }
 
     public CommandParsingResult Handle(CommandIterator iterator)
     {
         if (!CanHandle(iterator))
         {
-            return NextHandler.Handle(iterator);
+            if (NextHandler is not null)
+                return NextHandler.Handle(iterator);
+
+            return new CommandParsingResult.Failure("Unknown command");
         }
 
         iterator.MoveNext();
 
-        return _subCommandChain.Handle(iterator);
+        CommandParsingResult? result = _subChain.Handle(iterator);
+        return result ?? new CommandParsingResult.Failure("Unknown file subcommand");
     }
 
     private static bool CanHandle(CommandIterator iterator)

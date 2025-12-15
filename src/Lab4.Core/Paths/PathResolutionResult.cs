@@ -1,46 +1,16 @@
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
-public abstract class PathResolutionResult
+public abstract record PathResolutionResult
 {
     private PathResolutionResult() { }
 
-    public sealed class Success : PathResolutionResult
-    {
-        public Success(AbsolutePath path)
-        {
-            Path = path;
-        }
+    public sealed record Success(AbsolutePath Path) : PathResolutionResult;
 
-        public AbsolutePath Path { get; }
-    }
+    public sealed record DirectoryNotFound(string Message) : PathResolutionResult;
 
-    public sealed class DirectoryNotFound : PathResolutionResult
-    {
-        public DirectoryNotFound(string message)
-        {
-            Message = message;
-        }
+    public sealed record FileNotFound(string Message) : PathResolutionResult;
 
-        public string Message { get; }
-    }
+    public sealed record OutsideRoot(string Message) : PathResolutionResult;
 
-    public sealed class OutsideRoot : PathResolutionResult
-    {
-        public OutsideRoot(string message)
-        {
-            Message = message;
-        }
-
-        public string Message { get; }
-    }
-
-    public sealed class InvalidPath : PathResolutionResult
-    {
-        public InvalidPath(string message)
-        {
-            Message = message;
-        }
-
-        public string Message { get; }
-    }
+    public sealed record InvalidPath(string Message) : PathResolutionResult;
 }

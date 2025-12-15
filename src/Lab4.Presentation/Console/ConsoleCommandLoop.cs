@@ -16,12 +16,11 @@ public class ConsoleCommandLoop
 
     public void Run()
     {
-        System.Console.WriteLine("File manager. Type commands or 'exit'.");
+        _context.Output.WriteLine("File manager. Type commands or 'exit'.");
 
         while (true)
         {
-            System.Console.Write("> ");
-            string? line = System.Console.ReadLine();
+            string? line = _context.Input.ReadLine();
 
             if (line is null)
                 break;
@@ -33,7 +32,7 @@ public class ConsoleCommandLoop
 
             if (parsingResult is CommandParsingResult.Failure failure)
             {
-                System.Console.WriteLine($"Parsing error: {failure.Message}");
+                _context.Output.WriteLine($"Parsing error: {failure.Message}");
                 continue;
             }
 

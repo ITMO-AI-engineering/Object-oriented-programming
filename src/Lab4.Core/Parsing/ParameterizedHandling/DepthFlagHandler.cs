@@ -1,31 +1,24 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Builders;
+
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.ParameterizedHandling;
 
-public class DepthFlagHandler<TBuilder> : ParameterizedHandlerBase<TBuilder>
+public class DepthFlagHandler : ParameterizedHandlerBase<TreeListCommandBuilder>
 {
-    private readonly Action<TBuilder, int> _setter;
-    private readonly string _flag;
-
-    public DepthFlagHandler(string flag, Action<TBuilder, int> setter)
-    {
-        _flag = flag;
-        _setter = setter;
-    }
-
     protected override bool CanHandle(CommandIterator iterator)
     {
-        string current = iterator.Peek();
-        return current == _flag && iterator.HasNext;
+        return string.Equals(iterator.Current, "-d", StringComparison.OrdinalIgnoreCase);
     }
 
-    protected override void HandleInternal(CommandIterator iterator, TBuilder builder)
+    protected override void HandleInternal(CommandIterator iterator, TreeListCommandBuilder builder)
     {
         iterator.MoveNext();
+
         if (iterator.HasNext)
         {
-            string value = iterator.MoveNext();
-            if (int.TryParse(value, out int depth) && depth > 0)
+            string? depthValue = iterator.MoveNext();
+            if (int.TryParse(depthValue, out int parsedDepth))
             {
-                _setter(builder, depth);
+                builder.Depth = parsedDepth;
             }
         }
     }

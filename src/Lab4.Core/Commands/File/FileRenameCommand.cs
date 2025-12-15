@@ -19,11 +19,23 @@ public class FileRenameCommand : IApplicationCommand
     public void Execute(SessionContext context)
     {
         IFileSystem fileSystem = context.FileSystem ?? new LocalFileSystem();
-        AbsolutePath connectionRoot = context.Root ?? new AbsolutePath("/");
+        AbsolutePath connectionRoot = context.ConnectionRoot ?? new AbsolutePath("/");
 
         var resolver = new PathResolver(fileSystem);
         PathResolutionResult result = resolver.ResolveFile(connectionRoot, context.CurrentLocalPath, Path);
-        var success = (PathResolutionResult.Success)result;
+
+        if (result is not PathResolutionResult.Success success)
+        {
+            context.Output.WriteLine("File does not exist");
+            return;
+        }
+
+        if (!fileSystem.FileExists(success.Path.Value))
+        {
+            context.Output.WriteLine("File does not exist");
+            return;
+        }
+
         fileSystem.RenameFile(success.Path.Value, Name);
     }
 }

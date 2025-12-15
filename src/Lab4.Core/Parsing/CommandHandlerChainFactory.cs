@@ -1,7 +1,6 @@
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Handlers;
 
-namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation;
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing;
 
 public class CommandHandlerChainFactory
 {

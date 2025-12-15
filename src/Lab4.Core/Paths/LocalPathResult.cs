@@ -1,26 +1,10 @@
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
-public abstract class LocalPathResult
+public abstract record LocalPathResult
 {
     private LocalPathResult() { }
 
-    public sealed class Success : LocalPathResult
-    {
-        public Success(string path)
-        {
-            Path = path;
-        }
+    public sealed record Success(string Path) : LocalPathResult;
 
-        public string Path { get; }
-    }
-
-    public sealed class OutsideRoot : LocalPathResult
-    {
-        public OutsideRoot(string message)
-        {
-            Message = message;
-        }
-
-        public string Message { get; }
-    }
+    public sealed record OutsideRoot(string Message) : LocalPathResult;
 }

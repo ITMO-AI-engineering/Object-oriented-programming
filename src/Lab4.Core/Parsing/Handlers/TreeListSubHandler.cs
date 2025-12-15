@@ -5,17 +5,16 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Handlers;
 
 public class TreeListSubHandler : SubCommandHandlerBase
 {
-    private readonly ParameterizedHandlerBase<TreeListCommandBuilder> _parameterChain;
+    private readonly DepthFlagHandler _flagHandler;
 
     public TreeListSubHandler()
     {
-        var depthHandler = new DepthFlagHandler<TreeListCommandBuilder>("-d", (builder, depth) => builder.WithDepth(depth));
-        _parameterChain = depthHandler;
+        _flagHandler = new DepthFlagHandler();
     }
 
     protected override bool CanHandle(CommandIterator iterator)
     {
-        return string.Equals(iterator.Peek(), "list", StringComparison.OrdinalIgnoreCase);
+        return string.Equals(iterator.Current, "list", StringComparison.OrdinalIgnoreCase);
     }
 
     protected override CommandParsingResult HandleInternal(CommandIterator iterator)
@@ -26,7 +25,7 @@ public class TreeListSubHandler : SubCommandHandlerBase
 
         while (iterator.HasNext)
         {
-            _parameterChain.Handle(iterator, builder);
+            _flagHandler.Handle(iterator, builder);
         }
 
         return builder.Build();

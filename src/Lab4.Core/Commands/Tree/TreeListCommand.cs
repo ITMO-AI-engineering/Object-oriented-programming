@@ -15,34 +15,25 @@ public class TreeListCommand : IApplicationCommand
         _renderer = renderer;
     }
 
-    private int Depth { get; }
+    public int Depth { get; }
 
     public void Execute(SessionContext context)
     {
         IFileSystem fileSystem = context.FileSystem ?? new LocalFileSystem();
-        AbsolutePath connectionRoot = context.Root ?? new AbsolutePath("/");
+        AbsolutePath connectionRoot = context.ConnectionRoot ?? new AbsolutePath("/");
 
         var resolver = new PathResolver(fileSystem);
-        PathResolutionResult result = resolver.ResolveDirectory(connectionRoot, context.CurrentLocalPath, ".");
 
-        switch (result)
+        PathResolutionResult result =
+            resolver.ResolveDirectory(connectionRoot, context.CurrentLocalPath, ".");
+
+        if (result is not PathResolutionResult.Success success)
         {
-            case PathResolutionResult.Success success:
-                string output = _renderer.Render(fileSystem, success.Path.Value, Depth);
-                context.Output.WriteLine(output);
-                break;
-            case PathResolutionResult.DirectoryNotFound notFound:
-                context.Output.WriteLine($"Error: {notFound.Message}");
-                break;
-            case PathResolutionResult.OutsideRoot outsideRoot:
-                context.Output.WriteLine($"Error: {outsideRoot.Message}");
-                break;
-            case PathResolutionResult.InvalidPath invalidPath:
-                context.Output.WriteLine($"Error: {invalidPath.Message}");
-                break;
-            default:
-                context.Output.WriteLine("Error: Failed to resolve path");
-                break;
+            context.Output.WriteLine("Directory does not exist");
+            return;
         }
+
+        string output = _renderer.Render(fileSystem, success.Path.Value, Depth);
+        context.Output.WriteLine(output);
     }
 }

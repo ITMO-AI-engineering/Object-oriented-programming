@@ -2,13 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.ParameterizedHandling
 
 public abstract class ParameterizedHandlerBase<TBuilder> : IParameterizedHandler<TBuilder>
 {
-    private IParameterizedHandler<TBuilder>? _nextHandler;
-
-    public IParameterizedHandler<TBuilder> NextHandler
-    {
-        get => _nextHandler ?? EmptyParameterizedHandler<TBuilder>.Instance;
-        set => _nextHandler = value;
-    }
+    public IParameterizedHandler<TBuilder>? NextHandler { get; set; }
 
     public void Handle(CommandIterator iterator, TBuilder builder)
     {
@@ -16,10 +10,8 @@ public abstract class ParameterizedHandlerBase<TBuilder> : IParameterizedHandler
         {
             HandleInternal(iterator, builder);
         }
-        else
-        {
-            NextHandler.Handle(iterator, builder);
-        }
+
+        NextHandler?.Handle(iterator, builder);
     }
 
     protected abstract bool CanHandle(CommandIterator iterator);

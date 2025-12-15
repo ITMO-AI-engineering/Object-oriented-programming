@@ -4,18 +4,13 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Builders;
 
 public class ConnectCommandBuilder : ICommandBuilder
 {
-    private string _address = string.Empty;
-
-    public void WithAddress(string address)
-    {
-        _address = address;
-    }
+    public string? Address { get; set; }
 
     public CommandParsingResult Build()
     {
-        if (string.IsNullOrWhiteSpace(_address))
-            return new CommandParsingResult.Failure("connect requires an address");
+        if (string.IsNullOrWhiteSpace(Address))
+            return new CommandParsingResult.Failure("connect requires address");
 
-        return new CommandParsingResult.Success(new ConnectCommand(_address));
+        return new CommandParsingResult.Success(new ConnectCommand(Address));
     }
 }

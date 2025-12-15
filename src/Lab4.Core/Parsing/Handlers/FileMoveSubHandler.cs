@@ -5,36 +5,28 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Parsing.Handlers;
 
 public class FileMoveSubHandler : SubCommandHandlerBase
 {
-    private readonly ParameterizedHandlerBase<FileMoveCommandBuilder> _parameterChain;
-    private bool _sourceSet;
+    private readonly PathArgumentHandler<FileMoveCommandBuilder> _parameterChain;
 
     public FileMoveSubHandler()
     {
-        var sourceHandler = new PathArgumentHandler<FileMoveCommandBuilder>((builder, path) =>
-        {
-            if (!_sourceSet)
+        _parameterChain = new PathArgumentHandler<FileMoveCommandBuilder>(
+            (builder, path) =>
             {
-                builder.WithSourcePath(path);
-                _sourceSet = true;
-            }
-            else
-            {
-                builder.WithDestinationPath(path);
-            }
-        });
-
-        _parameterChain = sourceHandler;
+                if (builder.SourcePath is null)
+                    builder.SourcePath = path;
+                else
+                    builder.DestinationPath = path;
+            });
     }
 
     protected override bool CanHandle(CommandIterator iterator)
     {
-        return string.Equals(iterator.Peek(), "move", StringComparison.OrdinalIgnoreCase);
+        return string.Equals(iterator.Current, "move", StringComparison.OrdinalIgnoreCase);
     }
 
     protected override CommandParsingResult HandleInternal(CommandIterator iterator)
     {
         iterator.MoveNext();
-        _sourceSet = false;
 
         var builder = new FileMoveCommandBuilder();
 
