@@ -21,7 +21,10 @@ public class AbsolutePath
         return new AbsolutePathResult.Success(new AbsolutePath(normalized));
     }
 
-    public override string ToString() => Value;
+    public override string ToString()
+    {
+        return Value;
+    }
 
     private static string Normalize(string value)
     {
