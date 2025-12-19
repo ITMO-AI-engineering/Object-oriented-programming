@@ -1,5 +1,4 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Application;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering;
 
@@ -19,13 +18,18 @@ public class TreeList : IApplicationCommand
 
     public void Execute(SessionContext context)
     {
-        IFileSystem fileSystem = context.FileSystem ?? new LocalFileSystem();
-        AbsolutePath connectionRoot = context.Root ?? new AbsolutePath("/");
+        if (!context.IsConnected ||
+            context.FileSystem is not { } fileSystem ||
+            context.Root is not { } root)
+        {
+            context.Output.WriteLine("Not connected");
+            return;
+        }
 
         var resolver = new PathResolver(fileSystem);
 
         PathResolutionResult result =
-            resolver.ResolveDirectory(connectionRoot, context.CurrentLocalPath, ".");
+            resolver.ResolveDirectory(root, context.CurrentLocalPath, ".");
 
         if (result is not PathResolutionResult.Success success)
         {

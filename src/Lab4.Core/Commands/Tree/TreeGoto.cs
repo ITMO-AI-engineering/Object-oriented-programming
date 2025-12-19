@@ -1,5 +1,4 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Application;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Tree;
@@ -15,13 +14,18 @@ public class TreeGoto : IApplicationCommand
 
     public void Execute(SessionContext context)
     {
-        IFileSystem fileSystem = context.FileSystem ?? new LocalFileSystem();
-        AbsolutePath connectionRoot = context.Root ?? new AbsolutePath("/");
+        if (!context.IsConnected ||
+            context.FileSystem is not { } fileSystem ||
+            context.Root is not { } root)
+        {
+            context.Output.WriteLine("Not connected");
+            return;
+        }
 
         var resolver = new PathResolver(fileSystem);
 
         PathResolutionResult result =
-            resolver.ResolveDirectory(connectionRoot, context.CurrentLocalPath, Path);
+            resolver.ResolveDirectory(root, context.CurrentLocalPath, Path);
 
         if (result is not PathResolutionResult.Success success)
         {
@@ -29,7 +33,7 @@ public class TreeGoto : IApplicationCommand
             return;
         }
 
-        LocalPathResult localResult = resolver.ToLocalPath(connectionRoot, success.Path);
+        LocalPathResult localResult = resolver.ToLocalPath(root, success.Path);
         var localSuccess = (LocalPathResult.Success)localResult;
 
         context.SetLocalPath(localSuccess.Path);
