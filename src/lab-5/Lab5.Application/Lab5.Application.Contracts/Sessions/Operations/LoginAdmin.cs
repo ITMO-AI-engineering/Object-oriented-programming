@@ -8,7 +8,7 @@ public static class LoginAdmin
     {
         private Result() { }
 
-        public sealed record Success(System.Guid SessionKey) : Result;
+        public sealed record Success(Guid SessionKey) : Result;
 
         public sealed record InvalidCredentials : Result;
     }

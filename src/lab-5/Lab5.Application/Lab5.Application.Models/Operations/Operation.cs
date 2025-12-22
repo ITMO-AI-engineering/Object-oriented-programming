@@ -11,7 +11,7 @@ public class Operation
         AccountId = accountId;
         OperationType = operationType;
         Amount = amount;
-        CreatedAt = System.DateTime.UtcNow;
+        CreatedAt = DateTime.UtcNow;
     }
 
     public OperationId Id { get; }
@@ -22,5 +22,5 @@ public class Operation
 
     public Money Amount { get; }
 
-    public System.DateTime CreatedAt { get; }
+    public DateTime CreatedAt { get; }
 }

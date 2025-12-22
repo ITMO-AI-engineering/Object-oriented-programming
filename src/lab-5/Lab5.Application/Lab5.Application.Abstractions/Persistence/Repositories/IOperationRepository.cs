@@ -5,7 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Abstractions.Persisten
 
 public interface IOperationRepository
 {
-    System.Collections.Generic.IReadOnlyCollection<Operation> Query(OperationQuery query);
+    IReadOnlyCollection<Operation> Query(OperationQuery query);
 
     void Add(Operation operation);
 }

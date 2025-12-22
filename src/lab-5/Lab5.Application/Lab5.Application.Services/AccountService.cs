@@ -22,7 +22,7 @@ public class AccountService : IAccountService
         _sessionService = sessionService;
     }
 
-    public CreateAccount.Result CreateAccount(System.Guid sessionKey, CreateAccount.Request request)
+    public CreateAccount.Result CreateAccount(Guid sessionKey, CreateAccount.Request request)
     {
         if (!_sessionService.IsValidAdminSession(sessionKey))
             return new CreateAccount.Result.Unauthorized();
@@ -38,7 +38,7 @@ public class AccountService : IAccountService
         return new CreateAccount.Result.Success(accountId.Value);
     }
 
-    public GetBalance.Result GetBalance(System.Guid sessionKey)
+    public GetBalance.Result GetBalance(Guid sessionKey)
     {
         if (!_sessionService.IsValidUserSession(sessionKey))
             return new GetBalance.Result.Unauthorized();
@@ -55,7 +55,7 @@ public class AccountService : IAccountService
         return new GetBalance.Result.Success(account.Balance.Value);
     }
 
-    public Withdraw.Result Withdraw(System.Guid sessionKey, Withdraw.Request request)
+    public Withdraw.Result Withdraw(Guid sessionKey, Withdraw.Request request)
     {
         if (!_sessionService.IsValidUserSession(sessionKey))
             return new Withdraw.Result.Unauthorized();
@@ -85,7 +85,7 @@ public class AccountService : IAccountService
         return new Withdraw.Result.Success(account.Balance.Value);
     }
 
-    public Deposit.Result Deposit(System.Guid sessionKey, Deposit.Request request)
+    public Deposit.Result Deposit(Guid sessionKey, Deposit.Request request)
     {
         if (!_sessionService.IsValidUserSession(sessionKey))
             return new Deposit.Result.Unauthorized();
@@ -113,14 +113,14 @@ public class AccountService : IAccountService
         return new Deposit.Result.Success(account.Balance.Value);
     }
 
-    public System.Collections.Generic.IReadOnlyCollection<Operation> GetOperationHistory(System.Guid sessionKey)
+    public IReadOnlyCollection<Operation> GetOperationHistory(Guid sessionKey)
     {
         if (!_sessionService.IsValidUserSession(sessionKey))
-            return System.Array.Empty<Operation>();
+            return Array.Empty<Operation>();
 
         long? accountIdValue = _sessionService.GetAccountIdFromSession(sessionKey);
         if (accountIdValue is null)
-            return System.Array.Empty<Operation>();
+            return Array.Empty<Operation>();
 
         var accountId = new AccountId(accountIdValue.Value);
         return _context.Operations.Query(new OperationQuery(AccountId: accountId));

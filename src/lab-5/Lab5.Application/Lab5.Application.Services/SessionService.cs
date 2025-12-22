@@ -25,10 +25,10 @@ public class SessionService : ISessionService
         if (account is null)
             return new LoginUser.Result.AccountNotFound();
 
-        if (!string.Equals(account.PinCode, request.PinCode, System.StringComparison.Ordinal))
+        if (!string.Equals(account.PinCode, request.PinCode, StringComparison.Ordinal))
             return new LoginUser.Result.InvalidCredentials();
 
-        var sessionId = new SessionId(System.Guid.NewGuid());
+        var sessionId = new SessionId(Guid.NewGuid());
         var session = new Session(sessionId, SessionType.User, account.Id);
         _context.Sessions.Add(session);
 
@@ -37,34 +37,34 @@ public class SessionService : ISessionService
 
     public LoginAdmin.Result LoginAdmin(LoginAdmin.Request request)
     {
-        if (!string.Equals(_systemPassword, request.SystemPassword, System.StringComparison.Ordinal))
+        if (!string.Equals(_systemPassword, request.SystemPassword, StringComparison.Ordinal))
             return new LoginAdmin.Result.InvalidCredentials();
 
-        var sessionId = new SessionId(System.Guid.NewGuid());
+        var sessionId = new SessionId(Guid.NewGuid());
         var session = new Session(sessionId, SessionType.Admin, null);
         _context.Sessions.Add(session);
 
         return new LoginAdmin.Result.Success(sessionId.Value);
     }
 
-    public void Logout(System.Guid sessionKey)
+    public void Logout(Guid sessionKey)
     {
         _context.Sessions.Remove(new SessionId(sessionKey));
     }
 
-    public bool IsValidUserSession(System.Guid sessionKey)
+    public bool IsValidUserSession(Guid sessionKey)
     {
         Session? session = _context.Sessions.Query(new SessionQuery(Id: new SessionId(sessionKey)));
         return session is { SessionType: SessionType.User };
     }
 
-    public bool IsValidAdminSession(System.Guid sessionKey)
+    public bool IsValidAdminSession(Guid sessionKey)
     {
         Session? session = _context.Sessions.Query(new SessionQuery(Id: new SessionId(sessionKey)));
         return session is { SessionType: SessionType.Admin };
     }
 
-    public long? GetAccountIdFromSession(System.Guid sessionKey)
+    public long? GetAccountIdFromSession(Guid sessionKey)
     {
         Session? session = _context.Sessions.Query(new SessionQuery(Id: new SessionId(sessionKey)));
         return session?.AccountId?.Value;

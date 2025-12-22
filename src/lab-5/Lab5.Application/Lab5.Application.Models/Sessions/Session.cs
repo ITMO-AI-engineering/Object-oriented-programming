@@ -9,7 +9,7 @@ public class Session
         Id = id;
         SessionType = sessionType;
         AccountId = accountId;
-        CreatedAt = System.DateTime.UtcNow;
+        CreatedAt = DateTime.UtcNow;
     }
 
     public SessionId Id { get; }
@@ -18,5 +18,5 @@ public class Session
 
     public AccountId? AccountId { get; }
 
-    public System.DateTime CreatedAt { get; }
+    public DateTime CreatedAt { get; }
 }

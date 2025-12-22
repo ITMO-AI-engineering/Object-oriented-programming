@@ -8,11 +8,11 @@ public interface ISessionService
 
     LoginAdmin.Result LoginAdmin(LoginAdmin.Request request);
 
-    void Logout(System.Guid sessionKey);
+    void Logout(Guid sessionKey);
 
-    bool IsValidUserSession(System.Guid sessionKey);
+    bool IsValidUserSession(Guid sessionKey);
 
-    bool IsValidAdminSession(System.Guid sessionKey);
+    bool IsValidAdminSession(Guid sessionKey);
 
-    long? GetAccountIdFromSession(System.Guid sessionKey);
+    long? GetAccountIdFromSession(Guid sessionKey);
 }

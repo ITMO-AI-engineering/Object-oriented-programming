@@ -5,13 +5,13 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts;
 
 public interface IAccountService
 {
-    CreateAccount.Result CreateAccount(System.Guid sessionKey, CreateAccount.Request request);
+    CreateAccount.Result CreateAccount(Guid sessionKey, CreateAccount.Request request);
 
-    GetBalance.Result GetBalance(System.Guid sessionKey);
+    GetBalance.Result GetBalance(Guid sessionKey);
 
-    Withdraw.Result Withdraw(System.Guid sessionKey, Withdraw.Request request);
+    Withdraw.Result Withdraw(Guid sessionKey, Withdraw.Request request);
 
-    Deposit.Result Deposit(System.Guid sessionKey, Deposit.Request request);
+    Deposit.Result Deposit(Guid sessionKey, Deposit.Request request);
 
-    System.Collections.Generic.IReadOnlyCollection<Operation> GetOperationHistory(System.Guid sessionKey);
+    IReadOnlyCollection<Operation> GetOperationHistory(Guid sessionKey);
 }
