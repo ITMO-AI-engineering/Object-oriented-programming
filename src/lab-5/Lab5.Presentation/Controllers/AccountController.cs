@@ -19,7 +19,7 @@ public class AccountController : ControllerBase
 
     [HttpPost]
     public IActionResult Create(
-        [FromQuery] Guid sessionKey,
+        [FromHeader(Name = "X-Session-Key")] Guid sessionKey,
         [FromBody] CreateAccountRequest request)
     {
         CreateAccount.Result result = _accountService.CreateAccount(
@@ -36,7 +36,7 @@ public class AccountController : ControllerBase
     }
 
     [HttpGet("balance")]
-    public IActionResult Balance([FromQuery] Guid sessionKey)
+    public IActionResult Balance([FromHeader(Name = "X-Session-Key")] Guid sessionKey)
     {
         GetBalance.Result result = _accountService.GetBalance(sessionKey);
 
@@ -51,7 +51,7 @@ public class AccountController : ControllerBase
 
     [HttpPost("withdraw")]
     public IActionResult WithdrawMoney(
-        [FromQuery] Guid sessionKey,
+        [FromHeader(Name = "X-Session-Key")] Guid sessionKey,
         [FromBody] AmountRequest request)
     {
         Withdraw.Result result = _accountService.Withdraw(sessionKey, new Withdraw.Request(request.Amount));
@@ -69,7 +69,7 @@ public class AccountController : ControllerBase
 
     [HttpPost("deposit")]
     public IActionResult DepositMoney(
-        [FromQuery] Guid sessionKey,
+        [FromHeader(Name = "X-Session-Key")] Guid sessionKey,
         [FromBody] AmountRequest request)
     {
         Deposit.Result result = _accountService.Deposit(sessionKey, new Deposit.Request(request.Amount));
@@ -85,7 +85,7 @@ public class AccountController : ControllerBase
     }
 
     [HttpGet("operations")]
-    public IActionResult Operations([FromQuery] Guid sessionKey)
+    public IActionResult Operations([FromHeader(Name = "X-Session-Key")] Guid sessionKey)
     {
         IReadOnlyCollection<Operation> operations =
             _accountService.GetOperationHistory(sessionKey);

@@ -44,7 +44,7 @@ public class SessionController : ControllerBase
     }
 
     [HttpPost("logout")]
-    public IActionResult Logout([FromQuery] Guid sessionKey)
+    public IActionResult Logout([FromHeader(Name = "X-Session-Key")] Guid sessionKey)
     {
         _sessionService.Logout(sessionKey);
         return Ok(new { Message = "Logged out" });
