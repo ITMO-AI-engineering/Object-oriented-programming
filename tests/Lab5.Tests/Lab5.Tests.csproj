@@ -16,7 +16,13 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\src\Lab5\Lab5.csproj" />
+      <ProjectReference Include="..\..\src\lab-5\Lab5.Application\Lab5.Application.Abstractions\Lab5.Application.Abstractions.csproj" />
+      <ProjectReference Include="..\..\src\lab-5\Lab5.Application\Lab5.Application.Contracts\Lab5.Application.Contracts.csproj" />
+      <ProjectReference Include="..\..\src\lab-5\Lab5.Application\Lab5.Application.Models\Lab5.Application.Models.csproj" />
+      <ProjectReference Include="..\..\src\lab-5\Lab5.Application\Lab5.Application.Services\Lab5.Application.Services.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+      <PackageReference Include="NSubstitute" />
     </ItemGroup>
 
 </Project>
