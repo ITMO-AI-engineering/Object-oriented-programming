@@ -1,5 +1,4 @@
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts.Operations;
-using Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Operations;
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts;
 
@@ -13,5 +12,5 @@ public interface IAccountService
 
     Deposit.Result Deposit(Guid sessionKey, Deposit.Request request);
 
-    IReadOnlyCollection<Operation> GetOperationHistory(Guid sessionKey);
+    GetOperations.Result GetOperationHistory(Guid sessionKey);
 }

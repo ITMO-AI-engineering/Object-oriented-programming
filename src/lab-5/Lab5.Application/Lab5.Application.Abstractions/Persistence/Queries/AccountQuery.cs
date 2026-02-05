@@ -1,5 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Accounts;
+using SourceKit.Generators.Builder.Annotations;
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Abstractions.Persistence.Queries;
 
-public record AccountQuery(AccountId? Id = null, string? AccountNumber = null);
+[GenerateBuilder]
+public sealed partial record AccountQuery(AccountId[] Ids, string[] AccountNumbers);

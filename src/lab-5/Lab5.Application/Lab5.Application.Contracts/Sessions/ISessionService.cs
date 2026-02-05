@@ -8,7 +8,7 @@ public interface ISessionService
 
     LoginAdmin.Result LoginAdmin(LoginAdmin.Request request);
 
-    void Logout(Guid sessionKey);
+    Logout.Result Logout(Guid sessionKey);
 
     bool IsValidUserSession(Guid sessionKey);
 

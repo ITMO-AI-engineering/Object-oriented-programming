@@ -5,9 +5,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Abstractions.Persisten
 
 public interface IAccountRepository
 {
-    Account? Query(AccountQuery query);
+    IEnumerable<Account> Query(AccountQuery query);
 
-    void Add(Account account);
+    Account Add(Account account);
 
     void Update(Account account);
 }

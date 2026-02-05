@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts.Ope
 
 public static class Deposit
 {
-    public record Request(decimal Amount);
+    public readonly record struct Request(decimal Amount);
 
     public abstract record Result
     {

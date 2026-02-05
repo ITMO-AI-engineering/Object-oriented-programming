@@ -19,7 +19,8 @@ public class SessionController : ControllerBase
     [HttpPost("login/user")]
     public IActionResult UserLogin([FromBody] LoginUserRequest request)
     {
-        LoginUser.Result result = _sessionService.LoginUser(new LoginUser.Request(request.AccountNumber, request.PinCode));
+        LoginUser.Result result =
+            _sessionService.LoginUser(new LoginUser.Request(request.AccountNumber, request.PinCode));
 
         return result switch
         {

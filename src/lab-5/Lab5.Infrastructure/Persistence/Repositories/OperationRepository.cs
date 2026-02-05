@@ -4,27 +4,26 @@ using Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Operations;
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Infrastructure.Persistence.Repositories;
 
-public class OperationRepository : IOperationRepository
+public sealed class OperationRepository : IOperationRepository
 {
-    private readonly List<Operation> _operations = [];
+    private readonly List<Operation> _operations = new();
+    private long _nextId = 1;
 
-    public IReadOnlyCollection<Operation> Query(OperationQuery query)
+    public IEnumerable<Operation> Query(OperationQuery query)
     {
-        if (query.AccountId is null)
-            return _operations.AsReadOnly();
+        IEnumerable<Operation> result = _operations;
 
-        var result = new List<Operation>();
-        foreach (Operation operation in _operations)
-        {
-            if (operation.AccountId.Value == query.AccountId.Value.Value)
-                result.Add(operation);
-        }
+        if (query.AccountIds.Length > 0)
+            result = result.Where(o => query.AccountIds.Contains(o.AccountId));
 
-        return result.AsReadOnly();
+        return result;
     }
 
     public void Add(Operation operation)
     {
+        OperationId id = new(_nextId++);
+        operation.AssignId(id);
+
         _operations.Add(operation);
     }
 }

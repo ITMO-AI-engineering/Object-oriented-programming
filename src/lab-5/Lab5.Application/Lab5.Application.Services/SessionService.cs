@@ -20,7 +20,13 @@ public class SessionService : ISessionService
 
     public LoginUser.Result LoginUser(LoginUser.Request request)
     {
-        Account? account = _context.Accounts.Query(new AccountQuery(AccountNumber: request.AccountNumber));
+        AccountQuery accountQuery = new(
+            Ids: Array.Empty<AccountId>(),
+            AccountNumbers: new[] { request.AccountNumber });
+
+        Account? account = _context.Accounts
+            .Query(accountQuery)
+            .SingleOrDefault();
 
         if (account is null)
             return new LoginUser.Result.AccountNotFound();
@@ -28,11 +34,19 @@ public class SessionService : ISessionService
         if (!string.Equals(account.PinCode, request.PinCode, StringComparison.Ordinal))
             return new LoginUser.Result.InvalidCredentials();
 
-        var sessionId = new SessionId(Guid.NewGuid());
-        var session = new Session(sessionId, SessionType.User, account.Id);
-        _context.Sessions.Add(session);
+        if (account.Id is null)
+            throw new InvalidOperationException();
 
-        return new LoginUser.Result.Success(sessionId.Value);
+        var session = new UserSession(
+            sessionId: null,
+            account.Id.Value);
+
+        Session saved = _context.Sessions.Add(session);
+
+        if (saved.Id is null)
+            throw new InvalidOperationException();
+
+        return new LoginUser.Result.Success(saved.Id.Value.Value);
     }
 
     public LoginAdmin.Result LoginAdmin(LoginAdmin.Request request)
@@ -40,33 +54,74 @@ public class SessionService : ISessionService
         if (!string.Equals(_systemPassword, request.SystemPassword, StringComparison.Ordinal))
             return new LoginAdmin.Result.InvalidCredentials();
 
-        var sessionId = new SessionId(Guid.NewGuid());
-        var session = new Session(sessionId, SessionType.Admin, null);
-        _context.Sessions.Add(session);
+        var session = new AdminSession(sessionId: null);
 
-        return new LoginAdmin.Result.Success(sessionId.Value);
+        Session saved = _context.Sessions.Add(session);
+
+        if (saved.Id is null)
+            throw new InvalidOperationException();
+
+        return new LoginAdmin.Result.Success(saved.Id.Value.Value);
     }
 
-    public void Logout(Guid sessionKey)
+    public Logout.Result Logout(Guid sessionKey)
     {
-        _context.Sessions.Remove(new SessionId(sessionKey));
+        SessionId id = new(sessionKey);
+
+        SessionQuery query = new(
+            Ids: new[] { id });
+
+        Session? session = _context.Sessions
+            .Query(query)
+            .SingleOrDefault();
+
+        if (session is null)
+            return new Logout.Result.SessionNotFound();
+
+        _context.Sessions.Remove(id);
+
+        return new Logout.Result.Success();
     }
 
     public bool IsValidUserSession(Guid sessionKey)
     {
-        Session? session = _context.Sessions.Query(new SessionQuery(Id: new SessionId(sessionKey)));
-        return session is { SessionType: SessionType.User };
+        SessionId id = new(sessionKey);
+
+        SessionQuery query = new(
+            Ids: new[] { id });
+
+        Session? session = _context.Sessions
+            .Query(query)
+            .SingleOrDefault();
+
+        return session is UserSession;
     }
 
     public bool IsValidAdminSession(Guid sessionKey)
     {
-        Session? session = _context.Sessions.Query(new SessionQuery(Id: new SessionId(sessionKey)));
-        return session is { SessionType: SessionType.Admin };
+        SessionId id = new(sessionKey);
+
+        SessionQuery query = new(
+            Ids: new[] { id });
+
+        Session? session = _context.Sessions
+            .Query(query)
+            .SingleOrDefault();
+
+        return session is AdminSession;
     }
 
     public long? GetAccountIdFromSession(Guid sessionKey)
     {
-        Session? session = _context.Sessions.Query(new SessionQuery(Id: new SessionId(sessionKey)));
-        return session?.AccountId?.Value;
+        SessionId id = new(sessionKey);
+
+        SessionQuery query = new(
+            Ids: new[] { id });
+
+        Session? session = _context.Sessions
+            .Query(query)
+            .SingleOrDefault();
+
+        return (session as UserSession)?.AccountId.Value;
     }
 }

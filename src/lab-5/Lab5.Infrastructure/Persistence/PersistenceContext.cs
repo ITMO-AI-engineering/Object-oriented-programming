@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab5.Application.Abstractions.Persistence.R
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Infrastructure.Persistence;
 
-public class PersistenceContext : IPersistenceContext
+internal sealed class PersistenceContext : IPersistenceContext
 {
     public PersistenceContext(
         IAccountRepository accounts,

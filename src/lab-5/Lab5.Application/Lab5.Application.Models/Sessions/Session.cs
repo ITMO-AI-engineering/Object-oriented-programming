@@ -2,21 +2,21 @@ using Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Accounts;
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Sessions;
 
-public class Session
+public abstract class Session
 {
-    public Session(SessionId id, SessionType sessionType, AccountId? accountId)
+    protected Session(SessionId? id)
     {
         Id = id;
-        SessionType = sessionType;
-        AccountId = accountId;
         CreatedAt = DateTime.UtcNow;
     }
 
-    public SessionId Id { get; }
+    public SessionId? Id { get; private set; }
 
-    public SessionType SessionType { get; }
-
-    public AccountId? AccountId { get; }
-
+    public void AssignId(SessionId id)
+    {
+        Id = id;
+    }
+    
     public DateTime CreatedAt { get; }
+    
 }

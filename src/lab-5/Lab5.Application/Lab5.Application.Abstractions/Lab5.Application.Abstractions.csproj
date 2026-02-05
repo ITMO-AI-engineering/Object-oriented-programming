@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Lab5.Application.Models\Lab5.Application.Models.csproj" />
+    <PackageReference Include="SourceKit.Generators.Builder" />
   </ItemGroup>
 
   <PropertyGroup>

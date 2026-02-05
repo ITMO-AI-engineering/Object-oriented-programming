@@ -4,9 +4,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Presentation;
 
 public static class ServiceCollectionExtensions
 {
-    public static void AddPresentation(this IServiceCollection services)
+    public static IServiceCollection AddPresentation(this IServiceCollection services)
     {
-        services.AddControllers()
-            .AddApplicationPart(typeof(ServiceCollectionExtensions).Assembly);
+        services.AddControllers();
+        return services;
     }
 }

@@ -1,21 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <ItemGroup>
-    <ProjectReference Include="..\Lab5.Application\Lab5.Application.Contracts\Lab5.Application.Contracts.csproj" />
-    <ProjectReference Include="..\Lab5.Presentation\Lab5.Presentation.csproj" />
-    <ProjectReference Include="..\Lab5.Infrastructure\Lab5.Infrastructure.csproj" />
-    <ProjectReference Include="..\Lab5.Application\Lab5.Application.Services\Lab5.Application.Services.csproj" />
-  </ItemGroup>
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>Itmo.ObjectOrientedProgramming.Lab5</RootNamespace>
+    </PropertyGroup>
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>Itmo.ObjectOrientedProgramming.Lab5</RootNamespace>
-  </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Lab5.Application\Lab5.Application.Contracts\Lab5.Application.Contracts.csproj"/>
+        <ProjectReference Include="..\Lab5.Presentation\Lab5.Presentation.csproj"/>
+        <ProjectReference Include="..\Lab5.Infrastructure\Lab5.Infrastructure.csproj"/>
+        <ProjectReference Include="..\Lab5.Application\Lab5.Application.Services\Lab5.Application.Services.csproj"/>
+    </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Swashbuckle.AspNetCore" />
-  </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Swashbuckle.AspNetCore"/>
+    </ItemGroup>
 
 </Project>

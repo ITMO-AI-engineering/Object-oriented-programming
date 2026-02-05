@@ -3,24 +3,26 @@ using Itmo.ObjectOrientedProgramming.Lab5.Application.Models.ValueObjects;
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Operations;
 
-public class Operation
+public abstract class Operation
 {
-    public Operation(OperationId id, AccountId accountId, OperationType operationType, Money amount)
+    protected Operation(OperationId? id, AccountId accountId, Money amount)
     {
         Id = id;
         AccountId = accountId;
-        OperationType = operationType;
         Amount = amount;
         CreatedAt = DateTime.UtcNow;
     }
 
-    public OperationId Id { get; }
-
+    public OperationId? Id { get; private set; }
+    
     public AccountId AccountId { get; }
-
-    public OperationType OperationType { get; }
-
+    
     public Money Amount { get; }
-
+    
     public DateTime CreatedAt { get; }
+
+    public void AssignId(OperationId id)
+    {
+        Id = id;
+    }
 }

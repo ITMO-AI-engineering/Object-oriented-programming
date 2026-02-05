@@ -5,9 +5,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Abstractions.Persisten
 
 public interface ISessionRepository
 {
-    Session? Query(SessionQuery query);
+    IEnumerable<Session> Query(SessionQuery query);
 
-    void Add(Session session);
+    Session Add(Session session);
 
     void Remove(SessionId id);
 }

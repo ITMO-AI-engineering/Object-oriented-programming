@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts.Ope
 
 public static class CreateAccount
 {
-    public record Request(string AccountNumber, string PinCode);
+    public readonly record struct Request(string AccountNumber, string PinCode);
 
     public abstract record Result
     {

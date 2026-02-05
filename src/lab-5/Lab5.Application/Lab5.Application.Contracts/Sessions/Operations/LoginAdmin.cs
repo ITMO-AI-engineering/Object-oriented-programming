@@ -2,7 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions.Ope
 
 public static class LoginAdmin
 {
-    public record Request(string SystemPassword);
+    public readonly record struct Request(string SystemPassword);
 
     public abstract record Result
     {

@@ -1,6 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts;
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts.Operations;
-using Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Operations;
 using Itmo.ObjectOrientedProgramming.Lab5.Presentation.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -85,23 +84,24 @@ public class AccountController : ControllerBase
     }
 
     [HttpGet("operations")]
-    public IActionResult Operations([FromHeader(Name = "X-Session-Key")] Guid sessionKey)
+    public IActionResult Operations(
+        [FromHeader(Name = "X-Session-Key")] Guid sessionKey)
     {
-        IReadOnlyCollection<Operation> operations =
+        GetOperations.Result result =
             _accountService.GetOperationHistory(sessionKey);
 
-        var resultList = new List<object>();
-        foreach (Operation op in operations)
+        return result switch
         {
-            resultList.Add(new
-            {
-                Id = op.Id.Value,
-                op.OperationType,
-                Amount = op.Amount.Value,
-                op.CreatedAt,
-            });
-        }
+            GetOperations.Result.Success success =>
+                Ok(success.Operations),
 
-        return Ok(resultList);
+            GetOperations.Result.Unauthorized =>
+                Unauthorized(new { Message = "Unauthorized" }),
+
+            GetOperations.Result.AccountNotFound =>
+                NotFound(new { Message = "Account not found" }),
+
+            _ => BadRequest(),
+        };
     }
 }

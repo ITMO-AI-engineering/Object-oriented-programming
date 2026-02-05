@@ -4,36 +4,35 @@ using Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Accounts;
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Infrastructure.Persistence.Repositories;
 
-public class AccountRepository : IAccountRepository
+public sealed class AccountRepository : IAccountRepository
 {
-    private readonly Dictionary<long, Account> _accounts = new();
-
-    public Account? Query(AccountQuery query)
-    {
-        if (query.Id is not null)
-        {
-            return _accounts.GetValueOrDefault(query.Id.Value.Value);
-        }
-
-        if (query.AccountNumber is null) return null;
-        {
-            foreach (Account account in _accounts.Values)
-            {
-                if (string.Equals(account.AccountNumber, query.AccountNumber, StringComparison.Ordinal))
-                    return account;
-            }
-        }
-
-        return null;
-    }
-
-    public void Add(Account account)
-    {
-        _accounts[account.Id.Value] = account;
-    }
+    private readonly Dictionary<AccountId, Account> _accounts = new();
+    private long _nextId = 1;
 
     public void Update(Account account)
     {
-        _accounts[account.Id.Value] = account;
+        if (account.Id != null) _accounts[account.Id.Value] = account;
+    }
+
+    public IEnumerable<Account> Query(AccountQuery query)
+    {
+        IEnumerable<Account> result = _accounts.Values;
+
+        if (query.Ids.Length > 0)
+            result = result.Where(a => a.Id != null && query.Ids.Contains(a.Id.Value));
+
+        if (query.AccountNumbers.Length > 0)
+            result = result.Where(a => query.AccountNumbers.Contains(a.AccountNumber));
+
+        return result;
+    }
+
+    public Account Add(Account account)
+    {
+        AccountId id = new(_nextId++);
+        account.AssignId(id);
+
+        _accounts.Add(id, account);
+        return account;
     }
 }

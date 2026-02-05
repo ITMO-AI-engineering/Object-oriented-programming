@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Accounts;
 
 public class Account
 {
-    public Account(AccountId id, string accountNumber, string pinCode, Money balance)
+    public Account(AccountId? id, string accountNumber, string pinCode, Money balance)
     {
         Id = id;
         AccountNumber = accountNumber;
@@ -12,7 +12,12 @@ public class Account
         Balance = balance;
     }
 
-    public AccountId Id { get; }
+    public AccountId? Id { get; private set; }
+
+    public void AssignId(AccountId id)
+    {
+        Id = id;
+    }
 
     public string AccountNumber { get; }
 

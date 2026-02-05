@@ -1,6 +1,7 @@
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Abstractions.Persistence;
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Abstractions.Persistence.Queries;
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts;
+using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts.Models;
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Accounts.Operations;
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Contracts.Sessions;
 using Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Accounts;
@@ -13,8 +14,6 @@ public class AccountService : IAccountService
 {
     private readonly IPersistenceContext _context;
     private readonly ISessionService _sessionService;
-    private long _nextAccountId = 1;
-    private long _nextOperationId = 1;
 
     public AccountService(IPersistenceContext context, ISessionService sessionService)
     {
@@ -27,15 +26,29 @@ public class AccountService : IAccountService
         if (!_sessionService.IsValidAdminSession(sessionKey))
             return new CreateAccount.Result.Unauthorized();
 
-        Account? existing = _context.Accounts.Query(new AccountQuery(AccountNumber: request.AccountNumber));
+        AccountQuery existsQuery = new(
+            Ids: Array.Empty<AccountId>(),
+            AccountNumbers: new[] { request.AccountNumber });
+
+        Account? existing = _context.Accounts
+            .Query(existsQuery)
+            .SingleOrDefault();
+
         if (existing is not null)
             return new CreateAccount.Result.AccountAlreadyExists();
 
-        var accountId = new AccountId(_nextAccountId++);
-        var account = new Account(accountId, request.AccountNumber, request.PinCode, Money.Zero);
-        _context.Accounts.Add(account);
+        var account = new Account(
+            id: null,
+            request.AccountNumber,
+            request.PinCode,
+            Money.Zero);
 
-        return new CreateAccount.Result.Success(accountId.Value);
+        Account saved = _context.Accounts.Add(account);
+
+        if (saved.Id is null)
+            throw new InvalidOperationException();
+
+        return new CreateAccount.Result.Success(saved.Id.Value.Value);
     }
 
     public GetBalance.Result GetBalance(Guid sessionKey)
@@ -47,8 +60,16 @@ public class AccountService : IAccountService
         if (accountIdValue is null)
             return new GetBalance.Result.AccountNotFound();
 
-        var accountId = new AccountId(accountIdValue.Value);
-        Account? account = _context.Accounts.Query(new AccountQuery(Id: accountId));
+        AccountId accountId = new(accountIdValue.Value);
+
+        AccountQuery query = new(
+            Ids: new[] { accountId },
+            AccountNumbers: Array.Empty<string>());
+
+        Account? account = _context.Accounts
+            .Query(query)
+            .SingleOrDefault();
+
         if (account is null)
             return new GetBalance.Result.AccountNotFound();
 
@@ -67,19 +88,31 @@ public class AccountService : IAccountService
         if (accountIdValue is null)
             return new Withdraw.Result.AccountNotFound();
 
-        var accountId = new AccountId(accountIdValue.Value);
-        Account? account = _context.Accounts.Query(new AccountQuery(Id: accountId));
+        AccountId accountId = new(accountIdValue.Value);
+
+        AccountQuery query = new(
+            Ids: new[] { accountId },
+            AccountNumbers: Array.Empty<string>());
+
+        Account? account = _context.Accounts
+            .Query(query)
+            .SingleOrDefault();
+
         if (account is null)
             return new Withdraw.Result.AccountNotFound();
 
-        var amount = new Money(request.Amount);
+        Money amount = new(request.Amount);
+
         if (!account.Withdraw(amount))
             return new Withdraw.Result.InsufficientFunds();
 
         _context.Accounts.Update(account);
 
-        var operationId = new OperationId(_nextOperationId++);
-        var operation = new Operation(operationId, accountId, OperationType.Withdrawal, amount);
+        var operation = new WithdrawOperation(
+            id: null,
+            accountId,
+            amount);
+
         _context.Operations.Add(operation);
 
         return new Withdraw.Result.Success(account.Balance.Value);
@@ -97,32 +130,72 @@ public class AccountService : IAccountService
         if (accountIdValue is null)
             return new Deposit.Result.AccountNotFound();
 
-        var accountId = new AccountId(accountIdValue.Value);
-        Account? account = _context.Accounts.Query(new AccountQuery(Id: accountId));
+        AccountId accountId = new(accountIdValue.Value);
+
+        AccountQuery query = new(
+            Ids: new[] { accountId },
+            AccountNumbers: Array.Empty<string>());
+
+        Account? account = _context.Accounts
+            .Query(query)
+            .SingleOrDefault();
+
         if (account is null)
             return new Deposit.Result.AccountNotFound();
 
-        var amount = new Money(request.Amount);
+        Money amount = new(request.Amount);
+
         account.Deposit(amount);
         _context.Accounts.Update(account);
 
-        var operationId = new OperationId(_nextOperationId++);
-        var operation = new Operation(operationId, accountId, OperationType.Deposit, amount);
+        var operation = new DepositOperation(
+            id: null,
+            accountId,
+            amount);
+
         _context.Operations.Add(operation);
 
         return new Deposit.Result.Success(account.Balance.Value);
     }
 
-    public IReadOnlyCollection<Operation> GetOperationHistory(Guid sessionKey)
+    public GetOperations.Result GetOperationHistory(Guid sessionKey)
     {
         if (!_sessionService.IsValidUserSession(sessionKey))
-            return Array.Empty<Operation>();
+            return new GetOperations.Result.Unauthorized();
 
         long? accountIdValue = _sessionService.GetAccountIdFromSession(sessionKey);
         if (accountIdValue is null)
-            return Array.Empty<Operation>();
+            return new GetOperations.Result.AccountNotFound();
 
-        var accountId = new AccountId(accountIdValue.Value);
-        return _context.Operations.Query(new OperationQuery(AccountId: accountId));
+        AccountId accountId = new(accountIdValue.Value);
+
+        OperationQuery query = new(
+            AccountIds: new[] { accountId });
+
+        IReadOnlyCollection<OperationDto> operations = _context.Operations
+            .Query(query)
+            .Select(op =>
+            {
+                if (op.Id is null)
+                    throw new InvalidOperationException();
+
+                long operationId = op.Id.Value.Value;
+
+                string type = op switch
+                {
+                    DepositOperation => "Deposit",
+                    WithdrawOperation => "Withdraw",
+                    _ => "Unknown",
+                };
+
+                return new OperationDto(
+                    operationId,
+                    type,
+                    op.Amount.Value,
+                    op.CreatedAt);
+            })
+            .ToList();
+
+        return new GetOperations.Result.Success(operations);
     }
 }

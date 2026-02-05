@@ -4,22 +4,31 @@ using Itmo.ObjectOrientedProgramming.Lab5.Application.Models.Sessions;
 
 namespace Itmo.ObjectOrientedProgramming.Lab5.Infrastructure.Persistence.Repositories;
 
-public class SessionRepository : ISessionRepository
+public sealed class SessionRepository : ISessionRepository
 {
-    private readonly Dictionary<Guid, Session> _sessions = new();
-
-    public Session? Query(SessionQuery query)
-    {
-        return query.Id is not null ? _sessions.GetValueOrDefault(query.Id.Value.Value) : null;
-    }
-
-    public void Add(Session session)
-    {
-        _sessions[session.Id.Value] = session;
-    }
+    private readonly Dictionary<SessionId, Session> _sessions = new();
 
     public void Remove(SessionId id)
     {
-        _sessions.Remove(id.Value);
+        _sessions.Remove(id);
+    }
+
+    public IEnumerable<Session> Query(SessionQuery query)
+    {
+        IEnumerable<Session> result = _sessions.Values;
+
+        if (query.Ids.Length > 0)
+            result = result.Where(s => s.Id != null && query.Ids.Contains(s.Id.Value));
+
+        return result;
+    }
+
+    public Session Add(Session session)
+    {
+        SessionId id = new(Guid.NewGuid());
+        session.AssignId(id);
+
+        _sessions[id] = session;
+        return session;
     }
 }

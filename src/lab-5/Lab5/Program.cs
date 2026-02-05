@@ -5,20 +5,16 @@ using Itmo.ObjectOrientedProgramming.Lab5.Presentation;
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services
+    .AddApplication("123")
     .AddInfrastructurePersistence()
-    .AddApplication("admin123")
     .AddPresentation();
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen().AddEndpointsApiExplorer();
 
 WebApplication app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.MapControllers();
 

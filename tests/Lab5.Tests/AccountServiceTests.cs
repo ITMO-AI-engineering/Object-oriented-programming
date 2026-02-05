@@ -17,6 +17,15 @@ public class AccountServiceTests
     private readonly ISessionService _sessionService;
     private readonly AccountService _accountService;
 
+    private static Account CreateAccount(long accountId, decimal balance)
+    {
+        return new Account(
+            new AccountId(accountId),
+            "123456",
+            "1234",
+            new Money(balance));
+    }
+
     public AccountServiceTests()
     {
         _context = Substitute.For<IPersistenceContext>();
@@ -36,20 +45,27 @@ public class AccountServiceTests
 
         Account account = CreateAccount(accountId, initialBalance);
         SetupValidUserSession(sessionKey, accountId);
-        _context.Accounts.Query(Arg.Any<AccountQuery>()).Returns(account);
+
+        _context.Accounts
+            .Query(Arg.Any<AccountQuery>())
+            .Returns([account]);
 
         // Act
-        Withdraw.Result result = _accountService.Withdraw(sessionKey, new Withdraw.Request(withdrawAmount));
+        Withdraw.Result result =
+            _accountService.Withdraw(sessionKey, new Withdraw.Request(withdrawAmount));
 
         // Assert
-        Assert.IsType<Withdraw.Result.Success>(result);
-        var success = (Withdraw.Result.Success)result;
+        Withdraw.Result.Success success = Assert.IsType<Withdraw.Result.Success>(result);
         Assert.Equal(expectedBalance, success.NewBalance);
-        _context.Accounts.Received(1).Update(Arg.Is<Account>(a => a.Balance.Value == expectedBalance));
-        _context.Operations.Received(1).Add(Arg.Is<Operation>(op =>
-            op.AccountId.Value == accountId &&
-            op.OperationType == OperationType.Withdrawal &&
-            op.Amount.Value == withdrawAmount));
+
+        _context.Accounts.Received(1)
+            .Update(Arg.Is<Account>(a => a.Balance.Value == expectedBalance));
+
+        _context.Operations.Received(1)
+            .Add(Arg.Is<Operation>(op =>
+                op is WithdrawOperation &&
+                ((WithdrawOperation)op).AccountId.Value == accountId &&
+                ((WithdrawOperation)op).Amount.Value == withdrawAmount));
     }
 
     [Fact]
@@ -63,15 +79,23 @@ public class AccountServiceTests
 
         Account account = CreateAccount(accountId, initialBalance);
         SetupValidUserSession(sessionKey, accountId);
-        _context.Accounts.Query(Arg.Any<AccountQuery>()).Returns(account);
+
+        _context.Accounts
+            .Query(Arg.Any<AccountQuery>())
+            .Returns([account]);
 
         // Act
-        Withdraw.Result result = _accountService.Withdraw(sessionKey, new Withdraw.Request(withdrawAmount));
+        Withdraw.Result result =
+            _accountService.Withdraw(sessionKey, new Withdraw.Request(withdrawAmount));
 
         // Assert
         Assert.IsType<Withdraw.Result.InsufficientFunds>(result);
-        _context.Accounts.DidNotReceive().Update(Arg.Any<Account>());
-        _context.Operations.DidNotReceive().Add(Arg.Any<Operation>());
+
+        _context.Accounts.DidNotReceive()
+            .Update(Arg.Any<Account>());
+
+        _context.Operations.DidNotReceive()
+            .Add(Arg.Any<Operation>());
     }
 
     [Fact]
@@ -86,30 +110,32 @@ public class AccountServiceTests
 
         Account account = CreateAccount(accountId, initialBalance);
         SetupValidUserSession(sessionKey, accountId);
-        _context.Accounts.Query(Arg.Any<AccountQuery>()).Returns(account);
+
+        _context.Accounts
+            .Query(Arg.Any<AccountQuery>())
+            .Returns([account]);
 
         // Act
-        Deposit.Result result = _accountService.Deposit(sessionKey, new Deposit.Request(depositAmount));
+        Deposit.Result result =
+            _accountService.Deposit(sessionKey, new Deposit.Request(depositAmount));
 
         // Assert
-        Assert.IsType<Deposit.Result.Success>(result);
-        var success = (Deposit.Result.Success)result;
+        Deposit.Result.Success success = Assert.IsType<Deposit.Result.Success>(result);
         Assert.Equal(expectedBalance, success.NewBalance);
-        _context.Accounts.Received(1).Update(Arg.Is<Account>(a => a.Balance.Value == expectedBalance));
-        _context.Operations.Received(1).Add(Arg.Is<Operation>(op =>
-            op.AccountId.Value == accountId &&
-            op.OperationType == OperationType.Deposit &&
-            op.Amount.Value == depositAmount));
+
+        _context.Accounts.Received(1)
+            .Update(Arg.Is<Account>(a => a.Balance.Value == expectedBalance));
+
+        _context.Operations.Received(1)
+            .Add(Arg.Is<Operation>(op =>
+                op is DepositOperation &&
+                ((DepositOperation)op).AccountId.Value == accountId &&
+                ((DepositOperation)op).Amount.Value == depositAmount));
     }
 
     private void SetupValidUserSession(Guid sessionKey, long accountId)
     {
         _sessionService.IsValidUserSession(sessionKey).Returns(true);
         _sessionService.GetAccountIdFromSession(sessionKey).Returns(accountId);
-    }
-
-    private Account CreateAccount(long accountId, decimal balance)
-    {
-        return new Account(new AccountId(accountId), "123456", "1234", new Money(balance));
     }
 }
