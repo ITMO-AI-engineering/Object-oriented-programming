@@ -9,9 +9,7 @@ public sealed class TreeListCommandHandler
 {
     public TreeListCommandHandler(
         IEnumerable<IFlagHandler<TreeListCommandBuilder>> flags)
-        : base(
-            flags,
-            [])
+        : base(flags, [])
     {
     }
 
