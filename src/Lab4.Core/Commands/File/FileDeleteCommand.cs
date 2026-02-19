@@ -20,8 +20,7 @@ public sealed class FileDeleteCommand : IApplicationCommand
 
         var resolver = new PathResolver(context.FileSystem);
 
-        PathResolutionResult result =
-            resolver.ResolveFile(context.Root, context.CurrentLocalPath, _path, mustExist: true);
+        PathResolutionResult result = resolver.ResolveFile(context.Root, context.CurrentLocalPath, _path, mustExist: true);
 
         if (result is not PathResolutionResult.Success fileSuccess)
             return new CommandExecutionResult.Failure();

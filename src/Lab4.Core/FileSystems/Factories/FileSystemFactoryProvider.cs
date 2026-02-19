@@ -15,10 +15,8 @@ public class FileSystemFactoryProvider : IFileSystemFactoryProvider
     {
         string normalizedMode = mode.ToLowerInvariant();
 
-        IFileSystemFactory factory =
-            _factories.FirstOrDefault(f =>
-                f.Mode.Equals(normalizedMode, StringComparison.InvariantCultureIgnoreCase))
-            ?? throw new InvalidOperationException();
+        IFileSystemFactory factory = _factories.FirstOrDefault(f =>
+                                         f.Mode.Equals(normalizedMode, StringComparison.InvariantCultureIgnoreCase)) ?? throw new InvalidOperationException();
 
         return factory.Create(rootPath);
     }

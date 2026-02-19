@@ -22,8 +22,7 @@ public sealed class FileRenameCommand : IApplicationCommand
 
         var resolver = new PathResolver(context.FileSystem);
 
-        PathResolutionResult result =
-            resolver.ResolveFile(context.Root, context.CurrentLocalPath, _path, true);
+        PathResolutionResult result = resolver.ResolveFile(context.Root, context.CurrentLocalPath, _path, true);
 
         if (result is not PathResolutionResult.Success fileSuccess || !context.FileSystem.FileExists(fileSuccess.Path.Value))
             return new CommandExecutionResult.Failure();

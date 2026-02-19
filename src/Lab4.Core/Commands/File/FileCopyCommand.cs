@@ -22,8 +22,7 @@ public sealed class FileCopyCommand : IApplicationCommand
 
         var resolver = new PathResolver(context.FileSystem);
 
-        PathResolutionResult result =
-            resolver.ResolveFile(context.Root, context.CurrentLocalPath, _sourcePath, true);
+        PathResolutionResult result = resolver.ResolveFile(context.Root, context.CurrentLocalPath, _sourcePath, true);
 
         if (result is not PathResolutionResult.Success sourceSuccess ||
             !context.FileSystem.FileExists(sourceSuccess.Path.Value))
@@ -31,15 +30,12 @@ public sealed class FileCopyCommand : IApplicationCommand
             return new CommandExecutionResult.Failure();
         }
 
-        PathResolutionResult destinationResult =
-            resolver.ResolveDirectory(context.Root, context.CurrentLocalPath, _destinationPath);
+        PathResolutionResult destinationResult = resolver.ResolveDirectory(context.Root, context.CurrentLocalPath, _destinationPath);
 
         if (destinationResult is not PathResolutionResult.Success destSuccess)
             return new CommandExecutionResult.Failure();
 
-        context.FileSystem.CopyFile(
-            sourceSuccess.Path.Value,
-            destSuccess.Path.Value);
+        context.FileSystem.CopyFile(sourceSuccess.Path.Value, destSuccess.Path.Value);
 
         return new CommandExecutionResult.Success();
     }

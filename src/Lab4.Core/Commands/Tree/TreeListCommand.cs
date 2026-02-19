@@ -32,10 +32,7 @@ public class TreeListCommand : IApplicationCommand
         if (result is not PathResolutionResult.Success success)
             return new CommandExecutionResult.Failure();
 
-        var visitor = new TreeVisitor(
-            _renderer.Options,
-            context.FileSystem,
-            _depth);
+        var visitor = new TreeVisitor(_renderer.Options, context.FileSystem, _depth);
 
         foreach (IFileSystemEntry entry in context.FileSystem.EnumerateDirectory(success.Path.Value))
         {

@@ -23,8 +23,7 @@ public class FileShowCommand : IApplicationCommand
 
         var resolver = new PathResolver(context.FileSystem);
 
-        PathResolutionResult result =
-            resolver.ResolveFile(context.Root, context.CurrentLocalPath, _path, true);
+        PathResolutionResult result = resolver.ResolveFile(context.Root, context.CurrentLocalPath, _path, true);
 
         if (result is not PathResolutionResult.Success success)
             return new CommandExecutionResult.Failure();
