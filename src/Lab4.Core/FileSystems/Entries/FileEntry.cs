@@ -1,0 +1,19 @@
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Abstractions;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering.Visitors;
+
+namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Entries;
+
+public sealed class FileEntry : IFileSystemEntry
+{
+    public FileEntry(string name)
+    {
+        Name = name;
+    }
+
+    public string Name { get; }
+
+    public void Accept(IFileVisitor visitor)
+    {
+        visitor.VisitFile(this);
+    }
+}
