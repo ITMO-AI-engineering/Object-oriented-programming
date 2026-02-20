@@ -64,11 +64,9 @@ public abstract class ParameterizedCommandHandlerBase<TBuilder> : CommandHandler
         IPositionalParameterHandler<TBuilder>? first = null;
         IPositionalParameterHandler<TBuilder>? previous = null;
 
-        foreach (var handler in handlers)
+        foreach (IPositionalParameterHandler<TBuilder> handler in handlers)
         {
-            if (first is null)
-                first = handler;
-
+            first = handler;
             previous?.SetNext(handler);
             previous = handler;
         }
