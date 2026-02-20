@@ -1,36 +1,26 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Application;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Abstractions;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Connection;
 
-public class ConnectCommand : IApplicationCommand
+public sealed class ConnectCommand : IApplicationCommand
 {
-    private readonly string _address;
-    private readonly string _mode;
-    private readonly IFileSystemFactoryProvider _provider;
+    private readonly AbsolutePath _rootPath;
+    private readonly IFileSystem _fileSystem;
 
-    public ConnectCommand(string address, string mode, IFileSystemFactoryProvider provider)
+    public ConnectCommand(AbsolutePath rootPath, IFileSystem fileSystem)
     {
-        _address = address;
-        _mode = mode;
-        _provider = provider;
+        _rootPath = rootPath;
+        _fileSystem = fileSystem;
     }
 
-    public virtual CommandExecutionResult Execute(SessionContext context)
+    public CommandExecutionResult Execute(SessionContext context)
     {
-        AbsolutePathResult pathResult = AbsolutePath.TryCreate(_address);
-
-        if (pathResult is not AbsolutePathResult.Success success)
+        if (!_fileSystem.DirectoryExists(_rootPath.Value))
             return new CommandExecutionResult.Failure();
 
-        IFileSystem fileSystem = _provider.Create(_mode, success.Path.Value);
-
-        if (!fileSystem.DirectoryExists(success.Path.Value))
-            return new CommandExecutionResult.Failure();
-
-        context.Connect(fileSystem, success.Path);
+        context.Connect(_fileSystem, _rootPath);
 
         return new CommandExecutionResult.Success();
     }

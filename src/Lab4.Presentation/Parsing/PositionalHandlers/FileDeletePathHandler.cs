@@ -2,10 +2,9 @@ using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing.Builders;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing.PositionalHandlers;
 
-public sealed class FileDeletePathHandler
-    : IPositionalParameterHandler<FileDeleteCommandBuilder>
+public sealed class FileDeletePathHandler : PositionalParameterHandlerBase<FileDeleteCommandBuilder>
 {
-    public bool TryHandle(string token, FileDeleteCommandBuilder builder)
+    public override bool TryHandle(string token, FileDeleteCommandBuilder builder)
     {
         if (builder.HasPath)
             return false;

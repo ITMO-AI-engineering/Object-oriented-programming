@@ -3,6 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.IO;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.State;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing;
 using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing.Handlers;
+using Itmo.ObjectOrientedProgramming.Lab4.Presentation.ResultHandling;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation;
 
@@ -12,12 +13,15 @@ internal static class Program
     {
         IOutput output = new ConsoleOutput();
 
-        var context = new SessionContext(output);
+        var context = new SessionContext();
 
         var engine = new FileSystemEngine(context, new DisconnectedState());
 
         ICommandHandler handlerChain = CommandHandlerChainFactory.Create();
         var parser = new CommandParser(handlerChain);
+
+        ICommandResultHandler resultHandler =
+            new ConsoleCommandResultHandler(output);
 
         while (true)
         {
@@ -37,10 +41,7 @@ internal static class Program
             CommandExecutionResult executionResult =
                 engine.Execute(success.Command);
 
-            if (executionResult is CommandExecutionResult.Failure)
-            {
-                output.WriteLine("Command failed");
-            }
+            resultHandler.Handle(executionResult);
         }
     }
 }

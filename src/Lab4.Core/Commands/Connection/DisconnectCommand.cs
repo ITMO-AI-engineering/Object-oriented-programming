@@ -2,7 +2,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Application;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Connection;
 
-public class DisconnectCommand : IApplicationCommand
+public sealed class DisconnectCommand : IApplicationCommand
 {
     public CommandExecutionResult Execute(SessionContext context)
     {

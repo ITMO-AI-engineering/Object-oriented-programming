@@ -1,5 +1,8 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Connection;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Abstractions;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Result;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing.Builders;
 
@@ -29,9 +32,21 @@ public sealed class ConnectCommandBuilder : ICommandBuilder
 
     public CommandParsingResult Build()
     {
-        return string.IsNullOrWhiteSpace(_address)
-            ? new CommandParsingResult.Failure()
-            : new CommandParsingResult.Success(
-            new ConnectCommand(_address, _mode, _provider));
+        if (string.IsNullOrWhiteSpace(_address))
+            return new CommandParsingResult.Failure();
+
+        AbsolutePathResult pathResult = AbsolutePath.TryCreate(_address);
+
+        if (pathResult is not AbsolutePathResult.Success success)
+            return new CommandParsingResult.Failure();
+
+        FileSystemCreationResult fsResult =
+            _provider.Create(_mode, success.Path.Value);
+
+        if (fsResult is not FileSystemCreationResult.Success fsSuccess)
+            return new CommandParsingResult.Failure();
+
+        return new CommandParsingResult.Success(
+            new ConnectCommand(success.Path, fsSuccess.FileSystem));
     }
 }

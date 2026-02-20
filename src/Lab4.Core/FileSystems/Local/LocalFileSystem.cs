@@ -28,7 +28,18 @@ public sealed class LocalFileSystem : IFileSystem
             yield return new DirectoryEntry(Path.GetFileName(dir), dir);
 
         foreach (string file in Directory.EnumerateFiles(path))
-            yield return new FileEntry(Path.GetFileName(file));
+            yield return new FileEntry(Path.GetFileName(file), Path.GetFileName(file));
+    }
+
+    public IFileSystemEntry GetEntry(string path)
+    {
+        if (Directory.Exists(path))
+            return new DirectoryEntry(Path.GetFileName(path), path);
+
+        if (File.Exists(path))
+            return new FileEntry(Path.GetFileName(path), path);
+
+        throw new InvalidOperationException();
     }
 
     public string ReadAllText(string path)
@@ -68,7 +79,7 @@ public sealed class LocalFileSystem : IFileSystem
         string fullRoot = Path.GetFullPath(_rootPath);
 
         if (!fullPath.StartsWith(fullRoot, StringComparison.OrdinalIgnoreCase))
-            throw new UnauthorizedAccessException("Access outside of root is forbidden");
+            throw new UnauthorizedAccessException("Access outside of root");
 
         return fullPath;
     }

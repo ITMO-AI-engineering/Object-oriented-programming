@@ -23,8 +23,7 @@ public sealed class FileRenameCommandBuilder : ICommandBuilder
 
     public CommandParsingResult Build()
     {
-        return string.IsNullOrWhiteSpace(_path) ||
-               string.IsNullOrWhiteSpace(_newName)
+        return string.IsNullOrWhiteSpace(_path) || string.IsNullOrWhiteSpace(_newName)
             ? new CommandParsingResult.Failure()
             : new CommandParsingResult.Success(
                 new FileRenameCommand(_path, _newName));

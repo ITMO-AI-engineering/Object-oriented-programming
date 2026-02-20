@@ -2,10 +2,9 @@ using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing.Builders;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing.PositionalHandlers;
 
-public sealed class FileMoveSourceHandler
-    : IPositionalParameterHandler<FileMoveCommandBuilder>
+public sealed class FileMoveSourceHandler : PositionalParameterHandlerBase<FileMoveCommandBuilder>
 {
-    public bool TryHandle(string token, FileMoveCommandBuilder builder)
+    public override bool TryHandle(string token, FileMoveCommandBuilder builder)
     {
         if (builder.HasSource)
             return false;

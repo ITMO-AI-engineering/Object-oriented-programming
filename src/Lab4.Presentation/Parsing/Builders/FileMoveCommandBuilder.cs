@@ -23,11 +23,8 @@ public sealed class FileMoveCommandBuilder : ICommandBuilder
 
     public CommandParsingResult Build()
     {
-        if (string.IsNullOrWhiteSpace(_sourcePath) ||
-            string.IsNullOrWhiteSpace(_destinationPath))
-        {
+        if (string.IsNullOrWhiteSpace(_sourcePath) || string.IsNullOrWhiteSpace(_destinationPath))
             return new CommandParsingResult.Failure();
-        }
 
         return new CommandParsingResult.Success(
             new FileMoveCommand(_sourcePath, _destinationPath));

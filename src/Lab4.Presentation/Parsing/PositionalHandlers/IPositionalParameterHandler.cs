@@ -2,5 +2,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing.PositionalHan
 
 public interface IPositionalParameterHandler<TBuilder>
 {
-    bool TryHandle(string token, TBuilder builder);
+    void SetNext(IPositionalParameterHandler<TBuilder>? nextHandler);
+
+    bool Handle(string token, TBuilder builder);
 }

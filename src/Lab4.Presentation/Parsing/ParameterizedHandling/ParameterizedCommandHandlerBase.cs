@@ -9,14 +9,14 @@ public abstract class ParameterizedCommandHandlerBase<TBuilder> : CommandHandler
     where TBuilder : ICommandBuilder
 {
     private readonly IReadOnlyCollection<IFlagHandler<TBuilder>> _flagHandlers;
-    private readonly IReadOnlyCollection<IPositionalParameterHandler<TBuilder>> _positionalHandlers;
+    private readonly IPositionalParameterHandler<TBuilder>? _positionalChain;
 
     protected ParameterizedCommandHandlerBase(
         IEnumerable<IFlagHandler<TBuilder>> flagHandlers,
         IEnumerable<IPositionalParameterHandler<TBuilder>> positionalHandlers)
     {
         _flagHandlers = flagHandlers.ToArray();
-        _positionalHandlers = positionalHandlers.ToArray();
+        _positionalChain = BuildChain(positionalHandlers);
     }
 
     public override CommandParsingResult Handle(CommandIterator iterator)
@@ -34,9 +34,11 @@ public abstract class ParameterizedCommandHandlerBase<TBuilder> : CommandHandler
             if (token is null)
                 return new CommandParsingResult.Failure();
 
-            if (token.Length > 0 && token[0] == '-')
+            if (token.StartsWith('-'))
             {
-                IFlagHandler<TBuilder>? flagHandler = _flagHandlers.FirstOrDefault(h => h.CanHandle(token));
+                IFlagHandler<TBuilder>? flagHandler =
+                    _flagHandlers.FirstOrDefault(h => h.CanHandle(token));
+
                 if (flagHandler is null)
                     return new CommandParsingResult.Failure();
 
@@ -45,18 +47,7 @@ public abstract class ParameterizedCommandHandlerBase<TBuilder> : CommandHandler
             }
             else
             {
-                bool handled = false;
-
-                foreach (IPositionalParameterHandler<TBuilder> positional in _positionalHandlers)
-                {
-                    if (positional.TryHandle(token, builder))
-                    {
-                        handled = true;
-                        break;
-                    }
-                }
-
-                if (!handled)
+                if (_positionalChain is null || !_positionalChain.Handle(token, builder))
                     return new CommandParsingResult.Failure();
             }
         }
@@ -67,4 +58,21 @@ public abstract class ParameterizedCommandHandlerBase<TBuilder> : CommandHandler
     protected abstract bool CanHandle(CommandIterator iterator);
 
     protected abstract TBuilder CreateBuilder();
+
+    private static IPositionalParameterHandler<TBuilder>? BuildChain(IEnumerable<IPositionalParameterHandler<TBuilder>> handlers)
+    {
+        IPositionalParameterHandler<TBuilder>? first = null;
+        IPositionalParameterHandler<TBuilder>? previous = null;
+
+        foreach (var handler in handlers)
+        {
+            if (first is null)
+                first = handler;
+
+            previous?.SetNext(handler);
+            previous = handler;
+        }
+
+        return first;
+    }
 }

@@ -1,5 +1,4 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Abstractions;
-using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Entries;
 using Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering.Visitors;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering;
@@ -17,9 +16,7 @@ public class TreeRenderer : ITreeRenderer
     {
         var visitor = new TreeVisitor(Options, fileSystem, maxDepth);
 
-        var root = new DirectoryEntry(
-            Path.GetFileName(rootPath),
-            rootPath);
+        IFileSystemEntry root = fileSystem.GetEntry(rootPath);
 
         root.Accept(visitor);
 

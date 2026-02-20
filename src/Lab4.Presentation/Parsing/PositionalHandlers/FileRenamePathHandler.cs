@@ -2,10 +2,9 @@ using Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing.Builders;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Presentation.Parsing.PositionalHandlers;
 
-public sealed class FileRenamePathHandler
-    : IPositionalParameterHandler<FileRenameCommandBuilder>
+public sealed class FileRenamePathHandler : PositionalParameterHandlerBase<FileRenameCommandBuilder>
 {
-    public bool TryHandle(string token, FileRenameCommandBuilder builder)
+    public override bool TryHandle(string token, FileRenameCommandBuilder builder)
     {
         if (builder.HasPath)
             return false;

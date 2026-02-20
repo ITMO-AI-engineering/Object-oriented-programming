@@ -5,12 +5,15 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Entries;
 
 public sealed class FileEntry : IFileSystemEntry
 {
-    public FileEntry(string name)
+    public FileEntry(string name, string path)
     {
         Name = name;
+        Path = path;
     }
 
     public string Name { get; }
+
+    public string Path { get; }
 
     public void Accept(IFileVisitor visitor)
     {

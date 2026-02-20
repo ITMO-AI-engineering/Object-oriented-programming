@@ -7,7 +7,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Rendering.Visitors;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Tree;
 
-public class TreeListCommand : IApplicationCommand
+public sealed class TreeListCommand : IApplicationCommand
 {
     private readonly int _depth;
     private readonly ITreeRenderer _renderer;
@@ -21,9 +21,7 @@ public class TreeListCommand : IApplicationCommand
     public CommandExecutionResult Execute(SessionContext context)
     {
         if (!context.IsConnected || context.FileSystem is null || context.Root is null)
-        {
             return new CommandExecutionResult.Failure();
-        }
 
         var resolver = new PathResolver(context.FileSystem);
 
@@ -39,10 +37,6 @@ public class TreeListCommand : IApplicationCommand
             entry.Accept(visitor);
         }
 
-        string output = _renderer.Render(context.FileSystem, success.Path.Value, _depth);
-
-        context.Output.WriteLine(output);
-
-        return new CommandExecutionResult.Success();
+        return new CommandExecutionResult.Success(visitor.Result);
     }
 }

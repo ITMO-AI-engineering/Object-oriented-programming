@@ -28,6 +28,6 @@ public sealed class FileShowCommandBuilder : ICommandBuilder
         IFileRenderer renderer = FileRendererFactory.Create(_mode);
 
         return new CommandParsingResult.Success(
-            new FileShowCommand(_path, renderer));
+            new FileShowCommand(_path));
     }
 }

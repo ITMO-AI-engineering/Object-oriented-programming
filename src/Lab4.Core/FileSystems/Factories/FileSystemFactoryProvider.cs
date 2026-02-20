@@ -1,4 +1,5 @@
 using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Abstractions;
+using Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Result;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.FileSystems.Factories;
 
@@ -11,13 +12,15 @@ public class FileSystemFactoryProvider : IFileSystemFactoryProvider
         _factories = factories;
     }
 
-    public IFileSystem Create(string mode, string rootPath)
+    public FileSystemCreationResult Create(string mode, string rootPath)
     {
-        string normalizedMode = mode.ToLowerInvariant();
+        IFileSystemFactory? factory = _factories.FirstOrDefault(f =>
+                f.Mode.Equals(mode, StringComparison.OrdinalIgnoreCase));
 
-        IFileSystemFactory factory = _factories.FirstOrDefault(f =>
-                                         f.Mode.Equals(normalizedMode, StringComparison.InvariantCultureIgnoreCase)) ?? throw new InvalidOperationException();
+        if (factory is null)
+            return new FileSystemCreationResult.Failure();
 
-        return factory.Create(rootPath);
+        return new FileSystemCreationResult.Success(
+            factory.Create(rootPath));
     }
 }

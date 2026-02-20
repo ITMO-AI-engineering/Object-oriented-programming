@@ -4,7 +4,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.Core.Paths.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.Core.Commands.Tree;
 
-public class TreeGotoCommand : IApplicationCommand
+public sealed class TreeGotoCommand : IApplicationCommand
 {
     private readonly string _path;
 
@@ -16,9 +16,7 @@ public class TreeGotoCommand : IApplicationCommand
     public CommandExecutionResult Execute(SessionContext context)
     {
         if (!context.IsConnected || context.FileSystem is null || context.Root is null)
-        {
             return new CommandExecutionResult.Failure();
-        }
 
         var resolver = new PathResolver(context.FileSystem);
 

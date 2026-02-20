@@ -24,9 +24,7 @@ public sealed class FileCopyCommandBuilder : ICommandBuilder
     public CommandParsingResult Build()
     {
         if (string.IsNullOrWhiteSpace(_sourcePath) || string.IsNullOrWhiteSpace(_destinationPath))
-        {
             return new CommandParsingResult.Failure();
-        }
 
         return new CommandParsingResult.Success(
             new FileCopyCommand(_sourcePath, _destinationPath));

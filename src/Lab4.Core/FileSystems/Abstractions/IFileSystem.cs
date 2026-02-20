@@ -8,6 +8,8 @@ public interface IFileSystem
 
     IEnumerable<IFileSystemEntry> EnumerateDirectory(string path);
 
+    IFileSystemEntry GetEntry(string path);
+
     string ReadAllText(string path);
 
     void MoveFile(string source, string destDir);

@@ -190,6 +190,84 @@ public sealed class CommandParserTests
         Assert.IsType<FileRenameCommand>(success.Command);
     }
 
+    [Fact]
+    public void Parse_FileMove_WithExtraArgument_ReturnsFailure()
+    {
+        // Arrange
+        CommandParser parser = CreateParser();
+
+        // Act
+        CommandParsingResult result = parser.Parse("file move a.txt dir extra");
+
+        // Assert
+        Assert.IsType<CommandParsingResult.Failure>(result);
+    }
+
+    [Fact]
+    public void Parse_FileMove_WithoutDestination_ReturnsFailure()
+    {
+        // Arrange
+        CommandParser parser = CreateParser();
+
+        // Act
+        CommandParsingResult result = parser.Parse("file move a.txt");
+
+        // Assert
+        Assert.IsType<CommandParsingResult.Failure>(result);
+    }
+
+    [Fact]
+    public void Parse_TreeList_InvalidFlag_ReturnsFailure()
+    {
+        // Arrange
+        CommandParser parser = CreateParser();
+
+        // Act
+        CommandParsingResult result = parser.Parse("tree list -x 3");
+
+        // Assert
+        Assert.IsType<CommandParsingResult.Failure>(result);
+    }
+
+    [Fact]
+    public void Parse_TreeList_FlagWithoutValue_ReturnsFailure()
+    {
+        // Arrange
+        CommandParser parser = CreateParser();
+
+        // Act
+        CommandParsingResult result = parser.Parse("tree list -d");
+
+        // Assert
+        Assert.IsType<CommandParsingResult.Failure>(result);
+    }
+
+    [Fact]
+    public void Parse_Connect_InvalidFlag_ReturnsFailure()
+    {
+        // Arrange
+        CommandParser parser = CreateParser();
+
+        // Act
+        CommandParsingResult result = parser.Parse("connect /root -x local");
+
+        // Assert
+        Assert.IsType<CommandParsingResult.Failure>(result);
+    }
+
+    [Fact]
+    public void Parse_UnknownCommand_ReturnsFailure()
+    {
+        // Arrange
+        CommandParser parser = CreateParser();
+
+        // Act
+        CommandParsingResult result = parser.Parse("pupupu");
+
+        // Assert
+        Assert.IsType<CommandParsingResult.Failure>(result);
+    }
+
     private static CommandParser CreateParser()
     {
         ICommandHandler chain = CommandHandlerChainFactory.Create();
